@@ -79,6 +79,12 @@
   .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2f7cff,#5b4bff)}
   .shot-note{text-align:center;font-size:12px;color:#66748f;margin:8px 0 0}
 
+  /* 实拍图 */
+  .fig{margin:22px 0 8px}
+  .fig img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);
+           background:#0a1024;box-shadow:0 16px 44px rgba(0,0,0,.4)}
+  .fig figcaption{font-size:13px;color:#7d8dad;margin-top:9px;text-align:center;line-height:1.6}
+
   /* 方案卡 */
   .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 8px}
   @media(max-width:760px){.plans{grid-template-columns:1fr}}
@@ -127,28 +133,23 @@
     <span>支持 RCS / 短信双通道</span>
   </div>
 
-  <h2>控制台界面示意</h2>
-  <div class="shot">
-    <div class="shot-bar">
-      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-      <span class="shot-title">IM 群发控制台 · 任务监控</span>
-    </div>
-    <div class="shot-body">
-      <div class="kpis">
-        <div class="kpi"><b>24</b><small>在线节点</small></div>
-        <div class="kpi"><b>98.2%</b><small>送达率</small></div>
-        <div class="kpi"><b>三通道</b><small>iMessage / RCS / SMS</small></div>
-        <div class="kpi"><b>7×24</b><small>定时任务</small></div>
-      </div>
-      <div class="rows">
-        <div class="row"><span class="tag ok">运行中</span><span>北美区 · 批 03</span><span class="bar"><i style="width:78%"></i></span><span>78%</span></div>
-        <div class="row"><span class="tag ok">运行中</span><span>欧洲区 · 批 01</span><span class="bar"><i style="width:45%"></i></span><span>45%</span></div>
-        <div class="row"><span class="tag">待启动</span><span>亚太区 · 批 02</span><span class="bar"><i style="width:0%"></i></span><span>0%</span></div>
-        <div class="row"><span class="tag ok">已完成</span><span>北美区 · 批 02</span><span class="bar"><i style="width:100%"></i></span><span>100%</span></div>
-      </div>
-    </div>
-  </div>
-  <p class="shot-note">界面示意，用于说明任务监控与通道配置的形态，非实际客户数据</p>
+  <h2 id="shots">真实运行界面</h2>
+  <p>以下均为系统实际运行截图，客户号码已做打码处理。</p>
+
+  <figure class="fig">
+    <img src="/img/shot-send.jpg" alt="macOS 虚拟机内 iMessage 批量发送与客户实时回复" loading="lazy" width="1200" height="688">
+    <figcaption>虚拟机内 iMessage 批量发送，客户实时回复（蓝气泡为苹果原生通道送达）</figcaption>
+  </figure>
+
+  <figure class="fig">
+    <img src="/img/shot-console.jpg" alt="群发控制台：虚拟机数量统计与任务批次完成日志" loading="lazy" width="1200" height="977">
+    <figcaption>群发控制台：虚拟机池统计与任务批次完成日志，单节点按批次自动轮转</figcaption>
+  </figure>
+
+  <figure class="fig">
+    <img src="/img/shot-appleid.jpg" alt="苹果 ID 协议注册后台：并发注册与成功统计" loading="lazy" width="1200" height="515">
+    <figcaption>苹果 ID 协议注册后台：百线程并发注册，实时统计成功数量并可批量导出</figcaption>
+  </figure>
 
   <h2 id="system">这套系统解决什么问题</h2>
   <p>传统国际短信按条计费、到达率受运营商通道影响，且很难做富媒体。iMessage 走苹果自有网络通道，到达形态是原生蓝气泡，支持图片、链接与按钮，打开率显著高于普通短信。系统把这套通道做成可批量调度、可统计的产线。</p>
@@ -160,6 +161,27 @@
     <li><strong>外显配置</strong>：可指定外显手机号或邮箱，提升可信度</li>
     <li><strong>自动化运行</strong>：定时任务、发送频率控制、送达与回复统计报表</li>
   </ul>
+
+  <div class="box">
+    <h3>虚拟机群发 · 四项全自动</h3>
+    <ul>
+      <li>一键批量创建 macOS 虚拟机（自动）</li>
+      <li>一键批量群发 iMessage（自动）</li>
+      <li>后台统计发送报告（自动）</li>
+      <li>支持人工回复精聊（手动）</li>
+    </ul>
+    <p style="margin-top:8px">不限地区、不限网络 IP，全球号码可发；全程在 Windows 电脑上自动化运行，不需要人手守着一台台机器。</p>
+  </div>
+
+  <div class="box">
+    <h3>苹果 ID 协议注册 · 供给群发账号池</h3>
+    <ul>
+      <li>支持百线程同时批量注册，注册成功可直接上机使用</li>
+      <li>自动填写资料（AI 随机生成）</li>
+      <li>自动填写 ID 密码（AI 随机生成）</li>
+      <li>后台注册报告自动统计，支持按数量批量导出</li>
+    </ul>
+  </div>
 
   <h2 id="plans">服务方案</h2>
   <p>按虚拟机节点数量与交付方式分三档。节点越多单条成本越低，具体报价与可用地区以 Telegram 沟通为准。</p>
