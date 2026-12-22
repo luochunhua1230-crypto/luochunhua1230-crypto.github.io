@@ -3,290 +3,704 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <title>苹果iMessage群发系统 | 虚拟机协议群发、RCS、苹果ID注册 - @iosxiaoluo</title>
-<meta name="description" content="苹果iMessage群发系统，基于 macOS 虚拟机与协议通道实现批量触达，支持 RCS 短信群发、苹果 ID 协议注册、外显号码可选与定时自动运行。认准官方唯一对接 @iosxiaoluo。">
+<meta name="description" content="苹果iMessage群发系统，基于 macOS 虚拟机集群与协议通道实现批量触达，支持 RCS 短信群发、苹果 ID 协议注册、外显身份配置与定时自动化运行。官方唯一对接 @iosxiaoluo。">
 <meta name="keywords" content="iMessage群发,苹果iMessage群发系统,苹果IM群发,虚拟机群发,RCS群发,苹果ID注册,苹果推">
 <link rel="canonical" href="https://imessage.cc/">
-<meta property="og:title" content="苹果iMessage群发系统 | 虚拟机协议群发">
-<meta property="og:description" content="虚拟机 + 协议通道批量触达，支持 RCS 群发与苹果 ID 协议注册。">
+<meta property="og:title" content="苹果iMessage群发系统 | 虚拟机集群与协议通道">
+<meta property="og:description" content="虚拟机集群 + 协议通道批量触达，支持 RCS 群发与苹果 ID 协议注册。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://imessage.cc/">
+<meta property="og:image" content="https://imessage.cc/shot-send.jpg">
 <style>
-  :root{--bg:#0b1020;--fg:#e8edf7;--sub:#9fb0cc;--acc:#4da3ff;--line:#1e2a44;--card:#0d1428}
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:linear-gradient(180deg,#080d1a,#0b1020 40%,#080d1a);color:var(--fg);
-       font:16px/1.75 -apple-system,"Microsoft YaHei","PingFang SC",sans-serif;
-       -webkit-font-smoothing:antialiased}
-  a{color:var(--acc)}
+:root{
+  --ink:#0c1524; --ink2:#2a3a54; --muted:#5f7089; --line:#e3e9f3;
+  --bg:#ffffff; --alt:#f6f8fc;
+  --navy:#081120; --navy2:#0d1c33;
+  --brand:#2563eb; --brand-d:#1746bd; --brand-l:#7aa8fb;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.72 -apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--brand);text-decoration:none}
+img{max-width:100%}
+.container{max-width:1140px;margin:0 auto;padding:0 26px}
+.narrow{max-width:880px;margin:0 auto;padding:0 26px}
 
-  /* 顶部固定条 */
-  .topbar{position:sticky;top:0;z-index:99;backdrop-filter:blur(12px);
-          background:rgba(8,13,26,.82);border-bottom:1px solid var(--line)}
-  .topbar .inner{max-width:960px;margin:0 auto;padding:10px 22px;
-                 display:flex;align-items:center;gap:14px}
-  .brand{font-weight:700;font-size:15px;letter-spacing:.3px;white-space:nowrap}
-  .brand em{font-style:normal;color:var(--acc)}
-  .navlinks{display:flex;gap:18px;margin-left:auto;font-size:14px}
-  .navlinks a{color:var(--sub);text-decoration:none}
-  .navlinks a:hover{color:var(--fg)}
-  .tgbtn{padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;
-         background:linear-gradient(135deg,#2f7cff,#5b4bff);color:#fff;text-decoration:none}
-  @media(max-width:720px){.navlinks{display:none}.brand{font-size:13px}.tgbtn{padding:7px 13px;font-size:13px}}
+/* ================= Header ================= */
+.site-header{position:sticky;top:0;z-index:120;background:rgba(255,255,255,.88);
+  backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid rgba(227,233,243,.9)}
+.header-in{max-width:1140px;margin:0 auto;padding:0 26px;height:66px;
+  display:flex;align-items:center;gap:26px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--ink);letter-spacing:.1px}
+.logo .mark{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#2563eb,#6366f1);color:#fff;font-size:12px;font-weight:800;
+  box-shadow:0 4px 12px rgba(37,99,235,.32)}
+.nav{display:flex;gap:24px;margin-left:auto}
+.nav a{color:var(--ink2);font-size:14px;font-weight:500;position:relative}
+.nav a:hover{color:var(--brand);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 22px;border-radius:10px;font-size:14.5px;font-weight:600;
+  border:1px solid transparent;transition:.2s;text-decoration:none;white-space:nowrap}
+.btn-primary{background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;
+  box-shadow:0 8px 22px rgba(37,99,235,.28)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(37,99,235,.36);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--ink);border-color:#d5deec}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand);text-decoration:none}
+.btn-light{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.28)}
+.btn-light:hover{background:rgba(255,255,255,.18);text-decoration:none}
+.header-cta{padding:10px 18px;font-size:14px}
+@media(max-width:900px){.nav{display:none}.logo{font-size:13px}}
 
-  .wrap{max-width:860px;margin:0 auto;padding:52px 22px 72px}
-  h1{font-size:32px;line-height:1.32;margin:0 0 16px;letter-spacing:-.3px}
-  h1 span{color:var(--acc)}
-  h2{font-size:21px;margin:52px 0 12px;padding-left:12px;border-left:3px solid var(--acc)}
-  h3{font-size:17px;margin:22px 0 6px}
-  p{color:var(--sub);margin:10px 0}
-  .lead{font-size:17px;color:#c7d4ea}
-  .cta{display:inline-block;margin:22px 10px 0 0;padding:13px 24px;border-radius:10px;
-       background:linear-gradient(135deg,#2f7cff,#5b4bff);color:#fff;text-decoration:none;font-weight:600;
-       box-shadow:0 6px 22px rgba(47,124,255,.28)}
-  .cta.alt{background:transparent;border:1px solid var(--line);color:var(--fg);box-shadow:none}
-  ul{color:var(--sub);padding-left:22px}
-  li{margin:7px 0}
-  .box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:18px 0;background:var(--card)}
-  .faq h3{color:var(--fg)}
-  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:#6d7e9c;font-size:13px}
+/* ================= Hero ================= */
+.hero{position:relative;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(900px 420px at 12% -8%, rgba(37,99,235,.45), transparent 62%),
+    radial-gradient(760px 380px at 88% -6%, rgba(99,102,241,.38), transparent 60%),
+    radial-gradient(600px 300px at 60% 108%, rgba(14,165,233,.20), transparent 65%),
+    linear-gradient(180deg,#081120 0%,#0b1a30 62%,#0c1a2e 100%);
+  padding:78px 0 88px}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:linear-gradient(180deg,#000 0%,transparent 78%)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center;position:relative}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;
+  color:#bcd3ff;background:rgba(37,99,235,.16);border:1px solid rgba(122,168,251,.34);
+  border-radius:999px;padding:6px 14px;letter-spacing:.3px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;font-style:normal}
+h1{font-size:46px;line-height:1.2;margin:20px 0 18px;letter-spacing:-1.2px;font-weight:800;color:#fff}
+h1 em{font-style:normal;background:linear-gradient(100deg,#7aa8fb,#a5b4fc 55%,#67e8f9);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:16.5px;color:#a9bcd8;margin:0 0 30px;line-height:1.85;max-width:560px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.hero-meta{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:#8ba1c2}
+.hero-meta span{display:flex;align-items:center;gap:7px}
+.hero-meta b{color:#dbe8ff;font-weight:600}
+.hero-figure{position:relative;margin:0;border-radius:16px;overflow:hidden;
+  border:1px solid rgba(122,168,251,.22);
+  box-shadow:0 32px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.05) inset;
+  background:#0b1220}
+.hero-figure img{display:block;width:100%;height:auto}
+.hero-figure .cap{font-size:12.5px;color:#8ba1c2;padding:11px 16px;
+  border-top:1px solid rgba(122,168,251,.16);background:rgba(255,255,255,.03)}
+.float-badge{position:absolute;left:-22px;bottom:54px;background:#fff;color:var(--ink);
+  border-radius:12px;padding:12px 16px;box-shadow:0 16px 40px rgba(0,0,0,.35);
+  font-size:12.5px;line-height:1.4;display:flex;align-items:center;gap:10px;z-index:2}
+.float-badge b{display:block;font-size:17px;font-weight:800;color:var(--brand)}
+.float-badge .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.16)}
+@media(max-width:960px){.float-badge{left:0;bottom:auto;top:14px;transform:scale(.92)}}
+@media(max-width:1000px){h1{font-size:37px}}
 
-  /* 信任条 */
-  .trust{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
-  .trust span{font-size:13px;color:#b9c8e0;border:1px solid var(--line);border-radius:999px;
-              padding:6px 13px;background:rgba(13,20,40,.7)}
+/* ================= Stats ================= */
+.stats{background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:2}
+.stats-in{max-width:1140px;margin:-38px auto 0;padding:0 26px;position:relative}
+.stats-card{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);
+  border-radius:16px;box-shadow:0 18px 46px rgba(12,32,64,.10);overflow:hidden}
+.stat{padding:26px 16px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:29px;font-weight:800;letter-spacing:-1px;
+  background:linear-gradient(135deg,#1d4ed8,#4f46e5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat b i{font-style:normal;font-size:14px;font-weight:700;margin-left:3px;-webkit-text-fill-color:#4f46e5}
+.stat span{font-size:12.5px;color:var(--muted);letter-spacing:.2px}
+@media(max-width:760px){.stats-in{margin:-26px auto 0}.stats-card{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 
-  /* 产品界面示意 */
-  .shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:20px 0 6px;
-        background:linear-gradient(180deg,#0e1730,#0a1024);box-shadow:0 20px 60px rgba(0,0,0,.45)}
-  .shot-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line);
-            background:#0a1226}
-  .dot{width:9px;height:9px;border-radius:50%;background:#31405f;display:inline-block}
-  .shot-title{margin-left:8px;font-size:12px;color:#7d8dad;letter-spacing:.5px}
-  .shot-body{padding:18px}
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-  @media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
-  .kpi{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#0b1329}
-  .kpi b{display:block;font-size:20px;color:#fff;letter-spacing:-.5px}
-  .kpi small{color:#7d8dad;font-size:12px}
-  .rows{margin-top:14px}
-  .row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed #1a2540;font-size:13px;color:#9fb0cc}
-  .row:last-child{border-bottom:0}
-  .tag{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid #24406e;color:#7fb2ff;background:rgba(47,124,255,.12)}
-  .tag.ok{color:#5fd39a;border-color:#1e5c42;background:rgba(95,211,154,.1)}
-  .bar{flex:1;height:5px;border-radius:99px;background:#16203a;overflow:hidden}
-  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2f7cff,#5b4bff)}
-  .shot-note{text-align:center;font-size:12px;color:#66748f;margin:8px 0 0}
+/* ================= Section ================= */
+section{padding:76px 0}
+section.alt{background:var(--alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:720px;margin-bottom:40px}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;
+  letter-spacing:1.6px;text-transform:uppercase;color:var(--brand)}
+.kicker:before{content:"";width:22px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--brand),#6366f1)}
+h2{font-size:31px;line-height:1.28;margin:14px 0 14px;letter-spacing:-.7px;font-weight:800;color:var(--ink)}
+h3{font-size:17px;margin:0 0 8px;font-weight:700;color:var(--ink)}
+.sec-head p{color:var(--muted);margin:0;font-size:15.5px;line-height:1.8}
+p{color:var(--ink2)}
 
-  /* 实拍图 */
-  .fig{margin:22px 0 8px}
-  .fig img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);
-           background:#0a1024;box-shadow:0 16px 44px rgba(0,0,0,.4)}
-  .fig figcaption{font-size:13px;color:#7d8dad;margin-top:9px;text-align:center;line-height:1.6}
+/* ================= Capability ================= */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:920px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.cards{grid-template-columns:1fr}}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 24px 26px;transition:.22s;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;height:3px;width:0;
+  background:linear-gradient(90deg,#2563eb,#6366f1);transition:.28s}
+.card:hover{transform:translateY(-3px);border-color:#cddcf5;box-shadow:0 18px 40px rgba(12,32,64,.10)}
+.card:hover:before{width:100%}
+.card .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#eaf1ff,#eef0ff);color:var(--brand);
+  font-size:19px;margin-bottom:16px;border:1px solid #dbe6fd}
+.card p{font-size:14px;color:var(--muted);margin:0;line-height:1.8}
 
-  /* 方案卡 */
-  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 8px}
-  @media(max-width:760px){.plans{grid-template-columns:1fr}}
-  .plan{border:1px solid var(--line);border-radius:14px;padding:20px 18px;background:var(--card);
-        display:flex;flex-direction:column}
-  .plan.hot{border-color:#2f5cff;background:linear-gradient(180deg,#101c3d,#0c1428);
-            box-shadow:0 0 0 1px rgba(47,92,255,.35),0 14px 40px rgba(47,92,255,.18)}
-  .plan h4{margin:0 0 4px;font-size:16px;color:#fff}
-  .plan .who{font-size:12px;color:#7d8dad;margin-bottom:12px}
-  .plan .price{font-size:15px;color:#fff;font-weight:700;margin-bottom:12px}
-  .plan .price small{display:block;font-weight:400;font-size:12px;color:#7d8dad;margin-top:2px}
-  .plan ul{font-size:13px;padding-left:18px;margin:0 0 16px;flex:1}
-  .plan .pbtn{display:block;text-align:center;padding:10px;border-radius:9px;text-decoration:none;
-              font-size:14px;font-weight:600;border:1px solid var(--line);color:#dbe6f8}
-  .plan.hot .pbtn{background:linear-gradient(135deg,#2f7cff,#5b4bff);border-color:transparent;color:#fff}
+/* ================= Figures ================= */
+.figs{display:grid;gap:24px}
+.fig{margin:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;
+  box-shadow:0 10px 30px rgba(12,32,64,.07);transition:.22s}
+.fig:hover{box-shadow:0 20px 50px rgba(12,32,64,.12)}
+.fig img{display:block;width:100%;height:auto}
+.fig figcaption{padding:14px 20px;border-top:1px solid var(--line);background:#fff;
+  font-size:13.5px;color:var(--muted)}
+.fig figcaption b{color:var(--ink);font-weight:700}
+
+/* ================= Plans ================= */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+@media(max-width:920px){.plans{grid-template-columns:1fr}}
+.plan{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:30px 26px;display:flex;flex-direction:column}
+.plan.featured{background:linear-gradient(180deg,#0b1a33,#0e2244);border-color:#1c3d78;color:#fff;
+  box-shadow:0 24px 60px rgba(8,20,44,.34);transform:translateY(-6px)}
+@media(max-width:920px){.plan.featured{transform:none}}
+.plan.featured h3,.plan.featured .price{color:#fff}
+.plan.featured .who,.plan.featured .price small{color:#9fb8dd}
+.plan.featured li{color:#c8d8f0}
+.plan.featured li:before{border-color:#67e8f9}
+.plan.featured .price{border-color:rgba(255,255,255,.14)}
+.badge{position:absolute;top:-13px;left:26px;font-size:11.5px;font-weight:700;letter-spacing:.5px;
+  color:#04122a;background:linear-gradient(135deg,#7aa8fb,#67e8f9);border-radius:999px;padding:5px 12px}
+.plan h3{font-size:19px;margin-bottom:5px}
+.plan .who{font-size:13px;color:var(--muted);margin-bottom:18px}
+.plan .price{font-size:16px;font-weight:700;color:var(--ink);padding:16px 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:18px;letter-spacing:-.2px}
+.plan .price small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:4px;letter-spacing:0}
+.plan ul{list-style:none;padding:0;margin:0 0 22px;flex:1}
+.plan li{font-size:14px;color:var(--ink2);padding:7px 0 7px 24px;position:relative}
+.plan li:before{content:"";position:absolute;left:2px;top:15px;width:11px;height:6px;
+  border-left:2px solid var(--brand);border-bottom:2px solid var(--brand);transform:rotate(-45deg)}
+.plan .btn{width:100%;margin-top:auto}
+.plan.featured .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}
+
+/* ================= Steps ================= */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+@media(max-width:920px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 22px;transition:.22s}
+.step:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(12,32,64,.09)}
+.step .n{font-size:11.5px;font-weight:800;color:var(--brand);letter-spacing:1.4px;margin-bottom:12px;
+  display:inline-block;background:#eef3fe;border-radius:6px;padding:3px 9px}
+.step h3{font-size:15.5px}
+.step p{font-size:13.5px;color:var(--muted);margin:0;line-height:1.75}
+
+/* ================= Docs ================= */
+.docs{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:780px){.docs{grid-template-columns:1fr}}
+.doc{display:block;position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 24px;transition:.22s}
+.doc:hover{border-color:#bfd3f2;box-shadow:0 18px 40px rgba(12,32,64,.10);transform:translateY(-2px);text-decoration:none}
+.doc h3{font-size:16.5px;margin-bottom:8px}
+.doc p{font-size:13.5px;color:var(--muted);margin:0;line-height:1.75}
+.doc .more{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--brand)}
+.doc:after{content:"→";position:absolute;right:24px;top:24px;color:#c3d2ea;font-size:17px;transition:.2s}
+.doc:hover:after{color:var(--brand);transform:translateX(3px)}
+
+/* ================= FAQ ================= */
+.faq{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{cursor:pointer;padding:19px 24px;font-size:15.5px;font-weight:600;color:var(--ink);
+  list-style:none;position:relative;padding-right:54px;transition:.16s}
+.faq summary:hover{color:var(--brand)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:24px;top:14px;font-size:21px;font-weight:400;
+  color:var(--brand);transition:.2s}
+.faq details[open] summary:after{content:"–"}
+.faq details[open] summary{background:#f8fafe}
+.faq .ans{padding:2px 24px 20px;font-size:14.5px;color:var(--muted);line-height:1.85;background:#f8fafe}
+
+/* ================= CTA band ================= */
+.cta-band{position:relative;overflow:hidden;padding:74px 0;color:#fff;
+  background:
+    radial-gradient(700px 320px at 18% 0%, rgba(37,99,235,.5), transparent 60%),
+    radial-gradient(700px 320px at 82% 100%, rgba(99,102,241,.42), transparent 60%),
+    linear-gradient(135deg,#081120,#0c1e3a 70%,#0a1830)}
+.cta-band:before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(circle at 50% 40%,#000,transparent 72%)}
+.cta-in{position:relative;display:flex;align-items:center;justify-content:space-between;gap:36px;flex-wrap:wrap}
+.cta-band h2{color:#fff;margin:0 0 10px;font-size:30px}
+.cta-band p{color:#a9bcd8;margin:0;font-size:15.5px;max-width:560px}
+
+/* ================= Footer ================= */
+.site-footer{background:#07101f;color:#9db0ca;padding:58px 0 26px}
+.footer-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.3fr;gap:36px}
+@media(max-width:880px){.footer-grid{grid-template-columns:1fr 1fr}}
+.footer-grid h4{color:#fff;font-size:13.5px;margin:0 0 15px;font-weight:700;letter-spacing:.3px}
+.footer-grid a{color:#9db0ca;font-size:13.5px;display:block;padding:5px 0;transition:.16s}
+.footer-grid a:hover{color:#fff;text-decoration:none;transform:translateX(2px)}
+.footer-about p{font-size:13.5px;line-height:1.85;margin:14px 0 0;color:#7f92ad}
+.footer-logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:15px}
+.footer-logo .mark{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#2563eb,#6366f1);color:#fff;font-size:12px;font-weight:800}
+.copyright{border-top:1px solid #17263c;margin-top:44px;padding-top:22px;font-size:12.5px;color:#6b7d96;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ================= 右侧固定联系浮窗 ================= */
+.rail{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:300;
+  display:flex;flex-direction:column;gap:11px}
+.rail-item{position:relative;display:flex}
+.rail-btn{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;
+  background:#fff;color:var(--brand);border:1px solid #dae4f4;
+  box-shadow:0 8px 22px rgba(12,32,64,.14);cursor:pointer;transition:.2s}
+.rail-btn svg{width:24px;height:24px}
+.rail-item:hover .rail-btn{background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;border-color:transparent;
+  transform:translateX(-3px);box-shadow:0 14px 32px rgba(37,99,235,.38)}
+.rail-btn .lbl{position:absolute;right:64px;top:50%;transform:translateY(-50%);
+  background:#0c1524;color:#fff;font-size:12px;padding:6px 11px;border-radius:7px;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:.2s}
+.rail-item:hover .rail-btn .lbl{opacity:1}
+.rail-card{position:absolute;right:66px;top:50%;transform:translateY(-50%) translateX(10px);
+  width:255px;background:#fff;border:1px solid #dde5f2;border-radius:14px;padding:18px 20px;
+  box-shadow:0 20px 52px rgba(12,32,64,.22);opacity:0;pointer-events:none;transition:.2s;text-align:left}
+.rail-item:hover .rail-card{opacity:1;transform:translateY(-50%) translateX(0);pointer-events:auto}
+.rail-card .rt{font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.rail-card .rid{font-size:13px;color:var(--brand);font-weight:600;margin-bottom:9px;word-break:break-all}
+.rail-card .rd{font-size:12.5px;color:var(--muted);line-height:1.7;margin-bottom:14px}
+.rail-card .ra{display:block;text-align:center;background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;
+  font-size:13px;font-weight:600;padding:10px;border-radius:8px;text-decoration:none;
+  box-shadow:0 6px 16px rgba(37,99,235,.28)}
+.rail-card .ra:hover{text-decoration:none;filter:brightness(1.06)}
+.rail-card .rcopy{display:flex;align-items:center;gap:8px;margin-top:9px}
+.rail-card .rcopy button{flex:1;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
+  padding:9px 8px;border-radius:8px;border:1px solid #d9e2f2;background:#fff;color:#2a3a54;
+  transition:.16s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.rail-card .rcopy button:hover{border-color:var(--brand);color:var(--brand);background:#f6f9ff}
+.rail-card .rcopy button.ok{border-color:#9fe3c4;background:#eaf9f1;color:#0f8a54}
+.rail-card .rcopy svg{width:13px;height:13px}
+.rail-card:after{content:"";position:absolute;right:-6px;top:50%;margin-top:-6px;width:11px;height:11px;
+  background:#fff;border-right:1px solid #dde5f2;border-top:1px solid #dde5f2;transform:rotate(45deg)}
+@media(max-width:1100px){.rail{display:none}}
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  <div class="inner">
-    <div class="brand">苹果 <em>iMessage</em> 群发系统</div>
-    <nav class="navlinks">
-      <a href="#system">系统能力</a>
-      <a href="#plans">方案</a>
-      <a href="#flow">流程</a>
+<!-- 右侧固定联系浮窗：鼠标移上去展开详情 -->
+<aside class="rail" aria-label="官方联系方式">
+  <div class="rail-item">
+    <a class="rail-btn" href="https://t.me/iosxiaoluo" rel="nofollow" aria-label="Telegram 官方对接">
+      <span class="lbl">官方对接</span>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.7 15.7l-.3 4.2c.4 0 .6-.2.9-.4l2-1.9 4.1 3c.8.4 1.3.2 1.5-.7l2.8-13.1c.2-.9-.4-1.3-1-1L2.6 12.2c-.9.3-.9.8-.2 1l4.3 1.3 9.8-6.2c.4-.3.8-.1.5.2z"/></svg>
+    </a>
+    <div class="rail-card">
+      <div class="rt">官方唯一对接</div>
+      <div class="rid">@iosxiaoluo</div>
+      <div class="rd">产品咨询、方案报价、远程实操演示，均由该账号统一对接。其余同名账号均为仿冒。</div>
+      <a class="ra" href="https://t.me/iosxiaoluo" rel="nofollow">立即对话 →</a>
+      <div class="rcopy">
+        <button type="button" data-copy="@iosxiaoluo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>
+          复制账号
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="rail-item">
+    <a class="rail-btn" href="https://t.me/imqunfa999" rel="nofollow" aria-label="Telegram 演示频道">
+      <span class="lbl">演示频道</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="2.4"/><path d="M6.6 6.6a7.6 7.6 0 000 10.8M17.4 6.6a7.6 7.6 0 010 10.8"/></svg>
+    </a>
+    <div class="rail-card">
+      <div class="rt">实操演示频道</div>
+      <div class="rid">@imqunfa999</div>
+      <div class="rd">2.15K 订阅，定期发布虚拟机群发录屏、任务运行数据与客户案例，可先看效果再做决定。</div>
+      <a class="ra" href="https://t.me/imqunfa999" rel="nofollow">进入频道 →</a>
+      <div class="rcopy">
+        <button type="button" data-copy="@imqunfa999">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>
+          复制账号
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="rail-item">
+    <a class="rail-btn" href="https://t.me/iosxiaoluo_bot" rel="nofollow" aria-label="Telegram 自助机器人">
+      <span class="lbl">自助机器人</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="8" width="16" height="11" rx="3.2"/><path d="M12 4.6v3.4M9.2 13.2h.01M14.8 13.2h.01"/></svg>
+    </a>
+    <div class="rail-card">
+      <div class="rt">自助查询机器人</div>
+      <div class="rid">@iosxiaoluo_bot</div>
+      <div class="rd">7×24 自助查询套餐、节点规格与交付说明，不用等人也能先看清楚。</div>
+      <a class="ra" href="https://t.me/iosxiaoluo_bot" rel="nofollow">打开机器人 →</a>
+      <div class="rcopy">
+        <button type="button" data-copy="@iosxiaoluo_bot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>
+          复制账号
+        </button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<header class="site-header">
+  <div class="header-in">
+    <a class="logo" href="/">
+      <span class="mark">iM</span><span>苹果 iMessage 群发系统</span>
+    </a>
+    <nav class="nav">
+      <a href="#capability">产品能力</a>
+      <a href="#shots">运行效果</a>
+      <a href="#plans">服务方案</a>
+      <a href="#flow">交付流程</a>
+      <a href="#docs">技术文档</a>
       <a href="#faq">常见问题</a>
     </nav>
-    <a class="tgbtn" href="https://t.me/iosxiaoluo" rel="nofollow">Telegram 对接 →</a>
+    <a class="btn btn-primary header-cta" href="https://t.me/iosxiaoluo" rel="nofollow">官方对接</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow"><i></i>虚拟机集群 · 协议通道 · 三通道调度</span>
+      <h1>苹果 <em>iMessage 群发系统</em><br>面向海外客户开发的基础设施</h1>
+      <p class="lead">基于 macOS 虚拟机集群与自有协议通道构建的批量触达方案。不依赖实体手机、不依赖第三方短信通道，可批量下发图文与链接，支持 RCS / SMS 双通道、苹果 ID 协议注册、外显身份配置与定时自动化运行。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://t.me/iosxiaoluo" rel="nofollow">获取方案报价</a>
+        <a class="btn btn-light" href="https://t.me/imqunfa999" rel="nofollow">查看实操演示频道</a>
+      </div>
+      <div class="hero-meta">
+        <span><b>十年</b>苹果生态实操</span>
+        <span><b>三通道</b>iMessage / RCS / SMS</span>
+        <span><b>官方唯一</b>对接 @iosxiaoluo</span>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <span class="float-badge"><span class="dot"></span><span><b>1000+</b>虚拟机节点池</span></span>
+      <img src="/shot-send.jpg" alt="macOS 虚拟机内 iMessage 批量发送与客户实时回复" width="1200" height="688">
+      <figcaption class="cap">虚拟机内批量发送，客户实时回复（苹果原生通道送达）</figcaption>
+    </figure>
   </div>
 </div>
 
-<div class="wrap">
-
-  <h1>苹果 <span>iMessage 群发系统</span>：虚拟机 + 协议通道，批量触达海外客户</h1>
-
-  <p class="lead">基于 macOS 虚拟机与自有协议通道构建的批量触达方案，不依赖手机、不依赖第三方短信通道，可批量下发图文与链接，支持 RCS 短信群发、苹果 ID 协议注册、外显号码可选与定时自动运行。</p>
-
-  <a class="cta" href="https://t.me/iosxiaoluo" rel="nofollow">联系官方对接</a>
-  <a class="cta alt" href="https://t.me/imqunfa999" rel="nofollow">查看实操演示频道</a>
-
-  <div class="trust">
-    <span>十年一线实操经验</span>
-    <span>2.15K 订阅演示频道</span>
-    <span>虚拟机集群 · 协议通道</span>
-    <span>支持 RCS / 短信双通道</span>
-  </div>
-
-  <h2 id="shots">真实运行界面</h2>
-  <p>以下均为系统实际运行截图，客户号码已做打码处理。</p>
-
-  <figure class="fig">
-    <img src="/shot-send.jpg" alt="macOS 虚拟机内 iMessage 批量发送与客户实时回复" loading="lazy" width="1200" height="688">
-    <figcaption>虚拟机内 iMessage 批量发送，客户实时回复（蓝气泡为苹果原生通道送达）</figcaption>
-  </figure>
-
-  <figure class="fig">
-    <img src="/shot-console.jpg" alt="群发控制台：虚拟机数量统计与任务批次完成日志" loading="lazy" width="1200" height="977">
-    <figcaption>群发控制台：虚拟机池统计与任务批次完成日志，单节点按批次自动轮转</figcaption>
-  </figure>
-
-  <figure class="fig">
-    <img src="/shot-appleid.jpg" alt="苹果 ID 协议注册后台：并发注册与成功统计" loading="lazy" width="1200" height="515">
-    <figcaption>苹果 ID 协议注册后台：百线程并发注册，实时统计成功数量并可批量导出</figcaption>
-  </figure>
-
-  <h2 id="system">这套系统解决什么问题</h2>
-  <p>传统国际短信按条计费、到达率受运营商通道影响，且很难做富媒体。iMessage 走苹果自有网络通道，到达形态是原生蓝气泡，支持图片、链接与按钮，打开率显著高于普通短信。系统把这套通道做成可批量调度、可统计的产线。</p>
-  <ul>
-    <li><strong>虚拟机集群调度</strong>：多台 macOS 虚拟机各自绑定独立 Apple ID，分布式下发，单节点故障不影响整体任务</li>
-    <li><strong>协议级通道</strong>：不依赖真机，避免设备矩阵的采购与运维成本</li>
-    <li><strong>RCS 与短信群发</strong>：同一后台可切换 iMessage 与 RCS/短信通道，按目标市场选择</li>
-    <li><strong>苹果 ID 协议注册</strong>：批量生成与养护可用账号池，供给群发任务</li>
-    <li><strong>外显配置</strong>：可指定外显手机号或邮箱，提升可信度</li>
-    <li><strong>自动化运行</strong>：定时任务、发送频率控制、送达与回复统计报表</li>
-  </ul>
-
-  <div class="box">
-    <h3>虚拟机群发 · 四项全自动</h3>
-    <ul>
-      <li>一键批量创建 macOS 虚拟机（自动）</li>
-      <li>一键批量群发 iMessage（自动）</li>
-      <li>后台统计发送报告（自动）</li>
-      <li>支持人工回复精聊（手动）</li>
-    </ul>
-    <p style="margin-top:8px">不限地区、不限网络 IP，全球号码可发；全程在 Windows 电脑上自动化运行，不需要人手守着一台台机器。</p>
-  </div>
-
-  <div class="box">
-    <h3>苹果 ID 协议注册 · 供给群发账号池</h3>
-    <ul>
-      <li>支持百线程同时批量注册，注册成功可直接上机使用</li>
-      <li>自动填写资料（AI 随机生成）</li>
-      <li>自动填写 ID 密码（AI 随机生成）</li>
-      <li>后台注册报告自动统计，支持按数量批量导出</li>
-    </ul>
-  </div>
-
-  <h2 id="plans">服务方案</h2>
-  <p>按虚拟机节点数量与交付方式分三档。节点越多单条成本越低，具体报价与可用地区以 Telegram 沟通为准。</p>
-  <div class="plans">
-    <div class="plan">
-      <h4>试用验证</h4>
-      <div class="who">先验证通道与到达率</div>
-      <div class="price">按周计费<small>单节点起步</small></div>
-      <ul>
-        <li>单节点环境搭建</li>
-        <li>通道可用性验证</li>
-        <li>小批量真实投放测试</li>
-        <li>到达率与回复数据反馈</li>
-      </ul>
-      <a class="pbtn" href="https://t.me/iosxiaoluo" rel="nofollow">询价</a>
-    </div>
-    <div class="plan hot">
-      <h4>标准部署</h4>
-      <div class="who">主力方案，适合稳定投放</div>
-      <div class="price">按节点数报价<small>5–20 节点</small></div>
-      <ul>
-        <li>虚拟机集群部署与调度</li>
-        <li>独立 Apple ID 与 IP 环境</li>
-        <li>三通道切换（iMessage/RCS/SMS）</li>
-        <li>定时任务与频率控制</li>
-        <li>送达与回复统计报表</li>
-      </ul>
-      <a class="pbtn" href="https://t.me/iosxiaoluo" rel="nofollow">获取报价</a>
-    </div>
-    <div class="plan">
-      <h4>规模化集群</h4>
-      <div class="who">大团队 / 服务商</div>
-      <div class="price">定制方案<small>50 节点以上</small></div>
-      <ul>
-        <li>大规模节点池与账号池</li>
-        <li>独立出口 IP 与代理池配置</li>
-        <li>多地区分流与合规适配</li>
-        <li>专属运维与故障响应</li>
-      </ul>
-      <a class="pbtn" href="https://t.me/iosxiaoluo" rel="nofollow">定制咨询</a>
+<section style="padding:0">
+  <div class="stats-in">
+    <div class="stats-card">
+      <div class="stat"><b>1000<i>+</i></b><span>虚拟机节点池规模</span></div>
+      <div class="stat"><b>1537<i>+</i></b><span>苹果 ID 注册成功量</span></div>
+      <div class="stat"><b>2.15<i>K</i></b><span>演示频道订阅</span></div>
+      <div class="stat"><b>10<i>年</i></b><span>苹果生态一线实操</span></div>
     </div>
   </div>
+</section>
 
-  <h2 id="flow">典型使用流程</h2>
-  <h3>1. 名单准备</h3>
-  <p>导入目标客户号码，系统按号段与地区自动分流，先做空号与格式清洗，降低无效发送。</p>
-  <h3>2. 通道配置</h3>
-  <p>选择 iMessage 或 RCS/短信通道，设置外显身份与单节点发送频率，避免触发苹果侧的风控阈值。</p>
-  <h3>3. 内容与任务</h3>
-  <p>上传图文素材，设置定时启动与分批策略，任务运行中可实时查看送达量与回复情况。</p>
-  <h3>4. 人工跟进</h3>
-  <p>高意向回复可转入人工精聊，形成从批量触达到一对一成交的闭环。</p>
-
-  <h2>深入阅读</h2>
-  <div class="box">
-    <h3><a href="/imessage-qunfa-jiaoben.html">iMessage 群发脚本怎么写</a></h3>
-    <p>AppleScript 本机脚本、多机调度、协议脚本、虚拟机集群四种实现方式的天花板对比，附可直接改用的代码与常见报错处理。</p>
-    <h3><a href="/xuniji-qunfa.html">虚拟机 iMessage 群发怎么做</a></h3>
-    <p>单台主机能跑几个节点、IP 和 DNS 怎么配、单节点频率压到多少才不掉号、账号池按消耗品怎么管。</p>
-    <h3><a href="/rcs.html">RCS 群发与 iMessage、国际短信的区别</a></h3>
-    <p>三个通道的覆盖机型、打开率与成本对比，什么场景该切 RCS，以及 RCS 落地最容易踩的三个坑。</p>
-    <h3><a href="/apple-id.html">苹果 ID 批量注册与养号</a></h3>
-    <p>协议注册与手动注册的差别、注册端环境要干净的三样东西、新号养护节奏、五种封号原因的排查顺序。</p>
+<section id="capability">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kicker">Capability</div>
+      <h2>六项核心能力，构成一条可批量调度的产线</h2>
+      <p>传统国际短信按条计费、到达率受运营商通道影响，且难以承载富媒体。iMessage 走苹果自有网络通道，到达形态为原生蓝气泡，支持图片、链接与按钮，打开率显著高于普通短信。</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="ico">▣</div>
+        <h3>虚拟机集群调度</h3>
+        <p>多台 macOS 虚拟机各自绑定独立 Apple ID，分布式下发，单节点故障不影响整体任务；一键批量创建与回收。</p>
+      </div>
+      <div class="card">
+        <div class="ico">⚡</div>
+        <h3>协议级通道</h3>
+        <p>不依赖实体手机，避免设备矩阵的采购与运维成本，节点规模靠软件扩展，边际成本低。</p>
+      </div>
+      <div class="card">
+        <div class="ico">⇄</div>
+        <h3>RCS / SMS 双通道</h3>
+        <p>同一后台可切换 iMessage 与 RCS、国际短信通道，按目标市场的机型覆盖情况选择最优路径。</p>
+      </div>
+      <div class="card">
+        <div class="ico">◎</div>
+        <h3>苹果 ID 协议注册</h3>
+        <p>百线程并发注册，AI 随机生成资料与密码，后台自动统计成功率，按数量批量导出直接上机使用。</p>
+      </div>
+      <div class="card">
+        <div class="ico">✆</div>
+        <h3>外显身份配置</h3>
+        <p>可指定外显手机号或邮箱，配合落地页面提升可信度，降低陌生号码的拦截与忽略率。</p>
+      </div>
+      <div class="card">
+        <div class="ico">▤</div>
+        <h3>自动化与报表</h3>
+        <p>定时任务、分批策略、发送频率控制与送达/回复统计报表，全程在 Windows 端自动化运行。</p>
+      </div>
+    </div>
   </div>
+</section>
 
-  <h2 id="faq">常见问题</h2>
-  <div class="faq">
-    <h3>iMessage 群发会不会封号？</h3>
-    <p>会，苹果对高频批量发送有监控。系统通过单节点频率限制、账号轮换与独立 IP 环境降低风险，但不能承诺零封号，实际稳定性取决于发送节奏与内容合规度。</p>
-
-    <h3>一天能发多少条？</h3>
-    <p>取决于虚拟机节点数量与单节点频率设置。单节点保守配置下每小时数十条，按节点数线性叠加；激进频率会显著提高封号概率，不建议。</p>
-
-    <h3>怎么收费？可以先试用吗？</h3>
-    <p>按虚拟机节点数量与交付方式报价，支持从小规模单节点起步验证到达率，确认效果后再扩节点。具体价格 Telegram <a href="https://t.me/iosxiaoluo" rel="nofollow">@iosxiaoluo</a> 沟通。</p>
-
-    <h3>和真机群控有什么区别？</h3>
-    <p>真机群控需要采购与维护大量 iPhone，成本高、扩展慢；虚拟机协议方案靠软件节点扩展，边际成本低，但对协议稳定性和风控对抗要求更高。</p>
-
-    <h3>支持哪些地区？</h3>
-    <p>主要面向北美与欧洲市场，iMessage 渗透率高的地区效果最好；亚洲市场可切 RCS 或短信通道。</p>
-
-    <h3>怎么对接、有没有演示？</h3>
-    <p>Telegram 联系 <a href="https://t.me/iosxiaoluo" rel="nofollow">@iosxiaoluo</a>，可安排远程实操演示。公开演示与客户案例在频道 <a href="https://t.me/imqunfa999" rel="nofollow">@imqunfa999</a>。认准唯一对接账号，其余同名均为仿冒。</p>
+<section id="shots" class="alt">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kicker">Screenshots</div>
+      <h2>真实运行界面</h2>
+      <p>以下均为系统实际运行截图，涉及客户号码的部分已做打码处理。</p>
+    </div>
+    <div class="figs">
+      <figure class="fig">
+        <img src="/shot-console.jpg" alt="群发控制台：虚拟机池统计与任务批次完成日志" loading="lazy" width="1200" height="977">
+        <figcaption><b>群发控制台</b>　虚拟机池规模与任务批次完成日志，单节点按批次自动轮转，批次可追溯</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="/shot-appleid.jpg" alt="苹果 ID 协议注册后台：并发注册与成功统计" loading="lazy" width="1200" height="515">
+        <figcaption><b>苹果 ID 注册后台</b>　百线程并发注册，实时统计成功数量，支持按数量批量导出</figcaption>
+      </figure>
+    </div>
   </div>
+</section>
 
-  <h2>关于我们</h2>
-  <p>专注苹果生态批量触达与国际客户开发，服务跨境卖家、外贸团队与海外获客服务商。十年一线实操经验，覆盖虚拟机群发、协议注册与多平台内容分发。</p>
+<section id="plans">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kicker">Plans</div>
+      <h2>服务方案</h2>
+      <p>按虚拟机节点数量与交付方式分三档。节点越多单条成本越低，具体报价、可用地区与交付周期以官方对接沟通为准。</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>试用验证</h3>
+        <div class="who">先验证通道与到达率</div>
+        <div class="price">按周计费<small>单节点起步</small></div>
+        <ul>
+          <li>单节点环境搭建</li>
+          <li>通道可用性验证</li>
+          <li>小批量真实投放测试</li>
+          <li>到达率与回复数据反馈</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://t.me/iosxiaoluo" rel="nofollow">询价</a>
+      </div>
+      <div class="plan featured">
+        <span class="badge">主力方案</span>
+        <h3>标准部署</h3>
+        <div class="who">适合稳定投放的团队</div>
+        <div class="price">按节点数报价<small>5–20 节点</small></div>
+        <ul>
+          <li>虚拟机集群部署与任务调度</li>
+          <li>独立 Apple ID 与出口环境</li>
+          <li>三通道切换（iMessage / RCS / SMS）</li>
+          <li>定时任务与发送频率控制</li>
+          <li>送达与回复统计报表</li>
+        </ul>
+        <a class="btn btn-primary" href="https://t.me/iosxiaoluo" rel="nofollow">获取报价</a>
+      </div>
+      <div class="plan">
+        <h3>规模化集群</h3>
+        <div class="who">大团队 / 海外获客服务商</div>
+        <div class="price">定制方案<small>50 节点以上</small></div>
+        <ul>
+          <li>大规模节点池与账号池</li>
+          <li>独立出口 IP 与代理池配置</li>
+          <li>多地区分流与合规适配</li>
+          <li>专属运维与故障响应</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://t.me/iosxiaoluo" rel="nofollow">定制咨询</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <footer>
-    © 2026 iMessage 群发系统 · 官方唯一对接：Telegram @iosxiaoluo<br>
-    本站内容仅用于产品说明，请在遵守当地法律法规与平台规则的前提下使用。
-  </footer>
+<section id="flow" class="alt">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kicker">Process</div>
+      <h2>交付与运行流程</h2>
+      <p>从名单准备到人工跟进，四个环节构成从批量触达到一对一成交的闭环。</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="n">STEP 01</div>
+        <h3>名单准备</h3>
+        <p>导入目标客户号码，按号段与地区自动分流，先做空号与格式清洗，降低无效发送。</p>
+      </div>
+      <div class="step">
+        <div class="n">STEP 02</div>
+        <h3>通道配置</h3>
+        <p>选择 iMessage 或 RCS/短信通道，设置外显身份与单节点发送频率，避免触发风控阈值。</p>
+      </div>
+      <div class="step">
+        <div class="n">STEP 03</div>
+        <h3>内容与任务</h3>
+        <p>上传图文素材，设置定时启动与分批策略，运行中实时查看送达量与回复情况。</p>
+      </div>
+      <div class="step">
+        <div class="n">STEP 04</div>
+        <h3>人工跟进</h3>
+        <p>高意向回复转入人工精聊，形成从批量触达到一对一成交的完整链路。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="docs">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kicker">Documentation</div>
+      <h2>技术文档</h2>
+      <p>面向技术负责人与运维的实操说明，包含实现方式对比、环境配置与常见故障排查。</p>
+    </div>
+    <div class="docs">
+      <a class="doc" href="/imessage-qunfa-jiaoben.html">
+        <h3>iMessage 群发脚本怎么写</h3>
+        <p>AppleScript 本机脚本、多机调度、协议脚本、虚拟机集群四种实现方式的天花板对比，附可直接改用的代码与常见报错处理。</p>
+        <span class="more">阅读全文</span>
+      </a>
+      <a class="doc" href="/xuniji-qunfa.html">
+        <h3>虚拟机 iMessage 群发怎么做</h3>
+        <p>单台主机能跑几个节点、IP 和 DNS 怎么配、单节点频率压到多少才不掉号、账号池按消耗品怎么管。</p>
+        <span class="more">阅读全文</span>
+      </a>
+      <a class="doc" href="/rcs.html">
+        <h3>RCS 群发与 iMessage、国际短信的区别</h3>
+        <p>三个通道的覆盖机型、打开率与成本对比，什么场景该切 RCS，以及 RCS 落地最容易踩的三个坑。</p>
+        <span class="more">阅读全文</span>
+      </a>
+      <a class="doc" href="/apple-id.html">
+        <h3>苹果 ID 批量注册与养号</h3>
+        <p>协议注册与手动注册的差别、注册端环境要干净的三样东西、新号养护节奏、五种封号原因的排查顺序。</p>
+        <span class="more">阅读全文</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="narrow">
+    <div class="sec-head">
+      <div class="kicker">FAQ</div>
+      <h2>常见问题</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>iMessage 群发会不会封号？</summary>
+        <div class="ans">会，苹果对高频批量发送存在监控机制。系统通过单节点频率限制、账号轮换与独立出口环境降低风险，但无法承诺零封号，实际稳定性取决于发送节奏、内容合规度与账号养护质量。</div>
+      </details>
+      <details>
+        <summary>一天能发多少条？</summary>
+        <div class="ans">取决于虚拟机节点数量与单节点频率设置。单节点保守配置下每小时数十条，按节点数线性叠加；激进频率会显著提高封号概率，不建议以牺牲账号寿命换短期量。</div>
+      </details>
+      <details>
+        <summary>怎么收费？可以先试用吗？</summary>
+        <div class="ans">按虚拟机节点数量与交付方式报价，支持从小规模单节点起步验证到达率，确认效果后再扩节点。具体价格请通过 Telegram 官方账号沟通。</div>
+      </details>
+      <details>
+        <summary>和真机群控有什么区别？</summary>
+        <div class="ans">真机群控需要采购与维护大量 iPhone，成本高、扩展慢；虚拟机协议方案靠软件节点扩展，边际成本低，但对协议稳定性与风控对抗能力要求更高。</div>
+      </details>
+      <details>
+        <summary>支持哪些地区？</summary>
+        <div class="ans">主要面向北美与欧洲市场，iMessage 渗透率高的地区效果最好；亚洲及新兴市场可切换 RCS 或国际短信通道。号码层面不限地区、不限网络 IP。</div>
+      </details>
+      <details>
+        <summary>怎么对接、有没有演示？</summary>
+        <div class="ans">Telegram 联系官方唯一对接 <a href="https://t.me/iosxiaoluo" rel="nofollow">@iosxiaoluo</a>，可安排远程实操演示。公开演示与客户案例在频道 <a href="https://t.me/imqunfa999" rel="nofollow">@imqunfa999</a>。其余同名账号均为仿冒。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <div class="container cta-in">
+    <div>
+      <h2>先验证到达率，再决定部署规模</h2>
+      <p>支持单节点起步试用，确认通道可用性与实际回复数据后，再按需扩展节点数量。官方唯一对接 @iosxiaoluo。</p>
+    </div>
+    <div class="hero-actions" style="margin:0">
+      <a class="btn btn-primary" href="https://t.me/iosxiaoluo" rel="nofollow">联系官方对接</a>
+      <a class="btn btn-light" href="https://t.me/imqunfa999" rel="nofollow">先看演示频道</a>
+    </div>
+  </div>
 </div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <div class="footer-logo"><span class="mark">iM</span><span>苹果 iMessage 群发系统</span></div>
+        <p>专注苹果生态批量触达与国际客户开发，服务跨境卖家、外贸团队与海外获客服务商。十年一线实操经验，覆盖虚拟机群发、协议注册与多平台内容分发。</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <a href="#capability">产品能力</a>
+        <a href="#shots">运行效果</a>
+        <a href="#plans">服务方案</a>
+        <a href="#flow">交付流程</a>
+        <a href="#faq">常见问题</a>
+      </div>
+      <div>
+        <h4>技术文档</h4>
+        <a href="/imessage-qunfa-jiaoben.html">群发脚本实现</a>
+        <a href="/xuniji-qunfa.html">虚拟机群发</a>
+        <a href="/rcs.html">RCS 通道对比</a>
+        <a href="/apple-id.html">苹果 ID 注册</a>
+      </div>
+      <div>
+        <h4>官方联系方式</h4>
+        <a href="https://t.me/iosxiaoluo" rel="nofollow">Telegram @iosxiaoluo</a>
+        <a href="https://t.me/imqunfa999" rel="nofollow">演示频道 @imqunfa999</a>
+        <a href="https://t.me/iosxiaoluo_bot" rel="nofollow">机器人 @iosxiaoluo_bot</a>
+        <p style="font-size:12.5px;color:#6b7d96;margin-top:12px">官方唯一对接账号，其余同名均为仿冒。</p>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 imessage.cc · 苹果 iMessage 群发系统</span>
+      <span>本站内容仅用于产品说明，请在遵守当地法律法规与平台规则的前提下使用。</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* 浮窗「复制账号」：优先 Clipboard API，失败降级 execCommand */
+(function(){
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      var v = btn.getAttribute('data-copy');
+      var done = function(){
+        var html = btn.innerHTML;
+        btn.innerHTML = '已复制 ✓';
+        btn.classList.add('ok');
+        setTimeout(function(){ btn.innerHTML = html; btn.classList.remove('ok'); }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(v).then(done).catch(function(){ fallback(v, done); });
+      } else {
+        fallback(v, done);
+      }
+    });
+  });
+  function fallback(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch(err) {}
+    document.body.removeChild(ta);
+    cb();
+  }
+})();
+</script>
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type":"Question","name":"iMessage 群发会不会封号？","acceptedAnswer":{"@type":"Answer","text":"会，苹果对高频批量发送有监控。系统通过单节点频率限制、账号轮换与独立 IP 环境降低风险，但不能承诺零封号。"}},
+    {"@type":"Question","name":"iMessage 群发会不会封号？","acceptedAnswer":{"@type":"Answer","text":"会，苹果对高频批量发送存在监控机制。系统通过单节点频率限制、账号轮换与独立出口环境降低风险，但无法承诺零封号。"}},
     {"@type":"Question","name":"iMessage 群发一天能发多少条？","acceptedAnswer":{"@type":"Answer","text":"取决于虚拟机节点数量与单节点频率设置。单节点保守配置下每小时数十条，按节点数线性叠加。"}},
     {"@type":"Question","name":"怎么收费？可以先试用吗？","acceptedAnswer":{"@type":"Answer","text":"按虚拟机节点数量与交付方式报价，支持从小规模单节点起步验证到达率，确认效果后再扩节点。"}},
-    {"@type":"Question","name":"虚拟机和真机群控有什么区别？","acceptedAnswer":{"@type":"Answer","text":"真机群控需要采购维护大量 iPhone，成本高扩展慢；虚拟机协议方案靠软件节点扩展，边际成本低，但对协议稳定性和风控对抗要求更高。"}},
-    {"@type":"Question","name":"支持哪些地区？","acceptedAnswer":{"@type":"Answer","text":"主要面向北美与欧洲市场，iMessage 渗透率高的地区效果最好；亚洲市场可切换 RCS 或短信通道。"}}
+    {"@type":"Question","name":"虚拟机和真机群控有什么区别？","acceptedAnswer":{"@type":"Answer","text":"真机群控需要采购维护大量 iPhone，成本高扩展慢；虚拟机协议方案靠软件节点扩展，边际成本低，但对协议稳定性与风控对抗要求更高。"}},
+    {"@type":"Question","name":"支持哪些地区？","acceptedAnswer":{"@type":"Answer","text":"主要面向北美与欧洲市场，iMessage 渗透率高的地区效果最好；亚洲及新兴市场可切换 RCS 或国际短信通道。"}}
   ]
 }
 </script>
