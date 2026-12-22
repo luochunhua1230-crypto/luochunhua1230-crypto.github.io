@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iMessage Bulk Sending Script: 4 Implementation Paths Compared</title>
+<meta name="description" content="Four ways to build an iMessage bulk sending script compared: local AppleScript, multi-machine scheduling, protocol clients and macOS VM clusters. Working AppleScript, the errors you will hit, and why a single Mac caps out after a few hundred messages.">
+<meta name="keywords" content="imessage bulk sender script,imessage applescript bulk,imessage automation script,bulk imessage macos,imessage sending script,imessage script">
+<link rel="canonical" href="https://imessage.cc/en-imessage-bulk-script.html">
+<link rel="alternate" hreflang="zh-CN" href="https://imessage.cc/imessage-qunfa-jiaoben.html">
+<link rel="alternate" hreflang="en" href="https://imessage.cc/en-imessage-bulk-script.html">
+<link rel="alternate" hreflang="x-default" href="https://imessage.cc/en-imessage-bulk-script.html">
+<meta property="og:title" content="iMessage Bulk Sending Script: 4 Implementation Paths Compared">
+<meta property="og:description" content="AppleScript, multi-machine scheduling, protocol clients and VM clusters — what each one can carry, and where it breaks.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://imessage.cc/en-imessage-bulk-script.html">
+<style>
+  :root{--bg:#0b1020;--fg:#e8edf7;--sub:#9fb0cc;--acc:#4da3ff;--line:#1e2a44}
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,#080d1a,#0b1020 40%,#080d1a);color:var(--fg);
+       font:16px/1.75 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:56px 22px 72px}
+  h1{font-size:29px;line-height:1.35;margin:0 0 16px}
+  h1 span{color:var(--acc)}
+  h2{font-size:21px;margin:44px 0 12px;padding-left:12px;border-left:3px solid var(--acc)}
+  h3{font-size:17px;margin:22px 0 6px}
+  p{color:var(--sub);margin:10px 0}
+  .lead{font-size:17px;color:#c7d4ea}
+  .cta{display:inline-block;margin:22px 10px 0 0;padding:12px 22px;border-radius:10px;
+       background:linear-gradient(135deg,#2f7cff,#5b4bff);color:#fff;text-decoration:none;font-weight:600}
+  .cta.alt{background:transparent;border:1px solid var(--line);color:var(--fg)}
+  ul,ol{color:var(--sub);padding-left:22px}
+  li{margin:6px 0}
+  .box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:18px 0;background:#0d1428}
+  pre{background:#060a14;border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;
+      font:13px/1.6 "SF Mono",Consolas,Monaco,monospace;color:#b9c8e2}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;color:var(--sub)}
+  th{background:#101a33;color:#c7d4ea}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:#6d7e9c;font-size:13px}
+  a{color:var(--acc)}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+  nav.crumb{font-size:13px;color:#6d7e9c}
+  .lang{font-size:12.5px;font-weight:700;color:var(--sub);border:1px solid var(--line);
+        border-radius:8px;padding:6px 12px;text-decoration:none;white-space:nowrap;transition:.2s}
+  .lang:hover{color:#fff;background:var(--acc);border-color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <nav class="crumb"><a href="/en.html">Home</a> / iMessage bulk sending script</nav>
+    <a class="lang" href="/imessage-qunfa-jiaoben.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+  </div>
+
+  <h1><span>iMessage bulk sending script</span>: from one AppleScript block to a cluster that holds volume</h1>
+
+  <p class="lead">Most people searching for an iMessage bulk sender script want code they can run today. The code is short. What breaks is everything around it — one Mac, one Apple ID, one IP. This page compares the four implementation paths, where each one caps out, and what to change when it does.</p>
+
+  <a class="cta" href="https://t.me/iosxiaoluo" rel="nofollow">Talk to the official contact</a>
+  <a class="cta alt" href="https://t.me/imqunfa999" rel="nofollow">Watch a live demo</a>
+
+  <h2>The short answer</h2>
+  <p>A sending script only does three things: read numbers, drive the Messages app to send, record the result. None of those decide whether the run survives. What decides it is the layer outside the script — how many Apple IDs sit on one machine, whether the egress IP is stable, and whether the send cadence looks human.</p>
+  <p>So pick the implementation by the volume you need, not by how easy the code is to write.</p>
+
+  <table>
+    <tr><th>Implementation</th><th>Suitable volume</th><th>Main bottleneck</th><th>Barrier to entry</th></tr>
+    <tr><td>Local AppleScript</td><td>A few hundred / day</td><td>GUI blocking on one machine, single Apple ID</td><td>Low</td></tr>
+    <tr><td>Multi-machine scheduling</td><td>A few thousand / day</td><td>Hardware procurement, power, uptime</td><td>Medium</td></tr>
+    <tr><td>Protocol client</td><td>10k+ / day</td><td>Protocol maintenance, anti-abuse arms race</td><td>High</td></tr>
+    <tr><td>VM cluster + scheduler</td><td>10k+ / day</td><td>Environment isolation and IP planning</td><td>Medium-high</td></tr>
+  </table>
+
+  <h2>Path 1: local AppleScript</h2>
+  <p>macOS ships the Messages app with an AppleScript interface. That is the shortest path and needs no third-party tooling. The basic shape reads numbers from a text file, sets a recipient and sends:</p>
+
+  <pre>tell application "Messages"
+  set targetService to 1st account whose service type = iMessage
+  set targetBuddy to participant "12065550100" of targetService
+  send "Sample message" to targetBuddy
+end tell</pre>
+
+  <p>Wrap it in a loop with logging and it runs: numbers in a txt file, one line per send, failures written to a separate file. Four details are not optional:</p>
+  <ul>
+    <li>Numbers must carry the country code. Without it the number is treated as local and every international recipient fails</li>
+    <li>Add randomised waits inside the loop. A fixed interval in seconds is the most obvious machine fingerprint there is</li>
+    <li>Check whether a number is registered with iMessage before sending. Unregistered numbers fall back to SMS and you pay for a message nobody reads</li>
+    <li>Never use <code>display dialog</code> or similar popups. The script stops and waits for a human click</li>
+  </ul>
+
+  <div class="box">
+    <p><strong>The hard ceiling:</strong> one Mac can hold one Apple ID, and one Apple ID has a fixed daily ceiling. Exceed it and the account is limited. The capacity of a single-machine script is therefore the capacity of one account, no matter how elegant the code is.</p>
+  </div>
+
+  <h2>Path 2: multi-machine scheduling</h2>
+  <p>The most direct way past the single-machine ceiling is more machines: one Apple ID per Mac or Hackintosh, with a scheduling layer on top — a central node shards the number list, hands each shard to a machine, and collects receipts.</p>
+  <p>The problem is operational. Real hardware has to be bought, powered, cooled, and repaired when a disk dies or an OS update breaks the Messages app. Past a few dozen machines, your day shifts from "how do I send more" to "which box is offline again". That is the usual reason teams move to virtual machines.</p>
+
+  <h2>Path 3: protocol client</h2>
+  <p>Skip the Messages GUI and implement Apple's push protocol directly — registration, authentication and delivery handled by your own client. The upside is that the single-machine limit disappears: one server can drive hundreds or thousands of accounts with no GUI blocking.</p>
+  <p>The cost is that there is no public documentation, the protocol changes, and abuse detection keeps tightening. A build that works today can fail wholesale two weeks later and needs continuous maintenance. This path suits teams with permanent engineering capacity, not someone who wants to send one list.</p>
+
+  <h2>Path 4: VM cluster plus a scheduler</h2>
+  <p>Take the Path 1 script and drop it, unchanged, into dozens of macOS virtual machines — each with its own Apple ID and its own egress IP — and shard work across them from a scheduler. You are trading compute for hardware procurement.</p>
+  <ul>
+    <li>Start at 4 GB RAM per node, NVMe storage on the host. The bottleneck is disk I/O, not CPU</li>
+    <li>One static residential IP per node. Never let several nodes share one egress</li>
+    <li>Timezone, system language and DNS must match the IP's region</li>
+    <li>Add capacity by adding nodes, not by speeding up a single node</li>
+  </ul>
+  <p>The details are expanded on <a href="/en-vm-imessage-bulk-sending.html">iMessage bulk sending from macOS virtual machines</a>; where the accounts come from is on <a href="/en-apple-id-registration.html">bulk Apple ID registration and warming</a>.</p>
+
+  <h2>What goes wrong once the script is running</h2>
+
+  <h3>It dies completely after one or two hundred messages</h3>
+  <p>Look at the failure shape first. If every send returns undelivered, the Apple ID has been limited — that is not a script bug. If only some fail, check how many numbers in the list are not registered with iMessage. When failures pass roughly 20% of the batch, pull that node immediately and retry with a different account.</p>
+
+  <h3>"Messages not found" or a permission denial</h3>
+  <p>Under System Settings → Privacy &amp; Security → Automation, grant control of Messages to whatever runs the script: Terminal if you run it from the command line, the app bundle itself if you packaged one. The process has to be restarted before the grant takes effect.</p>
+
+  <h3>Sends succeed but recipients never receive anything</h3>
+  <p>This is the "delivered, no receipt" pattern. In most cases account reputation has dropped, and pushing harder only accelerates the ban. Pull the node out of the task pool and run normal conversations on it for a few days.</p>
+
+  <h3>Can the script run on Windows?</h3>
+  <p>AppleScript is macOS only. On Windows you either virtualise macOS or build a protocol client yourself. That is why so many teams end up on virtual machines: a Windows host driving macOS guests is the least painful combination.</p>
+
+  <h2>FAQ</h2>
+
+  <h3>What do I need to know to run an iMessage bulk script?</h3>
+  <p>Editing the numbers and the message text is enough to get it running. Running it reliably needs some process management, log reading and network configuration, because failures almost always happen outside the script itself.</p>
+
+  <h3>How many messages can one AppleScript send per day?</h3>
+  <p>A single Apple ID puts local scripts at a few hundred per day before you hit the limit. More volume requires more accounts and more nodes — rewriting the script will not get you there.</p>
+
+  <h3>Are scripts sold online usable?</h3>
+  <p>Some are, but most are years old and Apple's behaviour has moved on. A more practical route is to take a minimal working structure and harden it yourself in three places: number hygiene, rate control and failure retry.</p>
+
+  <h3>How do I get started, and is there a demo?</h3>
+  <p>Message <a href="https://t.me/iosxiaoluo" rel="nofollow">@iosxiaoluo</a> on Telegram to arrange a remote live demo. Cases and updates are posted on the channel <a href="https://t.me/imqunfa999" rel="nofollow">@imqunfa999</a>. That account is the only official contact; any lookalike is an impersonator.</p>
+
+  <footer>
+    © 2026 iMessage Bulk Sender · Official contact: Telegram @iosxiaoluo<br>
+    This page describes a product. Use it in compliance with local law and platform rules.
+  </footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"What do I need to know to run an iMessage bulk script?","acceptedAnswer":{"@type":"Answer","text":"Editing numbers and message text is enough to run it. Reliable volume needs process management, log reading and network configuration, because most failures happen outside the script."}},
+    {"@type":"Question","name":"How many messages can one AppleScript send per day?","acceptedAnswer":{"@type":"Answer","text":"A single Apple ID caps local scripts at a few hundred per day. Higher volume requires more accounts and more nodes rather than script optimisation."}},
+    {"@type":"Question","name":"Can an iMessage bulk script run on Windows?","acceptedAnswer":{"@type":"Answer","text":"AppleScript is macOS only. On Windows you either run macOS in a virtual machine or build a protocol client. A Windows host with macOS guests is the most common setup."}},
+    {"@type":"Question","name":"Why does a script fail completely after one or two hundred messages?","acceptedAnswer":{"@type":"Answer","text":"If every send is undelivered the Apple ID has been limited rather than the script breaking. If only some fail, check the share of numbers not registered with iMessage. Pull the node when failures exceed about twenty percent."}}
+  ]
+}
+</script>
+</body>
+</html>
