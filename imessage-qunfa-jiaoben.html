@@ -7,6 +7,10 @@
 <meta name="description" content="iMessage 群发脚本的四种实现方式对比：AppleScript 本机脚本、多机脚本调度、协议脚本、虚拟机集群。附可直接改用的 AppleScript 代码、常见报错原因，以及脚本跑到几百条就掉号该怎么处置。">
 <meta name="keywords" content="imessage群发脚本,iMessage群发代码,Applescript群发,苹果群发脚本,iMessage自动化脚本">
 <link rel="canonical" href="https://imessage.cc/imessage-qunfa-jiaoben.html">
+<link rel="alternate" hreflang="zh-CN" href="https://imessage.cc/imessage-qunfa-jiaoben.html">
+<link rel="alternate" hreflang="en" href="https://imessage.cc/en-imessage-bulk-script.html">
+<link rel="alternate" hreflang="x-default" href="https://imessage.cc/en-imessage-bulk-script.html">
+
 <style>
   :root{--bg:#0b1020;--fg:#e8edf7;--sub:#9fb0cc;--acc:#4da3ff;--line:#1e2a44}
   *{box-sizing:border-box}
@@ -32,13 +36,16 @@
   th{background:#101a33;color:#c7d4ea}
   footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:#6d7e9c;font-size:13px}
   a{color:var(--acc)}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+  .lang{font-size:12.5px;font-weight:700;color:var(--sub);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-decoration:none;white-space:nowrap;transition:.2s}
+  .lang:hover{color:#fff;background:var(--acc);border-color:var(--acc)}
   nav.crumb{font-size:13px;color:#6d7e9c;margin-bottom:22px}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <nav class="crumb"><a href="/">首页</a> / iMessage 群发脚本</nav>
+  <div class="top"><nav class="crumb"><a href="/">首页</a> / iMessage 群发脚本</nav><a class="lang" href="/en-imessage-bulk-script.html" hreflang="en" lang="en">EN</a></div>
 
   <h1><span>iMessage 群发脚本</span>怎么写：从一段 AppleScript 到能扛量的集群</h1>
 

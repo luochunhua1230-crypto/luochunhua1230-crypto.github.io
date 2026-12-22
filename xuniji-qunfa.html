@@ -7,6 +7,10 @@
 <meta name="description" content="用 macOS 虚拟机做 iMessage 群发的完整说明：单机承载多少个 Apple ID、虚拟机与真机群控的成本对比、IP 与设备指纹怎么配、单节点频率怎么压、封号后怎么补号。">
 <meta name="keywords" content="虚拟机iMessage群发,虚拟机群发,苹果群发虚拟机,VMware苹果群发,黑苹果群发,iMessage群发方案">
 <link rel="canonical" href="https://imessage.cc/xuniji-qunfa.html">
+<link rel="alternate" hreflang="zh-CN" href="https://imessage.cc/xuniji-qunfa.html">
+<link rel="alternate" hreflang="en" href="https://imessage.cc/en-vm-imessage-bulk-sending.html">
+<link rel="alternate" hreflang="x-default" href="https://imessage.cc/en-vm-imessage-bulk-sending.html">
+
 <style>
   :root{--bg:#0b1020;--fg:#e8edf7;--sub:#9fb0cc;--acc:#4da3ff;--line:#1e2a44}
   *{box-sizing:border-box}
@@ -30,13 +34,16 @@
   th{background:#101a33;color:#c7d4ea}
   footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:#6d7e9c;font-size:13px}
   a{color:var(--acc)}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+  .lang{font-size:12.5px;font-weight:700;color:var(--sub);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-decoration:none;white-space:nowrap;transition:.2s}
+  .lang:hover{color:#fff;background:var(--acc);border-color:var(--acc)}
   nav.crumb{font-size:13px;color:#6d7e9c;margin-bottom:22px}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <nav class="crumb"><a href="/">首页</a> / 虚拟机 iMessage 群发</nav>
+  <div class="top"><nav class="crumb"><a href="/">首页</a> / 虚拟机 iMessage 群发</nav><a class="lang" href="/en-vm-imessage-bulk-sending.html" hreflang="en" lang="en">EN</a></div>
 
   <h1><span>虚拟机 iMessage 群发</span>怎么做：单机承载、IP 配置与频率控制的完整思路</h1>
 
