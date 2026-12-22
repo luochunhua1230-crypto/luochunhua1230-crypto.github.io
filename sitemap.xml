@@ -21,25 +21,73 @@
   </url>
   <url>
     <loc>https://imessage.cc/imessage-qunfa-jiaoben.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://imessage.cc/imessage-qunfa-jiaoben.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imessage.cc/en-imessage-bulk-script.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imessage.cc/en-imessage-bulk-script.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://imessage.cc/en-imessage-bulk-script.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://imessage.cc/imessage-qunfa-jiaoben.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imessage.cc/en-imessage-bulk-script.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imessage.cc/en-imessage-bulk-script.html"/>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://imessage.cc/xuniji-qunfa.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://imessage.cc/xuniji-qunfa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imessage.cc/en-vm-imessage-bulk-sending.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imessage.cc/en-vm-imessage-bulk-sending.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://imessage.cc/en-vm-imessage-bulk-sending.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://imessage.cc/xuniji-qunfa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imessage.cc/en-vm-imessage-bulk-sending.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imessage.cc/en-vm-imessage-bulk-sending.html"/>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://imessage.cc/rcs.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://imessage.cc/rcs.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imessage.cc/en-rcs-vs-imessage.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imessage.cc/en-rcs-vs-imessage.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://imessage.cc/en-rcs-vs-imessage.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://imessage.cc/rcs.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imessage.cc/en-rcs-vs-imessage.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imessage.cc/en-rcs-vs-imessage.html"/>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://imessage.cc/apple-id.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://imessage.cc/apple-id.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imessage.cc/en-apple-id-registration.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imessage.cc/en-apple-id-registration.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://imessage.cc/en-apple-id-registration.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://imessage.cc/apple-id.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://imessage.cc/en-apple-id-registration.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://imessage.cc/en-apple-id-registration.html"/>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
