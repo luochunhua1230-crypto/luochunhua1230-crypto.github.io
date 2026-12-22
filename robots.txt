@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /google3a4005e324beb12f.html
+
+# Google / Bing / Yandex 统一从此处读取站点地图
+Sitemap: https://imessage.cc/sitemap.xml
