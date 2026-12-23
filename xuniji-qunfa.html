@@ -38,6 +38,61 @@
   .lang{font-size:12.5px;font-weight:700;color:var(--sub);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-decoration:none;white-space:nowrap;transition:.2s}
   .lang:hover{color:#fff;background:var(--acc);border-color:var(--acc)}
   nav.crumb{font-size:13px;color:#6d7e9c;margin-bottom:22px}
+
+/* ===== A 浅色商务 + 右侧联系方式 ===== */
+:root{--bg:#f6f7f9;--fg:#101828;--sub:#5a6478;--acc:#1d4ed8;--line:#e3e7ee;
+      --brand:#1d4ed8;--ink:#101828;--muted:#5a6478}
+body{background:#f6f7f9;color:#101828}
+h2{border-left-color:#1d4ed8}
+.lead{color:#3c4759}
+.cta{background:#1d4ed8;color:#fff}
+.cta.alt{background:#fff;border-color:#dfe3ea;color:#101828}
+.box{background:#fff;border-color:#e3e7ee}
+th{background:#eef1f6;color:#33405a}
+td{color:#5a6478}
+pre{background:#0f1729;border-color:#1b2540;color:#d6e2f5}
+code{background:#eef1f6;border-color:#e3e7ee;color:#1d4ed8}
+footer,nav.crumb{color:#8792a6}
+.lang{color:#4a5568;border-color:#dfe3ea}
+
+.rail{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:300;
+  display:flex;flex-direction:column;gap:11px}
+.rail-item{position:relative;display:flex}
+.rail-btn{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;
+  background:#fff;color:#1d4ed8;border:1px solid #dfe4ee;
+  box-shadow:0 6px 18px rgba(16,24,40,.10);cursor:pointer;transition:.2s;text-decoration:none}
+.rail-btn svg{width:24px;height:24px}
+.rail-item:hover .rail-btn{background:#1d4ed8;color:#fff;border-color:#1d4ed8;
+  transform:translateX(-3px);box-shadow:0 10px 26px rgba(29,78,216,.26)}
+.rail-btn .lbl{position:absolute;right:64px;top:50%;transform:translateY(-50%);
+  background:#101828;color:#fff;font-size:12px;padding:6px 11px;border-radius:7px;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:.2s}
+.rail-item:hover .rail-btn .lbl{opacity:1}
+.rail-card{position:absolute;right:66px;top:50%;transform:translateY(-50%) translateX(10px);
+  width:268px;background:#fff;border:1px solid #e3e7ee;border-radius:14px;padding:18px 20px;
+  box-shadow:0 20px 46px rgba(16,24,40,.16);opacity:0;pointer-events:none;transition:.2s;text-align:left}
+.rail-item:hover .rail-card{opacity:1;transform:translateY(-50%) translateX(0);pointer-events:auto}
+.rail-card .rt{font-size:14.5px;font-weight:700;color:#101828;margin-bottom:4px}
+.rail-card .rid{font-size:13px;color:#1d4ed8;font-weight:600;margin-bottom:9px;word-break:break-all}
+.rail-card .rd{font-size:12.5px;color:#5a6478;line-height:1.7;margin-bottom:14px}
+.rail-card .ra{display:block;text-align:center;background:#1d4ed8;color:#fff;font-size:13px;
+  font-weight:600;padding:10px;border-radius:8px;text-decoration:none;box-shadow:none}
+.rail-card .ra:hover{filter:brightness(1.07);text-decoration:none}
+.rail-card .rcopy{display:flex;align-items:center;gap:8px;margin-top:9px}
+.rail-card .rcopy button{flex:1;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
+  padding:9px 8px;border-radius:8px;border:1px solid #dfe4ee;background:#fff;color:#2a3a54;
+  transition:.16s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.rail-card .rcopy button:hover{border-color:#1d4ed8;color:#1d4ed8;background:#f5f8ff}
+.rail-card .rcopy button.ok{border-color:#9fe3c4;background:#eaf9f1;color:#0f8a54}
+.rail-card .rcopy svg{width:13px;height:13px}
+.rail-card:after{content:"";position:absolute;right:-6px;top:50%;margin-top:-6px;width:11px;height:11px;
+  background:#fff;border-right:1px solid #e3e7ee;border-top:1px solid #e3e7ee;transform:rotate(45deg)}
+@media(max-width:1100px){.rail{display:none}}
+@media(max-width:520px){.rail{right:8px}.rail-btn{width:48px;height:48px}}
+
+/* 浮窗：图标下方常驻小字，客户不悬停也看得懂 */
+.rail-item{flex-direction:column;align-items:center;gap:5px}
+.rail-cap{font-size:10.5px;line-height:1;color:#5a6478;letter-spacing:.02em;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -135,6 +190,97 @@
     {"@type":"Question","name":"虚拟机和真机群控哪个稳定？","acceptedAnswer":{"@type":"Answer","text":"真机有系统原生行为兜底，单节点更稳定但成本高、扩展慢；虚拟机边际成本低、扩展快，稳定性取决于协议维护和风控对抗能力。"}}
   ]
 }
+</script>
+<!-- 右侧固定联系浮窗：鼠标移上去展开详情 -->
+<aside class="rail" aria-label="官方联系方式">
+  <div class="rail-item">
+    <a class="rail-btn" href="https://t.me/iosxiaoluo" rel="nofollow" aria-label="Telegram 官方对接">
+      <span class="lbl">官方对接</span>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.7 15.7l-.3 4.2c.4 0 .6-.2.9-.4l2-1.9 4.1 3c.8.4 1.3.2 1.5-.7l2.8-13.1c.2-.9-.4-1.3-1-1L2.6 12.2c-.9.3-.9.8-.2 1l4.3 1.3 9.8-6.2c.4-.3.8-.1.5.2z"/></svg>
+    </a>
+      <span class="rail-cap">对接</span>
+    <div class="rail-card">
+      <div class="rt">官方唯一对接</div>
+      <div class="rid">@iosxiaoluo</div>
+      <div class="rd">产品咨询、方案报价、远程实操演示，均由该账号统一对接。其余同名账号均为仿冒。</div>
+      <a class="ra" href="https://t.me/iosxiaoluo" rel="nofollow">立即对话 →</a>
+      <div class="rcopy">
+        <button type="button" data-copy="@iosxiaoluo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>
+          复制账号
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="rail-item">
+    <a class="rail-btn" href="https://t.me/imqunfa999" rel="nofollow" aria-label="Telegram 演示频道">
+      <span class="lbl">演示频道</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="2.4"/><path d="M6.6 6.6a7.6 7.6 0 000 10.8M17.4 6.6a7.6 7.6 0 010 10.8"/></svg>
+    </a>
+      <span class="rail-cap">频道</span>
+    <div class="rail-card">
+      <div class="rt">实操演示频道</div>
+      <div class="rid">@imqunfa999</div>
+      <div class="rd">2.15K 订阅，定期发布虚拟机群发录屏、任务运行数据与客户案例，可先看效果再做决定。</div>
+      <a class="ra" href="https://t.me/imqunfa999" rel="nofollow">进入频道 →</a>
+      <div class="rcopy">
+        <button type="button" data-copy="@imqunfa999">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>
+          复制账号
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="rail-item">
+    <a class="rail-btn" href="https://t.me/iosxiaoluo_bot" rel="nofollow" aria-label="Telegram 自助机器人">
+      <span class="lbl">自助机器人</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="8" width="16" height="11" rx="3.2"/><path d="M12 4.6v3.4M9.2 13.2h.01M14.8 13.2h.01"/></svg>
+    </a>
+      <span class="rail-cap">机器人</span>
+    <div class="rail-card">
+      <div class="rt">自助查询机器人</div>
+      <div class="rid">@iosxiaoluo_bot</div>
+      <div class="rd">7×24 自助查询套餐、节点规格与交付说明，不用等人也能先看清楚。</div>
+      <a class="ra" href="https://t.me/iosxiaoluo_bot" rel="nofollow">打开机器人 →</a>
+      <div class="rcopy">
+        <button type="button" data-copy="@iosxiaoluo_bot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>
+          复制账号
+        </button>
+      </div>
+    </div>
+  </div>
+</aside>
+<script>
+/* 浮窗「复制账号」 */
+(function(){
+  var OK = '已复制 ✓';
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var v = btn.getAttribute('data-copy');
+      var done = function(){
+        var html = btn.innerHTML;
+        btn.innerHTML = OK;
+        btn.classList.add('ok');
+        setTimeout(function(){ btn.innerHTML = html; btn.classList.remove('ok'); }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(v).then(done).catch(function(){ fallback(v, done); });
+      } else { fallback(v, done); }
+    });
+  });
+  function fallback(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(err) {}
+    document.body.removeChild(ta); cb();
+  }
+})();
 </script>
 </body>
 </html>
