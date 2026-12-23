@@ -285,6 +285,49 @@ p{color:var(--ink2)}
 .rail-card:after{content:"";position:absolute;right:-6px;top:50%;margin-top:-6px;width:11px;height:11px;
   background:#fff;border-right:1px solid #dde5f2;border-top:1px solid #dde5f2;transform:rotate(45deg)}
 @media(max-width:1100px){.rail{display:none}}
+/* ===== 扁平化覆盖 ===== */
+.site-header{background:#fff;backdrop-filter:none}
+.hero{background:#0a1424}
+.hero:before{display:none}
+h1 em{background:none;-webkit-text-fill-color:#9dc0ff;color:#9dc0ff}
+.logo .mark,.footer-logo .mark{background:#2563eb;box-shadow:none}
+.btn-primary{background:#2563eb;box-shadow:none}
+.btn-primary:hover{background:#1d4ed8;transform:none;box-shadow:none}
+.btn-light{background:transparent;border-color:rgba(255,255,255,.4)}
+.btn-light:hover{background:rgba(255,255,255,.1)}
+.stats-card{box-shadow:none;border-radius:10px}
+.stat b{background:none;-webkit-text-fill-color:#1d4ed8;color:#1d4ed8}
+.kicker:before{background:var(--brand)}
+.card:before{background:var(--brand)}
+.card:hover{transform:none;box-shadow:none;border-color:#b9cdec}
+.card .ico{background:#eef3fe}
+.fig,.fig:hover{box-shadow:none}
+.step:hover{transform:none;box-shadow:none;border-color:#c8d8ef}
+.doc:hover{transform:none;box-shadow:none}
+.plan.featured{background:#0b1a33;box-shadow:none;transform:none}
+.badge{background:#7aa8fb;color:#04122a}
+.cta-band{background:#0a1424}
+.cta-band:before{display:none}
+.rail-btn{box-shadow:none}
+.rail-item:hover .rail-btn{background:#2563eb;transform:none;box-shadow:none}
+.rail-card{box-shadow:none}
+.rail-card .ra{background:#2563eb;box-shadow:none}
+
+/* ===== credibility pass ===== */
+.hero-figure{border-radius:10px;box-shadow:none;background:#0d1726;border-color:rgba(122,168,251,.28)}
+.hero-figure:before{content:"";display:block;height:34px;border-bottom:1px solid rgba(122,168,251,.18);
+ background-color:#0f1b2d;
+ background-image:radial-gradient(circle at 18px 17px,#ff5f57 5px,transparent 6px),radial-gradient(circle at 40px 17px,#febc2e 5px,transparent 6px),radial-gradient(circle at 62px 17px,#28c840 5px,transparent 6px);
+ background-repeat:no-repeat}
+.float-badge{display:none}
+.stat-note{grid-column:1/-1;border-top:1px solid var(--line);padding:12px 18px;font-size:12.5px;color:#6b7d96;text-align:left;background:#fbfcfe}
+.figs{grid-template-columns:1fr;justify-items:start}
+.fig{width:100%;max-width:940px}
+.fig img{background:#eef2f7}
+.usecase{padding:28px 0 0}
+.uc-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.uc-row i{font-style:normal;font-size:12px;font-weight:700;color:#7a8ba4;letter-spacing:.08em}
+.uc-row span{font-size:13px;color:#31445f;border:1px solid #dbe3ee;background:#fff;border-radius:8px;padding:7px 13px}
 </style>
 </head>
 <body>
@@ -385,8 +428,8 @@ p{color:var(--ink2)}
     </div>
     <figure class="hero-figure">
       <span class="float-badge"><span class="dot"></span><span><b>1000+</b>VM nodes in the pool</span></span>
-      <img src="/shot-send.jpg" alt="Bulk iMessage delivery inside macOS virtual machines with real-time customer replies" width="1200" height="688">
-      <figcaption class="cap">Bulk sending inside the VM, customer replying in real time (native Apple delivery)</figcaption>
+      <img src="/shot-send.jpg" alt="Bulk iMessage delivery inside macOS virtual machines with real-time customer replies" width="502" height="381">
+      <figcaption class="cap">Captured in production: bulk send from macOS VMs, replies arriving in the native thread · Dec 2026</figcaption>
     </figure>
   </div>
 </div>
@@ -398,9 +441,14 @@ p{color:var(--ink2)}
       <div class="stat"><b>1537<i>+</i></b><span>Apple IDs registered</span></div>
       <div class="stat"><b>2.15<i>K</i></b><span>Demo channel subscribers</span></div>
       <div class="stat"><b>10<i>yrs</i></b><span>Hands-on Apple ecosystem</span></div>
+      <div class="stat-note">Data basis: as of Dec 2026, pulled from our own console and registration backend. Node count is current capacity, not a cumulative total.</div>
     </div>
   </div>
 </section>
+
+<section class="usecase"><div class="container"><div class="uc-row">
+      <i>Typical use</i><span>Cross-border e-commerce · win-back</span><span>DTC stores · abandoned cart</span><span>Local services · reminders</span><span>App growth · first-run activation</span><span>B2B · trade-show follow-up</span>
+    </div></div></section>
 
 <section id="capability">
   <div class="container">
@@ -453,11 +501,11 @@ p{color:var(--ink2)}
     </div>
     <div class="figs">
       <figure class="fig">
-        <img src="/shot-console.jpg" alt="Bulk console with VM pool statistics and per-batch completion logs" loading="lazy" width="1200" height="977">
+        <img src="/shot-console.jpg" alt="Bulk console with VM pool statistics and per-batch completion logs" loading="lazy" width="1200" height="340">
         <figcaption><b>Bulk console</b> — VM pool size and per-batch completion logs. Nodes rotate automatically and every batch stays traceable.</figcaption>
       </figure>
       <figure class="fig">
-        <img src="/shot-appleid.jpg" alt="Apple ID registration backend with concurrent registration and success counts" loading="lazy" width="1200" height="515">
+        <img src="/shot-appleid.jpg" alt="Apple ID registration backend with concurrent registration and success counts" loading="lazy" width="1200" height="330">
         <figcaption><b>Apple ID backend</b> — hundreds of concurrent registration threads with live success counts and bulk export by quantity.</figcaption>
       </figure>
     </div>
@@ -641,7 +689,7 @@ p{color:var(--ink2)}
     <div class="footer-grid">
       <div class="footer-about">
         <div class="footer-logo"><span class="mark">iM</span><span>iMessage Bulk Sender</span></div>
-        <p>Focused on Apple-ecosystem bulk delivery and international customer acquisition, serving cross-border sellers, trading teams and overseas acquisition agencies. Ten years of hands-on experience across VM bulk sending, protocol registration and multi-platform distribution.</p>
+        <p>Focused on Apple-ecosystem bulk delivery and international customer acquisition, serving cross-border sellers, trading teams and overseas acquisition agencies. Ten years of hands-on experience across VM bulk sending, protocol registration and multi-platform distribution.<br><br>Serving the US, Canada, UK, Germany, Japan, Korea, Singapore and Hong Kong. Delivery model: cluster deployment plus remote hand-holding, coordinated on Telegram.</p>
       </div>
       <div>
         <h4>On this page</h4>
@@ -722,6 +770,39 @@ p{color:var(--ink2)}
     {"@type":"Question","name":"How is a VM protocol system different from a physical device farm?","acceptedAnswer":{"@type":"Answer","text":"A device farm requires buying and maintaining many iPhones, which is costly and slow to scale. The VM protocol approach scales in software with low marginal cost."}},
     {"@type":"Question","name":"Which regions are supported?","acceptedAnswer":{"@type":"Answer","text":"Primarily North America and Europe where iMessage penetration is highest; RCS or international SMS can be used for Asia and emerging markets."}}
   ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://imessage.cc/#organization",
+  "name": "iMessage Bulk Sender System",
+  "alternateName": ["imessage.cc", "苹果iMessage群发系统", "iMessage Bulk Sender"],
+  "url": "https://imessage.cc/",
+  "logo": "https://imessage.cc/favicon.ico",
+  "description": "iMessage and RCS bulk sending built on macOS VM clusters and protocol channels, plus bulk Apple ID registration. Official contact @iosxiaoluo.",
+  "sameAs": [
+    "https://t.me/iosxiaoluo",
+    "https://t.me/imqunfa999",
+    "https://t.me/iosxiaoluo_bot",
+    "https://x.com/iosxiaoluo",
+    "https://www.tiktok.com/@iosxiaoluo",
+    "https://www.dailymotion.com/user/iosxiaoluo",
+    "https://www.facebook.com/100095063770607",
+    "https://www.instagram.com/tgiosxiaoluo",
+    "https://blog.csdn.net/2601_95651658",
+    "https://www.cnblogs.com/macos166",
+    "https://juejin.cn/post/7443692862490755109"
+  ],
+  "contactPoint": [{
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "url": "https://t.me/iosxiaoluo",
+    "availableLanguage": ["en", "zh-CN"]
+  }],
+  "areaServed": ["US", "CA", "GB", "DE", "FR", "JP", "AE", "SA"]
 }
 </script>
 </body>

@@ -284,6 +284,49 @@ p{color:var(--ink2)}
 .rail-card:after{content:"";position:absolute;right:-6px;top:50%;margin-top:-6px;width:11px;height:11px;
   background:#fff;border-right:1px solid #dde5f2;border-top:1px solid #dde5f2;transform:rotate(45deg)}
 @media(max-width:1100px){.rail{display:none}}
+/* ===== 扁平化覆盖 ===== */
+.site-header{background:#fff;backdrop-filter:none}
+.hero{background:#0a1424}
+.hero:before{display:none}
+h1 em{background:none;-webkit-text-fill-color:#9dc0ff;color:#9dc0ff}
+.logo .mark,.footer-logo .mark{background:#2563eb;box-shadow:none}
+.btn-primary{background:#2563eb;box-shadow:none}
+.btn-primary:hover{background:#1d4ed8;transform:none;box-shadow:none}
+.btn-light{background:transparent;border-color:rgba(255,255,255,.4)}
+.btn-light:hover{background:rgba(255,255,255,.1)}
+.stats-card{box-shadow:none;border-radius:10px}
+.stat b{background:none;-webkit-text-fill-color:#1d4ed8;color:#1d4ed8}
+.kicker:before{background:var(--brand)}
+.card:before{background:var(--brand)}
+.card:hover{transform:none;box-shadow:none;border-color:#b9cdec}
+.card .ico{background:#eef3fe}
+.fig,.fig:hover{box-shadow:none}
+.step:hover{transform:none;box-shadow:none;border-color:#c8d8ef}
+.doc:hover{transform:none;box-shadow:none}
+.plan.featured{background:#0b1a33;box-shadow:none;transform:none}
+.badge{background:#7aa8fb;color:#04122a}
+.cta-band{background:#0a1424}
+.cta-band:before{display:none}
+.rail-btn{box-shadow:none}
+.rail-item:hover .rail-btn{background:#2563eb;transform:none;box-shadow:none}
+.rail-card{box-shadow:none}
+.rail-card .ra{background:#2563eb;box-shadow:none}
+
+/* ===== 【可信度增强】 ===== */
+.hero-figure{border-radius:10px;box-shadow:none;background:#0d1726;border-color:rgba(122,168,251,.28)}
+.hero-figure:before{content:"";display:block;height:34px;border-bottom:1px solid rgba(122,168,251,.18);
+ background-color:#0f1b2d;
+ background-image:radial-gradient(circle at 18px 17px,#ff5f57 5px,transparent 6px),radial-gradient(circle at 40px 17px,#febc2e 5px,transparent 6px),radial-gradient(circle at 62px 17px,#28c840 5px,transparent 6px);
+ background-repeat:no-repeat}
+.float-badge{display:none}
+.stat-note{grid-column:1/-1;border-top:1px solid var(--line);padding:12px 18px;font-size:12.5px;color:#6b7d96;text-align:left;background:#fbfcfe}
+.figs{grid-template-columns:1fr;justify-items:start}
+.fig{width:100%;max-width:940px}
+.fig img{background:#eef2f7}
+.usecase{padding:28px 0 0}
+.uc-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.uc-row i{font-style:normal;font-size:12px;font-weight:700;color:#7a8ba4;letter-spacing:.08em}
+.uc-row span{font-size:13px;color:#31445f;border:1px solid #dbe3ee;background:#fff;border-radius:8px;padding:7px 13px}
 </style>
 </head>
 <body>
@@ -384,8 +427,8 @@ p{color:var(--ink2)}
     </div>
     <figure class="hero-figure">
       <span class="float-badge"><span class="dot"></span><span><b>1000+</b>虚拟机节点池</span></span>
-      <img src="/shot-send.jpg" alt="macOS 虚拟机内 iMessage 批量发送与客户实时回复" width="1200" height="688">
-      <figcaption class="cap">虚拟机内批量发送，客户实时回复（苹果原生通道送达）</figcaption>
+      <img src="/shot-send.jpg" alt="macOS 虚拟机内 iMessage 批量发送与客户实时回复" width="502" height="381">
+      <figcaption class="cap">实拍：macOS 虚拟机内批量下发，客户在原生会话里回复 · 2026.12</figcaption>
     </figure>
   </div>
 </div>
@@ -397,9 +440,14 @@ p{color:var(--ink2)}
       <div class="stat"><b>1537<i>+</i></b><span>苹果 ID 注册成功量</span></div>
       <div class="stat"><b>2.15<i>K</i></b><span>演示频道订阅</span></div>
       <div class="stat"><b>10<i>年</i></b><span>苹果生态一线实操</span></div>
+      <div class="stat-note">数据口径：截至 2026 年 12 月，取自自有控制台与注册后台；节点数为当前在管数量，非累计值。</div>
     </div>
   </div>
 </section>
+
+<section class="usecase"><div class="container"><div class="uc-row">
+      <i>常见用途</i><span>跨境电商 · 复购召回</span><span>独立站 · 弃单跟进</span><span>本地服务 · 预约提醒</span><span>应用拉新 · 首启激活</span><span>B2B · 展会名单跟进</span>
+    </div></div></section>
 
 <section id="capability">
   <div class="container">
@@ -452,11 +500,11 @@ p{color:var(--ink2)}
     </div>
     <div class="figs">
       <figure class="fig">
-        <img src="/shot-console.jpg" alt="群发控制台：虚拟机池统计与任务批次完成日志" loading="lazy" width="1200" height="977">
+        <img src="/shot-console.jpg" alt="群发控制台：虚拟机池统计与任务批次完成日志" loading="lazy" width="1200" height="340">
         <figcaption><b>群发控制台</b>　虚拟机池规模与任务批次完成日志，单节点按批次自动轮转，批次可追溯</figcaption>
       </figure>
       <figure class="fig">
-        <img src="/shot-appleid.jpg" alt="苹果 ID 协议注册后台：并发注册与成功统计" loading="lazy" width="1200" height="515">
+        <img src="/shot-appleid.jpg" alt="苹果 ID 协议注册后台：并发注册与成功统计" loading="lazy" width="1200" height="330">
         <figcaption><b>苹果 ID 注册后台</b>　百线程并发注册，实时统计成功数量，支持按数量批量导出</figcaption>
       </figure>
     </div>
@@ -640,7 +688,7 @@ p{color:var(--ink2)}
     <div class="footer-grid">
       <div class="footer-about">
         <div class="footer-logo"><span class="mark">iM</span><span>苹果 iMessage 群发系统</span></div>
-        <p>专注苹果生态批量触达与国际客户开发，服务跨境卖家、外贸团队与海外获客服务商。十年一线实操经验，覆盖虚拟机群发、协议注册与多平台内容分发。</p>
+        <p>专注苹果生态批量触达与国际客户开发，服务跨境卖家、外贸团队与海外获客服务商。十年一线实操经验，覆盖虚拟机群发、协议注册与多平台内容分发。<br><br>服务区域：美国、加拿大、英国、德国、日本、韩国、新加坡、中国香港。交付方式：集群部署 + 远程陪跑，对接通道 Telegram。</p>
       </div>
       <div>
         <h4>站内导航</h4>
@@ -721,6 +769,39 @@ p{color:var(--ink2)}
     {"@type":"Question","name":"虚拟机和真机群控有什么区别？","acceptedAnswer":{"@type":"Answer","text":"真机群控需要采购维护大量 iPhone，成本高扩展慢；虚拟机协议方案靠软件节点扩展，边际成本低，但对协议稳定性与风控对抗要求更高。"}},
     {"@type":"Question","name":"支持哪些地区？","acceptedAnswer":{"@type":"Answer","text":"主要面向北美与欧洲市场，iMessage 渗透率高的地区效果最好；亚洲及新兴市场可切换 RCS 或国际短信通道。"}}
   ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://imessage.cc/#organization",
+  "name": "iMessage 群发系统",
+  "alternateName": ["苹果iMessage群发系统", "imessage.cc", "iMessage Bulk Sender"],
+  "url": "https://imessage.cc/",
+  "logo": "https://imessage.cc/favicon.ico",
+  "description": "面向海外市场的 iMessage / RCS 批量触达系统：macOS 虚拟机节点集群、协议级通道、苹果 ID 批量注册，官方唯一对接 @iosxiaoluo。",
+  "sameAs": [
+    "https://t.me/iosxiaoluo",
+    "https://t.me/imqunfa999",
+    "https://t.me/iosxiaoluo_bot",
+    "https://x.com/iosxiaoluo",
+    "https://www.tiktok.com/@iosxiaoluo",
+    "https://www.dailymotion.com/user/iosxiaoluo",
+    "https://www.facebook.com/100095063770607",
+    "https://www.instagram.com/tgiosxiaoluo",
+    "https://blog.csdn.net/2601_95651658",
+    "https://www.cnblogs.com/macos166",
+    "https://juejin.cn/post/7443692862490755109"
+  ],
+  "contactPoint": [{
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "url": "https://t.me/iosxiaoluo",
+    "availableLanguage": ["zh-CN", "en"]
+  }],
+  "areaServed": ["US", "CA", "GB", "DE", "FR", "JP", "AE", "SA"]
 }
 </script>
 </body>
