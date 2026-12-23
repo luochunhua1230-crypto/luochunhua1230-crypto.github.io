@@ -446,6 +446,12 @@ section{padding:96px 0}
   .mfab.open + .mfab-mask{display:block}
   body{padding-bottom:78px}
 }
+/* ===== 能力卡片可点击（仅加交互反馈，不改配色） ===== */
+.cards a.card{display:block;text-decoration:none;color:inherit;transition:border-color .18s ease}
+.cards a.card:hover{border-color:#1d4ed8}
+.cards a.card:hover h3{text-decoration:underline;text-underline-offset:3px}
+.card-more{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:600;color:#1d4ed8;letter-spacing:.2px}
+.cards a.card:hover .card-more{text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -622,36 +628,36 @@ section{padding:96px 0}
       <p>传统国际短信按条计费、到达率受运营商通道影响，且难以承载富媒体。iMessage 走苹果自有网络通道，到达形态为原生蓝气泡，支持图片、链接与按钮，打开率显著高于普通短信。</p>
     </div>
     <div class="cards">
-      <div class="card">
+      <a class="card" href="/xuniji-qunfa.html">
         <div class="ico">▣</div>
         <h3>虚拟机集群调度</h3>
         <p>多台 macOS 虚拟机各自绑定独立 Apple ID，分布式下发，单节点故障不影响整体任务；一键批量创建与回收。</p>
-      </div>
-      <div class="card">
+      <span class="card-more">查看详情 →</span></a>
+      <a class="card" href="/imessage-api.html">
         <div class="ico">⚡</div>
         <h3>协议级通道</h3>
         <p>不依赖实体手机，避免设备矩阵的采购与运维成本，节点规模靠软件扩展，边际成本低。</p>
-      </div>
-      <div class="card">
+      <span class="card-more">查看详情 →</span></a>
+      <a class="card" href="/rcs.html">
         <div class="ico">⇄</div>
         <h3>RCS / SMS 双通道</h3>
         <p>同一后台可切换 iMessage 与 RCS、国际短信通道，按目标市场的机型覆盖情况选择最优路径。</p>
-      </div>
-      <div class="card">
+      <span class="card-more">查看详情 →</span></a>
+      <a class="card" href="/apple-id.html">
         <div class="ico">◎</div>
         <h3>苹果 ID 协议注册</h3>
         <p>百线程并发注册，AI 随机生成资料与密码，后台自动统计成功率，按数量批量导出直接上机使用。</p>
-      </div>
-      <div class="card">
+      <span class="card-more">查看详情 →</span></a>
+      <a class="card" href="/imessage-qunfa-jiaoben.html">
         <div class="ico">✆</div>
         <h3>外显身份配置</h3>
         <p>可指定外显手机号或邮箱，配合落地页面提升可信度，降低陌生号码的拦截与忽略率。</p>
-      </div>
-      <div class="card">
+      <span class="card-more">查看详情 →</span></a>
+      <a class="card" href="#wire">
         <div class="ico">▤</div>
         <h3>自动化与报表</h3>
         <p>定时任务、分批策略、发送频率控制与送达/回复统计报表，全程在 Windows 端自动化运行。</p>
-      </div>
+      <span class="card-more">查看详情 →</span></a>
     </div>
   </div>
 </section>

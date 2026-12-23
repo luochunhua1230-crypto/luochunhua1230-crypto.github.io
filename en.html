@@ -447,6 +447,12 @@ section{padding:96px 0}
   .mfab.open + .mfab-mask{display:block}
   body{padding-bottom:78px}
 }
+/* ===== 能力卡片可点击（仅加交互反馈，不改配色） ===== */
+.cards a.card{display:block;text-decoration:none;color:inherit;transition:border-color .18s ease}
+.cards a.card:hover{border-color:#1d4ed8}
+.cards a.card:hover h3{text-decoration:underline;text-underline-offset:3px}
+.card-more{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:600;color:#1d4ed8;letter-spacing:.2px}
+.cards a.card:hover .card-more{text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -623,36 +629,36 @@ section{padding:96px 0}
       <p>International SMS is billed per message, its delivery depends on carrier routes, and rich media rarely survives the trip. iMessage rides Apple's own network: messages land as native blue bubbles with images, links and buttons, and open rates run far above plain SMS.</p>
     </div>
     <div class="cards">
-      <div class="card">
+      <a class="card" href="/en-vm-imessage-bulk-sending.html">
         <div class="ico">▣</div>
         <h3>VM cluster orchestration</h3>
         <p>Each macOS virtual machine binds its own Apple ID and sends independently, so one failed node never stalls a campaign. Create and reclaim nodes in bulk with a single command.</p>
-      </div>
-      <div class="card">
+      <span class="card-more">Learn more →</span></a>
+      <a class="card" href="/en-imessage-api.html">
         <div class="ico">⚡</div>
         <h3>Protocol-level channel</h3>
         <p>No handsets to buy, rack or maintain. Capacity scales in software, which keeps the marginal cost of every additional node low.</p>
-      </div>
-      <div class="card">
+      <span class="card-more">Learn more →</span></a>
+      <a class="card" href="/en-rcs-vs-imessage.html">
         <div class="ico">⇄</div>
         <h3>RCS / SMS fallback</h3>
         <p>Switch between iMessage, RCS and international SMS from one console, picking the best route for each market's device mix.</p>
-      </div>
-      <div class="card">
+      <span class="card-more">Learn more →</span></a>
+      <a class="card" href="/en-apple-id-registration.html">
         <div class="ico">◎</div>
         <h3>Apple ID registration</h3>
         <p>Hundreds of concurrent registration threads, AI-generated profiles and passwords, automatic success tracking and bulk export ready to deploy.</p>
-      </div>
-      <div class="card">
+      <span class="card-more">Learn more →</span></a>
+      <a class="card" href="/en-imessage-bulk-script.html">
         <div class="ico">✆</div>
         <h3>Sender identity</h3>
         <p>Present a designated phone number or email address and pair it with a landing page — cutting the ignore rate that unknown numbers suffer.</p>
-      </div>
-      <div class="card">
+      <span class="card-more">Learn more →</span></a>
+      <a class="card" href="#wire">
         <div class="ico">▤</div>
         <h3>Automation &amp; reporting</h3>
         <p>Scheduled jobs, batching policies, send-rate limits and delivery/reply reporting, running unattended on a Windows host.</p>
-      </div>
+      <span class="card-more">Learn more →</span></a>
     </div>
   </div>
 </section>
