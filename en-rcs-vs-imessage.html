@@ -97,6 +97,52 @@ footer,nav.crumb{color:#8792a6}
 /* 浮窗：图标下方常驻小字，客户不悬停也看得懂 */
 .rail-item{flex-direction:column;align-items:center;gap:5px}
 .rail-cap{font-size:10.5px;line-height:1;color:#5a6478;letter-spacing:.02em;white-space:nowrap}
+/* ===== 子页扁平化覆盖（造型与节奏，配色不动） ===== */
+.wrap{padding:64px 22px 92px}
+h1{font-size:clamp(26px,3vw,36px);line-height:1.3;letter-spacing:-.9px;margin:0 0 16px}
+.lead{font-size:16.5px;line-height:1.9}
+h2{font-size:20px;margin:46px 0 12px;letter-spacing:-.3px}
+h3{font-size:16.5px;margin:24px 0 6px}
+p{line-height:1.9}
+.box{border-radius:8px;box-shadow:none}
+.cta{border-radius:8px;padding:13px 24px;font-size:14.5px}
+.lang{border-radius:8px}
+table{font-size:14px}
+th,td{padding:11px 13px}
+pre{border-radius:8px}
+.rel a{border-radius:8px}
+.rail-btn{border-radius:10px;box-shadow:none}
+.rail-btn:hover{box-shadow:none}
+.rail-card{border-radius:10px;box-shadow:0 12px 30px rgba(16,24,40,.10)}
+footer{margin-top:64px;padding-top:22px}
+@media(max-width:1100px){
+  .rail{display:none}
+  .wrap{padding:44px 20px 96px}
+  h1{font-size:26px;line-height:1.32;letter-spacing:-.5px}
+  h2{font-size:19px;margin:38px 0 10px}
+  .lead{font-size:15.5px}
+}
+/* ===== 手机端悬浮联系方式 ===== */
+.mfab{display:none}
+@media(max-width:1100px){
+  .mfab{display:block;position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:400}
+  .mfab-btn{width:54px;height:54px;border-radius:50%;border:1px solid #1d4ed8;background:#2563eb;color:#fff;
+    display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px rgba(37,99,235,.34);padding:0}
+  .mfab-btn svg{width:25px;height:25px}
+  .mfab-btn .ic-close{display:none}
+  .mfab.open .mfab-btn .ic-open{display:none}
+  .mfab.open .mfab-btn .ic-close{display:block}
+  .mfab-list{position:absolute;right:0;bottom:66px;display:flex;flex-direction:column;gap:8px;
+    opacity:0;pointer-events:none;transform:translateY(8px);transition:.18s}
+  .mfab.open .mfab-list{opacity:1;pointer-events:auto;transform:translateY(0)}
+  .mfab-list a{display:block;text-decoration:none;background:#fff;border:1px solid #e3e9f3;border-radius:10px;
+    padding:10px 14px;min-width:196px;box-shadow:0 10px 24px rgba(12,32,64,.14)}
+  .mfab-list b{display:block;font-size:13px;color:#1d4ed8;font-weight:700}
+  .mfab-list span{display:block;font-size:11.5px;color:#6b7d96;margin-top:2px}
+  .mfab-mask{position:fixed;inset:0;background:transparent;display:none;z-index:399}
+  .mfab.open + .mfab-mask{display:block}
+  body{padding-bottom:78px}
+}
 </style>
 </head>
 <body>
@@ -270,6 +316,23 @@ footer,nav.crumb{color:#8792a6}
     document.body.removeChild(ta); cb();
   }
 })();
+</script>
+<div class="mfab" id="mfab">
+  <div class="mfab-list">
+    <a href="https://t.me/iosxiaoluo" rel="nofollow"><b>@iosxiaoluo</b><span>Official contact · quotes &amp; demo</span></a>
+    <a href="https://t.me/imqunfa999" rel="nofollow"><b>@imqunfa999</b><span>Demo channel · 2.15K subs</span></a>
+    <a href="https://t.me/iosxiaoluo_bot" rel="nofollow"><b>@iosxiaoluo_bot</b><span>Self-service · plans &amp; nodes</span></a>
+  </div>
+  <button class="mfab-btn" type="button" aria-label="Official contact">
+    <svg class="ic-open" viewBox="0 0 24 24" fill="currentColor"><path d="M9.7 15.7l-.3 4.2c.4 0 .6-.2.9-.4l2-1.9 4.1 3c.8.4 1.3.2 1.5-.7l2.8-13.1c.2-.9-.4-1.3-1-1L2.6 12.2c-.9.3-.9.8-.2 1l4.3 1.3 9.8-6.2c.4-.3.8-.1.5.2z"/></svg>
+    <svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</div>
+<div class="mfab-mask" id="mfabMask"></div>
+<script>
+(function(){var f=document.getElementById('mfab'),m=document.getElementById('mfabMask');if(!f)return;
+f.querySelector('.mfab-btn').addEventListener('click',function(e){e.preventDefault();f.classList.toggle('open')});
+m.addEventListener('click',function(){f.classList.remove('open')});})();
 </script>
 </body>
 </html>
