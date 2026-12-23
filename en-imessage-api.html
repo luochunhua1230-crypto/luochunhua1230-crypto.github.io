@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iMessage API for Business: Batch Sending, Webhooks & Pricing</title>
+<meta name="description" content="Enterprise iMessage API: REST batch sending, delivery webhooks, templates and list management, multi-node scheduling. How it differs from Twilio-style SMS APIs, rate limits, and pricing logic.">
+<meta name="keywords" content="imessage api,imessage api for business,imessage api pricing,bulk imessage api,rcs api,business messaging api">
+<link rel="canonical" href="https://imessage.cc/en-imessage-api.html">
+<link rel="alternate" hreflang="zh-CN" href="https://imessage.cc/imessage-api.html">
+<link rel="alternate" hreflang="en" href="https://imessage.cc/en-imessage-api.html">
+<link rel="alternate" hreflang="x-default" href="https://imessage.cc/en-imessage-api.html">
+
+<style>
+  :root{--bg:#0b1020;--fg:#e8edf7;--sub:#9fb0cc;--acc:#4da3ff;--line:#1e2a44}
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,#080d1a,#0b1020 40%,#080d1a);color:var(--fg);
+       font:16px/1.75 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:56px 22px 72px}
+  h1{font-size:30px;line-height:1.3;margin:0 0 16px}
+  h1 span{color:var(--acc)}
+  h2{font-size:21px;margin:44px 0 12px;padding-left:12px;border-left:3px solid var(--acc)}
+  h3{font-size:17px;margin:22px 0 6px}
+  p{color:var(--sub);margin:10px 0}
+  .lead{font-size:17px;color:#c7d4ea}
+  .cta{display:inline-block;margin:22px 10px 0 0;padding:12px 22px;border-radius:10px;
+       background:linear-gradient(135deg,#2f7cff,#5b4bff);color:#fff;text-decoration:none;font-weight:600}
+  .cta.alt{background:transparent;border:1px solid var(--line);color:var(--fg)}
+  ul,ol{color:var(--sub);padding-left:22px}
+  li{margin:6px 0}
+  .box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:18px 0;background:#0d1428}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;color:var(--sub)}
+  th{background:#101a33;color:#c7d4ea}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:#6d7e9c;font-size:13px}
+  a{color:var(--acc)}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+  .lang{font-size:12.5px;font-weight:700;color:var(--sub);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-decoration:none;white-space:nowrap;transition:.2s}
+  .lang:hover{color:#fff;background:var(--acc);border-color:var(--acc)}
+  nav.crumb{font-size:13px;color:#6d7e9c;margin-bottom:22px}
+  code{background:#101a33;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13.5px;color:#bcd2f0}
+  pre{background:#0a1122;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:13px;color:#bcd2f0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top"><nav class="crumb"><a href="/en.html">Home</a> / iMessage API</nav><a class="lang" href="/imessage-api.html" hreflang="zh-CN" lang="zh-CN">中文</a></div>
+
+  <h1><span>iMessage API</span> for business: send in bulk from your own stack</h1>
+
+  <p class="lead">Instead of a team clicking send every morning, the channel becomes an endpoint: your CRM, helpdesk or order system calls it, messages leave over Apple's network, and delivery receipts come back to your callback URL.</p>
+
+  <a class="cta" href="https://t.me/iosxiaoluo" rel="nofollow">Request API docs</a>
+  <a class="cta alt" href="https://t.me/imqunfa999" rel="nofollow">See it running</a>
+
+  <h2>How it differs from an SMS API</h2>
+  <p>Twilio-style international SMS APIs ride carrier routes. Messages land as plain SMS: long copy is split, images need MMS, and delivery quality depends on the local carrier and route.</p>
+  <p>An iMessage API goes through Apple's own network. Landing format is a native blue bubble with images, links and buttons, and read/delivered state. For markets with high iPhone share — North America, Western Europe, Japan, Gulf — the open-rate gap is an order of magnitude.</p>
+
+  <table>
+    <tr><th></th><th>International SMS API</th><th>iMessage API</th></tr>
+    <tr><td>Landing format</td><td>Plain SMS / MMS</td><td>Native blue bubble, rich media</td></tr>
+    <tr><td>Coverage</td><td>All handsets</td><td>Apple devices (RCS for Android)</td></tr>
+    <tr><td>Billing</td><td>Per message, varies by country</td><td>By node spec and monthly volume tier</td></tr>
+    <tr><td>Typical open rate</td><td>Low, filtered as marketing</td><td>Much higher, reads like social notification</td></tr>
+  </table>
+
+  <h2>Capabilities</h2>
+  <ul>
+    <li><strong>Single and batch send</strong> — one endpoint family for both</li>
+    <li><strong>Delivery webhooks</strong> — submitted, delivered, failure code; pushed to you, no polling</li>
+    <li><strong>Templates and variables</strong> — per-recipient substitution from your list</li>
+    <li><strong>List management</strong> — groups, dedupe, validation before submission</li>
+    <li><strong>Scheduling and throttling</strong> — tasks sharded across nodes; per-node rate set server-side</li>
+    <li><strong>Account pool</strong> — parallel Apple ID nodes, failing nodes pulled out, task continues</li>
+  </ul>
+
+  <h2>Integration</h2>
+  <p>Standard REST over JSON. Create a task, get a <code>task_id</code>, receive events by webhook.</p>
+  <pre>POST /v1/messages/batch
+{
+  "template_id": "tpl_0912",
+  "targets": [{"phone": "+1415xxxxxxx", "vars": {"name": "Alex"}}],
+  "channel": "imessage",
+  "schedule": "immediate"
+}</pre>
+  <p>Callbacks carry <code>delivered</code>, <code>failed</code> and a reason code. Access starts with the API docs and a sandbox: validate on a small list before pointing production at it.</p>
+
+  <h2>Rate limits</h2>
+  <p>There is no "max it out" switch, on purpose. The real risk control sits on the channel side: pushing a single node to the ceiling means losing accounts the same day, which costs more than sending slower.</p>
+  <ol>
+    <li>New nodes start on a low tier; watch receipt quality before scaling</li>
+    <li>Raise daily volume by adding nodes, not by speeding up one node</li>
+    <li>Tasks support a failure-rate threshold so throughput backs off automatically</li>
+  </ol>
+
+  <h2>Pricing logic</h2>
+  <p>Two dimensions: <strong>node spec</strong> (concurrent nodes, dedicated IP, whether RCS channel is included) and <strong>monthly volume tier</strong>. We do not price per message because the cost sits in nodes and IPs, not in individual sends.</p>
+  <p>To get a quote, state three things: target market, estimated monthly volume, and whether you need it wired into your own system. Exact pricing is confirmed in the conversation.</p>
+
+  <div class="box">
+    <p><strong>Compliance:</strong> the API provides delivery capability only. List sourcing and content compliance remain the sender's responsibility. Consent rules for commercial messaging differ per market — confirm local requirements before going live.</p>
+  </div>
+
+  <p>Related: <a href="/en-vm-imessage-bulk-sending.html">running iMessage bulk sending on macOS VMs</a>, <a href="/en-rcs-vs-imessage.html">RCS vs iMessage vs SMS</a>, <a href="/en-apple-id-registration.html">bulk Apple ID registration</a>.</p>
+
+  <h2>FAQ</h2>
+  <h3>Does it reach Android users?</h3>
+  <p>iMessage covers Apple devices only. For Android, the same backend switches to RCS — one system, two routes chosen by target handset.</p>
+
+  <h3>Is there a trial?</h3>
+  <p>A small-batch run on your own list is arranged before onboarding, so you can verify receipt quality on limited nodes. Scope is agreed during the conversation.</p>
+
+  <h3>Are receipts real time?</h3>
+  <p>Submission is real time. Delivery receipts depend on Apple and usually arrive within minutes, with failure codes included so your system can retry intelligently.</p>
+
+  <h3>How do I start?</h3>
+  <p>Message <a href="https://t.me/iosxiaoluo" rel="nofollow">@iosxiaoluo</a> on Telegram for the API docs. Recordings and updates are in <a href="https://t.me/imqunfa999" rel="nofollow">@imqunfa999</a>. That is the only official contact; other accounts with similar names are impersonators.</p>
+
+  <footer>
+    © 2026 iMessage bulk sending system · Official contact: Telegram @iosxiaoluo<br>
+    Content is for product documentation only. Use in compliance with local laws and platform rules.
+  </footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Does the iMessage API reach Android users?","acceptedAnswer":{"@type":"Answer","text":"iMessage covers Apple devices only. For Android the same backend switches to RCS, so one system serves both routes by target handset."}},
+    {"@type":"Question","name":"How is iMessage API pricing calculated?","acceptedAnswer":{"@type":"Answer","text":"By node specification and monthly volume tier rather than per message, because the cost sits in nodes and IPs. Target market, monthly volume and system integration decide the spec."}},
+    {"@type":"Question","name":"How is this different from Twilio-style SMS APIs?","acceptedAnswer":{"@type":"Answer","text":"SMS APIs ride carrier routes and land as plain SMS or MMS. An iMessage API goes through Apple's network and lands as a native blue bubble with rich media and delivered state, giving higher open rates on iPhone-heavy audiences."}},
+    {"@type":"Question","name":"Does the API return delivery receipts?","acceptedAnswer":{"@type":"Answer","text":"Yes. Submission returns immediately and delivery or failure is pushed by webhook with a reason code, so retry logic can live in your own system."}}
+  ]
+}
+</script>
+</body>
+</html>

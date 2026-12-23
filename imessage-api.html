@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>企业 iMessage API：批量群发接口、能力清单与报价逻辑 - @iosxiaoluo</title>
+<meta name="description" content="面向企业与开发者的 iMessage API：REST 接口下发、状态回执回调、模板与名单管理、多节点调度。说明与 Twilio 类短信 API 的差别、接入方式、限流规则与报价逻辑。">
+<meta name="keywords" content="imessage api,imessage api for business,imessage api pricing,企业imessage接口,苹果群发api,rcs api,短信api对接">
+<link rel="canonical" href="https://imessage.cc/imessage-api.html">
+<link rel="alternate" hreflang="zh-CN" href="https://imessage.cc/imessage-api.html">
+<link rel="alternate" hreflang="en" href="https://imessage.cc/en-imessage-api.html">
+<link rel="alternate" hreflang="x-default" href="https://imessage.cc/en-imessage-api.html">
+
+<style>
+  :root{--bg:#0b1020;--fg:#e8edf7;--sub:#9fb0cc;--acc:#4da3ff;--line:#1e2a44}
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,#080d1a,#0b1020 40%,#080d1a);color:var(--fg);
+       font:16px/1.75 -apple-system,"Microsoft YaHei","PingFang SC",sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:56px 22px 72px}
+  h1{font-size:29px;line-height:1.35;margin:0 0 16px}
+  h1 span{color:var(--acc)}
+  h2{font-size:21px;margin:44px 0 12px;padding-left:12px;border-left:3px solid var(--acc)}
+  h3{font-size:17px;margin:22px 0 6px}
+  p{color:var(--sub);margin:10px 0}
+  .lead{font-size:17px;color:#c7d4ea}
+  .cta{display:inline-block;margin:22px 10px 0 0;padding:12px 22px;border-radius:10px;
+       background:linear-gradient(135deg,#2f7cff,#5b4bff);color:#fff;text-decoration:none;font-weight:600}
+  .cta.alt{background:transparent;border:1px solid var(--line);color:var(--fg)}
+  ul,ol{color:var(--sub);padding-left:22px}
+  li{margin:6px 0}
+  .box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:18px 0;background:#0d1428}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;color:var(--sub)}
+  th{background:#101a33;color:#c7d4ea}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:#6d7e9c;font-size:13px}
+  a{color:var(--acc)}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+  .lang{font-size:12.5px;font-weight:700;color:var(--sub);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-decoration:none;white-space:nowrap;transition:.2s}
+  .lang:hover{color:#fff;background:var(--acc);border-color:var(--acc)}
+  nav.crumb{font-size:13px;color:#6d7e9c;margin-bottom:22px}
+  code{background:#101a33;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13.5px;color:#bcd2f0}
+  pre{background:#0a1122;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:13px;color:#bcd2f0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top"><nav class="crumb"><a href="/">首页</a> / 企业 iMessage API</nav><a class="lang" href="/en-imessage-api.html" hreflang="en" lang="en">EN</a></div>
+
+  <h1><span>企业 iMessage API</span>：把批量触达接进你自己的系统</h1>
+
+  <p class="lead">不是让团队每天手动点发送，而是把下发能力做成接口：你的 CRM、客服工单、订单系统直接调用，消息从苹果通道发出，回执同步回调给你。这篇说明接口能力、接入方式、限流规则和报价怎么定。</p>
+
+  <a class="cta" href="https://t.me/iosxiaoluo" rel="nofollow">索取接口文档</a>
+  <a class="cta alt" href="https://t.me/imqunfa999" rel="nofollow">看下发效果</a>
+
+  <h2>和短信 API 的根本差别</h2>
+  <p>用 Twilio、MessageBird 这类国际短信 API，走的是运营商通道，落地是普通短信：长文本被切片、图片要单独配 MMS、到达率受当地运营商和通道质量影响。</p>
+  <p>iMessage API 走苹果自有网络，落地形态是原生蓝气泡，支持图片、链接、按钮，可显示已送达。对苹果用户占比高的市场（北美、西欧、日本、中东富裕人群），同一个目标的打开率差异是数量级的。</p>
+
+  <table>
+    <tr><th>对比项</th><th>国际短信 API</th><th>iMessage API</th></tr>
+    <tr><td>落地形态</td><td>普通短信 / MMS</td><td>原生蓝气泡，富媒体</td></tr>
+    <tr><td>覆盖范围</td><td>全机型</td><td>苹果设备（Android 侧可切 RCS）</td></tr>
+    <tr><td>计费方式</td><td>按条计费，单价随国家差异大</td><td>按节点规格与月发送量档位</td></tr>
+    <tr><td>典型打开率</td><td>低，易被归入营销短信</td><td>显著更高，接近社交通知</td></tr>
+  </table>
+
+  <h2>接口能力清单</h2>
+  <ul>
+    <li><strong>单发与批量下发</strong>：单条消息接口、名单批量任务接口，同一个接口族</li>
+    <li><strong>状态回执</strong>：已提交 / 已送达 / 失败原因，通过回调推回你的地址，不用轮询</li>
+    <li><strong>模板与变量</strong>：正文支持变量占位，名单里逐条替换，避免每条重写</li>
+    <li><strong>名单管理</strong>：分组、去重、发送前校验，脏号在提交阶段就被拦掉</li>
+    <li><strong>调度与限流</strong>：按节点分片下发，单节点频率由后台策略控制，接口不暴露“拉满”的开关</li>
+    <li><strong>账号池调度</strong>：多 Apple ID 节点并行，单节点异常自动摘除，任务继续跑</li>
+  </ul>
+
+  <h2>接入方式</h2>
+  <p>标准 REST，JSON 收发。创建任务后拿 <code>task_id</code>，回执按事件回调。示意：</p>
+  <pre>POST /v1/messages/batch
+{
+  "template_id": "tpl_0912",
+  "targets": [{"phone": "+1415xxxxxxx", "vars": {"name": "Alex"}}],
+  "channel": "imessage",
+  "schedule": "immediate"
+}</pre>
+  <p>回调包含 <code>delivered</code>、<code>failed</code> 与失败原因码。要正式接入，先拿到接口文档与测试环境，用小批量名单跑通再接生产。</p>
+
+  <h2>限流怎么定</h2>
+  <p>接口侧不会给你一个“无限速”的开关。原因是苹果侧的风控不在你的系统里，而在通道侧：单节点频率拉满的结果是当天掉号，比慢一点更贵。</p>
+  <ol>
+    <li>新接入的节点先跑低档位，观察回执质量再提量</li>
+    <li>单日总量按节点数分摊，而不是给单节点提速</li>
+    <li>失败率异常升高时自动降速，接口支持按任务设失败率阈值</li>
+  </ol>
+
+  <h2>报价逻辑</h2>
+  <p>按两个维度定：<strong>节点规格</strong>（并发节点数量、是否独立 IP、是否含 RCS 通道）和<strong>月发送量档位</strong>。不按条报价的原因是成本结构——我们的边际成本在节点与 IP，不在单条消息。</p>
+  <p>要报价请直接说三件事：目标市场（国家/地区）、预估月发送量、是否需要接进自有系统。这三项定了就能给出规格与档位。具体价格以对接为准。</p>
+
+  <div class="box">
+    <p><strong>合规提示：</strong>接口只提供下发能力，名单来源与内容合规由使用方负责。各目标市场对商业短信/即时消息的同意规则不同，接入前请确认当地要求。</p>
+  </div>
+
+  <p>节点怎么规划、IP 与频率怎么配，见 <a href="/xuniji-qunfa.html">虚拟机 iMessage 群发的完整思路</a>；Android 侧要不要走 RCS，见 <a href="/rcs.html">RCS 与 iMessage 的区别</a>；账号从哪来，见 <a href="/apple-id.html">苹果 ID 批量注册</a>。</p>
+
+  <h2>常见问题</h2>
+  <h3>iMessage API 能覆盖 Android 用户吗？</h3>
+  <p>iMessage 只到苹果设备。Android 侧可以切 RCS 通道，同一套后台按目标机型选择路径，不需要维护两套系统。</p>
+
+  <h3>有免费测试额度吗</h3>
+  <p>接入前可安排小批量试跑，用你自己的名单在小规模节点上验证回执质量。测试范围与规格在对接时确认。</p>
+
+  <h3>回执是实时的吗</h3>
+  <p>提交是实时的，送达回执取决于苹果侧，通常分钟级返回；失败原因码会一并回调，便于你在自己的系统里做重试策略。</p>
+
+  <h3>怎么开始接入</h3>
+  <p>Telegram 联系 <a href="https://t.me/iosxiaoluo" rel="nofollow">@iosxiaoluo</a> 索取接口文档。案例与更新在频道 <a href="https://t.me/imqunfa999" rel="nofollow">@imqunfa999</a>。认准唯一对接账号，其余同名均为仿冒。</p>
+
+  <footer>
+    © 2026 iMessage 群发系统 · 官方唯一对接：Telegram @iosxiaoluo<br>
+    本站内容仅用于产品说明，请在遵守当地法律法规与平台规则的前提下使用。
+  </footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"iMessage API 能覆盖 Android 用户吗？","acceptedAnswer":{"@type":"Answer","text":"iMessage 只覆盖苹果设备。Android 侧可切换 RCS 通道，同一套后台按目标机型选择路径，不需要维护两套系统。"}},
+    {"@type":"Question","name":"iMessage API 的报价怎么算？","acceptedAnswer":{"@type":"Answer","text":"按节点规格与月发送量档位报价，不按条计费。成本结构在节点与 IP，不在单条消息。确定目标市场、月发送量和是否需要接入自有系统后即可给出规格。"}},
+    {"@type":"Question","name":"iMessage API 和 Twilio 类国际短信 API 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"国际短信 API 走运营商通道，落地为普通短信或 MMS；iMessage API 走苹果自有网络，落地为原生蓝气泡，支持富媒体与已送达状态，对苹果用户的打开率更高。"}},
+    {"@type":"Question","name":"接口支持状态回执吗？","acceptedAnswer":{"@type":"Answer","text":"支持。提交为实时返回，送达与失败通过回调推送，包含失败原因码，便于在自有系统内实现重试策略。"}}
+  ]
+}
+</script>
+</body>
+</html>
