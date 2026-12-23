@@ -336,6 +336,116 @@ h1 em{background:none;-webkit-text-fill-color:#9dc0ff;color:#9dc0ff}
 .playhint{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#2563eb;font-weight:700}
 
 .demo-h{font-size:17px;font-weight:700;color:var(--ink);margin:30px 0 12px}
+/* ===== 新增：接口回执（扁平） ===== */
+.wire{padding:96px 0 0}
+.wire-head{max-width:720px;margin:0 0 24px}
+.wire-eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#1d4ed8;
+  border:1px solid #d9e2f2;background:#fff;border-radius:8px;padding:6px 12px;margin-bottom:14px}
+.wire h2{font-size:clamp(23px,2.6vw,34px);line-height:1.24;letter-spacing:-1.1px;margin:0 0 12px;color:#0c1524;font-weight:800}
+.wire-sub{margin:0;font-size:16px;line-height:1.9;color:#5f7089;max-width:660px}
+.wire-legend{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.wire-legend span{font-size:12.5px;color:#31445f;background:#fff;border:1px solid #e3e9f3;border-radius:8px;padding:7px 12px}
+.wire-legend b{color:#1d4ed8;font-weight:700;margin-right:5px}
+.wire-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin:26px 0 0}
+.wire-card{background:#fff;border:1px solid #e3e9f3;border-radius:8px;overflow:hidden}
+.wc-bar{display:flex;align-items:center;gap:10px;padding:11px 15px;background:#f6f8fc;border-bottom:1px solid #e3e9f3}
+.wc-dots{display:inline-flex;gap:5px}
+.wc-dots i{width:7px;height:7px;border-radius:50%;background:#cfd9e8;display:block}
+.wc-name{font:600 12.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#5f7089;letter-spacing:.02em}
+.wc-code{margin:0;padding:18px;font:13px/1.95 ui-monospace,SFMono-Regular,Menlo,monospace;color:#2a3a54;overflow-x:auto}
+.wc-code .k{color:#1d4ed8}
+.wc-code .s{color:#0f8a54}
+.wc-code .n{color:#b4500f}
+.wc-res{list-style:none;margin:0;padding:16px 18px 4px}
+.wc-res li{display:flex;align-items:center;gap:10px;font-size:13.5px;color:#3c4a61;padding:9px 0;border-bottom:1px dashed #eef2f8}
+.wc-res li:last-child{border-bottom:0}
+.wc-res .tag{flex:0 0 auto;font:600 11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;padding:4px 7px;border-radius:6px}
+.wc-res .tag.ok{background:#eaf7ef;color:#0f8a54}
+.wc-res .tag.warn{background:#fff4e8;color:#b4500f}
+.wc-res .num{margin-left:auto;font-variant-numeric:tabular-nums;color:#0c1524;font-weight:600}
+.wc-note{margin:0;padding:6px 18px 16px;font-size:12px;color:#8792a6;line-height:1.7}
+.wire-flow{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0 0;padding:0;counter-reset:wf}
+.wire-flow li{position:relative;background:#fff;border:1px solid #e3e9f3;border-radius:8px;padding:14px 12px 14px 42px}
+.wire-flow li:before{counter-increment:wf;content:counter(wf);position:absolute;left:13px;top:14px;width:18px;height:18px;
+  border-radius:4px;background:#eef3fe;color:#1d4ed8;font:700 11px/18px -apple-system,"Segoe UI",sans-serif;text-align:center}
+.wire-flow b{display:block;font-size:13.5px;color:#0c1524;margin-bottom:3px}
+.wire-flow span{font-size:12px;color:#6b7d96;line-height:1.55}
+
+/* ===== 全站扁平化 + 高级感（只改造型与节奏，配色不动） ===== */
+:root{--radius:8px}
+h1{font-size:clamp(28px,3.1vw,44px);line-height:1.2;letter-spacing:-1.2px;margin:22px 0 18px;font-weight:800;word-break:keep-all;text-wrap:balance}
+h2{font-size:clamp(23px,2.6vw,34px);line-height:1.24;letter-spacing:-1.2px;margin:16px 0 14px;font-weight:800}
+h3{letter-spacing:-.2px}
+section{padding:96px 0}
+.sec-head{margin-bottom:46px}
+.sec-head p{font-size:16px;line-height:1.9;max-width:660px}
+.stats-card,.rail-btn,.fig,.fig:hover,.card,.card:hover,.doc,.doc:hover,.step,.step:hover,.plan,.player,.faq,.badge,.float-badge,.wire-card{box-shadow:none!important}
+.stats-card,.card,.doc,.step,.plan,.fig,.player,.faq,.badge,.rail-btn,.hero-figure{border-radius:8px}
+.btn{border-radius:8px;padding:13px 24px;font-size:14.5px}
+.eyebrow{border-radius:8px;background:transparent;border:1px solid rgba(122,168,251,.42);color:#bcd3ff;font-size:12px;letter-spacing:.12em}
+.eyebrow i{display:none}
+.card:before{display:none}
+.card .ico{border-radius:8px;background:#eef3fe}
+.card:hover,.doc:hover,.step:hover{border-color:#c9d7ee}
+.stat{padding:34px 18px}
+.stat b{background:none!important;-webkit-text-fill-color:#1d4ed8!important;color:#1d4ed8!important;
+  font-size:35px;letter-spacing:-1.6px;font-weight:800}
+.stat b i{font-size:13px!important;-webkit-text-fill-color:#1d4ed8!important;color:#1d4ed8!important}
+.stat span{font-size:12.5px;color:#6b7d96}
+.stat-note{font-size:12px;letter-spacing:.2px;color:#7a8ba4}
+.kicker:before{width:16px;height:1px;border-radius:0}
+.hero{padding:98px 0 106px}
+.hero-grid{grid-template-columns:1.14fr .86fr;gap:52px}
+.usecase{padding-top:52px}
+.hero p.lead{color:#a3b6d4;font-size:16.5px;line-height:1.95;max-width:600px}
+.hero-meta{gap:26px;font-size:12.5px}
+.hero-figure{border-radius:10px}
+.cta-band{padding:96px 0}
+.site-footer{padding:72px 0 30px}
+.plan.featured{border-radius:8px}
+.plan{padding:32px 26px}
+.uc-row span{border-radius:6px;padding:8px 13px}
+.faq summary{padding:20px 24px}
+@media(max-width:430px){
+  .header-in{gap:10px}
+  .header-cta{padding:9px 13px;font-size:13px}
+  .lang{padding:6px 9px;font-size:12px}
+  .logo span:last-child{font-size:12px}
+  .hero-actions{gap:10px}
+  .hero-actions .btn{padding:11px 16px;font-size:14px}
+}
+@media(max-width:920px){
+  .logo{white-space:nowrap}
+  .logo span:last-child{font-size:13px}
+  section{padding:64px 0}
+  .hero{padding:64px 0 72px}
+  .wire{padding:64px 0 0}
+  .wire-grid{grid-template-columns:minmax(0,1fr)}
+  .wire-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-figure,.hero-figure img{max-width:100%}
+}
+/* ===== 手机端悬浮联系方式（≤1100px 显示，桌面沿用右侧 rail） ===== */
+.mfab{display:none}
+@media(max-width:1100px){
+  .mfab{display:block;position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:400}
+  .mfab-btn{width:54px;height:54px;border-radius:50%;border:1px solid #1d4ed8;background:#2563eb;color:#fff;
+    display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px rgba(37,99,235,.34);padding:0}
+  .mfab-btn svg{width:25px;height:25px}
+  .mfab-btn .ic-close{display:none}
+  .mfab.open .mfab-btn .ic-open{display:none}
+  .mfab.open .mfab-btn .ic-close{display:block}
+  .mfab-list{position:absolute;right:0;bottom:66px;display:flex;flex-direction:column;gap:8px;
+    opacity:0;pointer-events:none;transform:translateY(8px);transition:.18s}
+  .mfab.open .mfab-list{opacity:1;pointer-events:auto;transform:translateY(0)}
+  .mfab-list a{display:block;text-decoration:none;background:#fff;border:1px solid #e3e9f3;border-radius:10px;
+    padding:10px 14px;min-width:196px;box-shadow:0 10px 24px rgba(12,32,64,.14)}
+  .mfab-list b{display:block;font-size:13px;color:#1d4ed8;font-weight:700;letter-spacing:.01em}
+  .mfab-list span{display:block;font-size:11.5px;color:#6b7d96;margin-top:2px}
+  .mfab-mask{position:fixed;inset:0;background:transparent;display:none;z-index:399}
+  .mfab.open + .mfab-mask{display:block}
+  body{padding-bottom:78px}
+}
 </style>
 </head>
 <body>
@@ -455,6 +565,51 @@ h1 em{background:none;-webkit-text-fill-color:#9dc0ff;color:#9dc0ff}
   </div>
 </section>
 
+<section class="wire" id="wire">
+  <div class="container">
+    <div class="wire-head">
+      <span class="wire-eyebrow">协议通道 · 可验证</span>
+      <h2>一次下发，每一步都看得见</h2>
+      <p class="wire-sub">任务从接口进入队列，按节点负载路由到空闲虚拟机，各节点独立节流，逐条回传送达与已读状态。下面是接口入参与回执的字段结构，字段含义即实际运行口径，不是示意图。</p>
+      <div class="wire-legend">
+        <span><b>节点</b>决定并发上限</span>
+        <span><b>节流</b>决定每小时节奏</span>
+        <span><b>回执</b>决定结果能否核验</span>
+      </div>
+    </div>
+    <div class="wire-grid">
+      <div class="wire-card">
+        <div class="wc-bar"><span class="wc-dots"><i></i><i></i><i></i></span><span class="wc-name">POST /v1/tasks</span></div>
+        <pre class="wc-code">{
+  <span class="k">"channel"</span>: <span class="s">"imessage"</span>,
+  <span class="k">"nodes"</span>: <span class="n">20</span>,
+  <span class="k">"pace_per_node"</span>: <span class="s">"30-60/h"</span>,
+  <span class="k">"content"</span>: <span class="s">"Your order has shipped."</span>,
+  <span class="k">"targets"</span>: <span class="n">8000</span>,
+  <span class="k">"callback"</span>: <span class="s">"https://your.app/hook"</span>
+}</pre>
+      </div>
+      <div class="wire-card">
+        <div class="wc-bar"><span class="wc-dots"><i></i><i></i><i></i></span><span class="wc-name">回执 / delivery</span></div>
+        <ul class="wc-res">
+          <li><span class="tag ok">202</span>任务受理，已入队<span class="num">—</span></li>
+          <li><span class="tag ok">sent</span>已发出<span class="num">7,986</span></li>
+          <li><span class="tag ok">delivered</span>已送达<span class="num">7,821</span></li>
+          <li><span class="tag warn">failed</span>失败并换节点重试<span class="num">165</span></li>
+          <li><span class="tag ok">read</span>已读<span class="num">4,103</span></li>
+        </ul>
+        <p class="wc-note">字段为实际接口口径，以上数值为演示示例（8,000 条 / 20 节点）。</p>
+      </div>
+    </div>
+    <ol class="wire-flow">
+      <li><b>入队</b><span>名单清洗去重</span></li>
+      <li><b>路由</b><span>按节点负载分配</span></li>
+      <li><b>节流</b><span>每节点独立节奏</span></li>
+      <li><b>送达</b><span>逐条回执回传</span></li>
+      <li><b>已读</b><span>回复归集到会话</span></li>
+    </ol>
+  </div>
+</section>
 <section class="usecase"><div class="container"><div class="uc-row">
       <i>常见用途</i><span>跨境电商 · 复购召回</span><span>独立站 · 弃单跟进</span><span>本地服务 · 预约提醒</span><span>应用拉新 · 首启激活</span><span>B2B · 展会名单跟进</span>
     </div></div></section>
@@ -865,6 +1020,26 @@ h1 em{background:none;-webkit-text-fill-color:#9dc0ff;color:#9dc0ff}
   "contentUrl": "https://imessage.cc/demo-appleid-login-11s.mp4",
   "publisher": {"@type": "Organization", "name": "imessage.cc", "url": "https://imessage.cc/"}
 }
+</script>
+<div class="mfab" id="mfab">
+  <div class="mfab-list">
+    <a href="https://t.me/iosxiaoluo" rel="nofollow"><b>@iosxiaoluo</b><span>官方对接 · 报价与演示</span></a>
+    <a href="https://t.me/imqunfa999" rel="nofollow"><b>@imqunfa999</b><span>演示频道 · 2.15K 订阅</span></a>
+    <a href="https://t.me/iosxiaoluo_bot" rel="nofollow"><b>@iosxiaoluo_bot</b><span>自助查询 · 方案与节点</span></a>
+  </div>
+  <button class="mfab-btn" type="button" aria-label="官方联系方式">
+    <svg class="ic-open" viewBox="0 0 24 24" fill="currentColor"><path d="M9.7 15.7l-.3 4.2c.4 0 .6-.2.9-.4l2-1.9 4.1 3c.8.4 1.3.2 1.5-.7l2.8-13.1c.2-.9-.4-1.3-1-1L2.6 12.2c-.9.3-.9.8-.2 1l4.3 1.3 9.8-6.2c.4-.3.8-.1.5.2z"/></svg>
+    <svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</div>
+<div class="mfab-mask" id="mfabMask"></div>
+<script>
+(function(){
+  var fab=document.getElementById('mfab'), mask=document.getElementById('mfabMask');
+  if(!fab) return;
+  fab.querySelector('.mfab-btn').addEventListener('click',function(e){ e.preventDefault(); fab.classList.toggle('open'); });
+  mask.addEventListener('click',function(){ fab.classList.remove('open'); });
+})();
 </script>
 </body>
 </html>
