@@ -328,6 +328,15 @@ h1 em{background:none;-webkit-text-fill-color:#9dc0ff;color:#9dc0ff}
 .uc-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .uc-row i{font-style:normal;font-size:12px;font-weight:700;color:#7a8ba4;letter-spacing:.08em}
 .uc-row span{font-size:13px;color:#31445f;border:1px solid #dbe3ee;background:#fff;border-radius:8px;padding:7px 13px}
+
+/* ===== 实录视频 ===== */
+.player{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0b1220}
+.player video{display:block;width:100%;aspect-ratio:16/9;background:#0b1220}
+.player figcaption{padding:12px 18px;border-top:1px solid var(--line);background:#fff;font-size:13.5px;color:var(--muted)}
+.player figcaption b{color:var(--ink);font-weight:700}
+.playhint{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#2563eb;font-weight:700}
+
+.demo-h{font-size:17px;font-weight:700;color:var(--ink);margin:30px 0 12px}
 </style>
 </head>
 <body>
@@ -399,6 +408,7 @@ h1 em{background:none;-webkit-text-fill-color:#9dc0ff;color:#9dc0ff}
     </a>
     <nav class="nav">
       <a href="#capability">Capability</a>
+      <a href="#demo">Footage</a>
       <a href="#shots">Screenshots</a>
       <a href="#plans">Plans</a>
       <a href="#flow">Process</a>
@@ -492,6 +502,30 @@ h1 em{background:none;-webkit-text-fill-color:#9dc0ff;color:#9dc0ff}
   </div>
 </section>
 
+<section id="demo">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kicker">Live footage</div>
+      <h2>Footage: multiple macOS VMs on one Windows box, sending number by number with receipts</h2>
+      <p>Raw screen capture, no motion graphics, 30 seconds end to end: VMs queued in a single console, every message coming back with a delivery receipt, and one recipient replying on the spot.</p>
+    </div>
+    <figure class="player">
+      <video id="demoVideo" poster="/demo-poster.jpg" preload="none" playsinline controls muted>
+        <source src="/demo-imessage-vm-30s.mp4" type="video/mp4">
+        Your browser cannot play embedded video. Download: <a href="/demo-imessage-vm-30s.mp4">demo-imessage-vm-30s.mp4</a>
+      </video>
+      <figcaption><b>Raw capture · 30s</b>　Parallel sending across VMs, per-message delivery receipts, and a recipient replying in the native thread. Numbers are masked on screen.</figcaption>
+    </figure>
+    <h3 class="demo-h">Apple ID: sign in right after registration, Messages ready to use</h3>
+    <figure class="player">
+      <video poster="/demo-poster-appleid.jpg" preload="none" playsinline controls muted>
+        <source src="/demo-appleid-login-11s.mp4" type="video/mp4">
+        Your browser cannot play embedded video. Download: <a href="/demo-appleid-login-11s.mp4">demo-appleid-login-11s.mp4</a>
+      </video>
+      <figcaption><b>Raw capture · 11s</b>　A freshly registered ID is signed in inside the VM: credentials in, login completes, Messages activates automatically — no manual second step. Account details are masked.</figcaption>
+    </figure>
+  </div>
+</section>
 <section id="shots" class="alt">
   <div class="container">
     <div class="sec-head">
@@ -694,7 +728,8 @@ h1 em{background:none;-webkit-text-fill-color:#9dc0ff;color:#9dc0ff}
       <div>
         <h4>On this page</h4>
         <a href="#capability">Capability</a>
-        <a href="#shots">Screenshots</a>
+        <a href="#demo">Footage</a>
+      <a href="#shots">Screenshots</a>
         <a href="#plans">Plans</a>
         <a href="#flow">Process</a>
         <a href="#faq">FAQ</a>
@@ -803,6 +838,33 @@ h1 em{background:none;-webkit-text-fill-color:#9dc0ff;color:#9dc0ff}
     "availableLanguage": ["en", "zh-CN"]
   }],
   "areaServed": ["US", "CA", "GB", "DE", "FR", "JP", "AE", "SA"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "iMessage bulk sending footage: parallel delivery from macOS VMs with receipts",
+  "description": "Raw screen capture: several macOS virtual machines inside one Windows host sending iMessage in parallel, each message returning a delivery receipt, with one recipient replying in the native thread.",
+  "thumbnailUrl": "https://imessage.cc/demo-poster.jpg",
+  "uploadDate": "2026-12-23",
+  "duration": "PT30S",
+  "contentUrl": "https://imessage.cc/demo-imessage-vm-30s.mp4",
+  "embedUrl": "https://imessage.cc/en.html#demo",
+  "publisher": {"@type": "Organization", "name": "imessage.cc", "url": "https://imessage.cc/"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "苹果 ID 注册后在虚拟机内直接登录并激活 Messages",
+  "description": "原始录屏：注册完成的 Apple ID 在 macOS 虚拟机内直接登录，登录完成后 Messages 自动激活可用。画面内账号信息已遮蔽。",
+  "thumbnailUrl": "https://imessage.cc/demo-poster-appleid.jpg",
+  "uploadDate": "2026-12-23",
+  "duration": "PT11S",
+  "contentUrl": "https://imessage.cc/demo-appleid-login-11s.mp4",
+  "publisher": {"@type": "Organization", "name": "imessage.cc", "url": "https://imessage.cc/"}
 }
 </script>
 </body>

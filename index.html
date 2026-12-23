@@ -327,6 +327,15 @@ h1 em{background:none;-webkit-text-fill-color:#9dc0ff;color:#9dc0ff}
 .uc-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .uc-row i{font-style:normal;font-size:12px;font-weight:700;color:#7a8ba4;letter-spacing:.08em}
 .uc-row span{font-size:13px;color:#31445f;border:1px solid #dbe3ee;background:#fff;border-radius:8px;padding:7px 13px}
+
+/* ===== 实录视频 ===== */
+.player{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0b1220}
+.player video{display:block;width:100%;aspect-ratio:16/9;background:#0b1220}
+.player figcaption{padding:12px 18px;border-top:1px solid var(--line);background:#fff;font-size:13.5px;color:var(--muted)}
+.player figcaption b{color:var(--ink);font-weight:700}
+.playhint{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#2563eb;font-weight:700}
+
+.demo-h{font-size:17px;font-weight:700;color:var(--ink);margin:30px 0 12px}
 </style>
 </head>
 <body>
@@ -398,6 +407,7 @@ h1 em{background:none;-webkit-text-fill-color:#9dc0ff;color:#9dc0ff}
     </a>
     <nav class="nav">
       <a href="#capability">产品能力</a>
+      <a href="#demo">实录视频</a>
       <a href="#shots">运行效果</a>
       <a href="#plans">服务方案</a>
       <a href="#flow">交付流程</a>
@@ -491,6 +501,30 @@ h1 em{background:none;-webkit-text-fill-color:#9dc0ff;color:#9dc0ff}
   </div>
 </section>
 
+<section id="demo">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kicker">Live footage</div>
+      <h2>实录：一台 Windows 上跑多台 macOS 虚拟机，逐个号码下发并回执</h2>
+      <p>下面这段是未加特效的原始录屏，30 秒完整过程：多台虚拟机在同一个控制台里排队下发，每条消息拿到「已送达」回执，其中一个号码当场回了消息。</p>
+    </div>
+    <figure class="player">
+      <video id="demoVideo" poster="/demo-poster.jpg" preload="none" playsinline controls muted>
+        <source src="/demo-imessage-vm-30s.mp4" type="video/mp4">
+        你的浏览器不支持内嵌视频，可直接下载观看：<a href="/demo-imessage-vm-30s.mp4">demo-imessage-vm-30s.mp4</a>
+      </video>
+      <figcaption><b>原始录屏 · 30 秒</b>　多虚拟机并行下发 → 逐条「已送达」回执 → 客户在原生会话里回复。画面内号码已做遮蔽处理。</figcaption>
+    </figure>
+    <h3 class="demo-h">苹果 ID：注册完成后自动登录，Messages 拉起即可用</h3>
+    <figure class="player">
+      <video poster="/demo-poster-appleid.jpg" preload="none" playsinline controls muted>
+        <source src="/demo-appleid-login-11s.mp4" type="video/mp4">
+        你的浏览器不支持内嵌视频，可直接下载观看：<a href="/demo-appleid-login-11s.mp4">demo-appleid-login-11s.mp4</a>
+      </video>
+      <figcaption><b>原始录屏 · 11 秒</b>　注册出来的 ID 直接进虚拟机登录：填入账号密码 → 登录完成 → Messages 自动激活，不需要人工二次配置。画面内账号信息已遮蔽。</figcaption>
+    </figure>
+  </div>
+</section>
 <section id="shots" class="alt">
   <div class="container">
     <div class="sec-head">
@@ -693,7 +727,8 @@ h1 em{background:none;-webkit-text-fill-color:#9dc0ff;color:#9dc0ff}
       <div>
         <h4>站内导航</h4>
         <a href="#capability">产品能力</a>
-        <a href="#shots">运行效果</a>
+        <a href="#demo">实录视频</a>
+      <a href="#shots">运行效果</a>
         <a href="#plans">服务方案</a>
         <a href="#flow">交付流程</a>
         <a href="#faq">常见问题</a>
@@ -802,6 +837,33 @@ h1 em{background:none;-webkit-text-fill-color:#9dc0ff;color:#9dc0ff}
     "availableLanguage": ["zh-CN", "en"]
   }],
   "areaServed": ["US", "CA", "GB", "DE", "FR", "JP", "AE", "SA"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "iMessage 虚拟机群发实录：多台 macOS 虚拟机逐条下发与送达回执",
+  "description": "未加特效的原始录屏：一台 Windows 主机内多台 macOS 虚拟机并行下发 iMessage，每条消息返回已送达回执，其中一位客户在原生会话中回复。",
+  "thumbnailUrl": "https://imessage.cc/demo-poster.jpg",
+  "uploadDate": "2026-12-23",
+  "duration": "PT30S",
+  "contentUrl": "https://imessage.cc/demo-imessage-vm-30s.mp4",
+  "embedUrl": "https://imessage.cc/#demo",
+  "publisher": {"@type": "Organization", "name": "imessage.cc", "url": "https://imessage.cc/"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "苹果 ID 注册后在虚拟机内直接登录并激活 Messages",
+  "description": "原始录屏：注册完成的 Apple ID 在 macOS 虚拟机内直接登录，登录完成后 Messages 自动激活可用。画面内账号信息已遮蔽。",
+  "thumbnailUrl": "https://imessage.cc/demo-poster-appleid.jpg",
+  "uploadDate": "2026-12-23",
+  "duration": "PT11S",
+  "contentUrl": "https://imessage.cc/demo-appleid-login-11s.mp4",
+  "publisher": {"@type": "Organization", "name": "imessage.cc", "url": "https://imessage.cc/"}
 }
 </script>
 </body>
