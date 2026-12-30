@@ -13,6 +13,7 @@
 - [iMessage API 文档](https://imessage.cc/imessage-api.html)
 - [从 Windows 发 iMessage](https://imessage.cc/send-imessage-from-pc.html)
 - [实录视频：虚拟机批量发送](https://imessage.cc/#demo)
+- [GitHub API 文档与 Webhook 示例](https://imessage.cc/imessage-api-gateway-docs/)
 
 ## 官方对接
 
