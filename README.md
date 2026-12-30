@@ -12,8 +12,12 @@
 - [苹果 ID 注册系统](https://imessage.cc/apple-id.html)
 - [iMessage API 文档](https://imessage.cc/imessage-api.html)
 - [从 Windows 发 iMessage](https://imessage.cc/send-imessage-from-pc.html)
+- [短信/彩信字数计算器](https://imessage.cc/sms-character-calculator.html)
 - [实录视频：虚拟机批量发送](https://imessage.cc/#demo)
-- [GitHub API 文档与 Webhook 示例](https://imessage.cc/imessage-api-gateway-docs/)
+
+## 开发者资源
+
+- [Webhook 接收端参考实现（Python，可本地运行）](https://github.com/luochunhua1230-crypto/imessage-api-gateway-docs)
 
 ## 官方对接
 
