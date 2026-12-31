@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>苹果iMessage群发系统 | 虚拟机协议群发、RCS、苹果ID注册 - @iosxiaoluo</title>
-<meta name="description" content="苹果iMessage群发系统，基于 macOS 虚拟机集群与协议通道实现批量触达，支持 RCS 短信群发、苹果 ID 协议注册、外显身份配置与定时自动化运行。官方唯一对接 @iosxiaoluo。">
-<meta name="keywords" content="iMessage群发,苹果iMessage群发系统,苹果IM群发,虚拟机群发,RCS群发,苹果ID注册,苹果推">
+<title>iMessage 消息网关与多节点集群 | 苹果群发系统、RCS、苹果ID注册 - @iosxiaoluo</title>
+<meta name="description" content="iMessage 消息网关与多节点集群：基于 macOS 虚拟机集群与自有协议通道实现批量触达，支持 RCS 与 SMS 双通道、苹果 ID 注册环境隔离、外显身份配置与定时自动化运行。官方唯一对接 @iosxiaoluo。">
+<meta name="keywords" content="iMessage群发,苹果iMessage群发系统,imessage消息网关,多节点集群,单节点试发,虚拟机群发,RCS群发,苹果ID注册">
 <link rel="canonical" href="https://imessage.cc/">
 <link rel="alternate" hreflang="zh-CN" href="https://imessage.cc/">
 <link rel="alternate" hreflang="en" href="https://imessage.cc/en.html">
@@ -539,8 +539,8 @@ section{padding:96px 0}
   <div class="container hero-grid">
     <div>
       <span class="eyebrow"><i></i>虚拟机集群 · 协议通道 · 三通道调度</span>
-      <h1>苹果 <em>iMessage 群发系统</em><br>面向海外客户开发的基础设施</h1>
-      <p class="lead">基于 macOS 虚拟机集群与自有协议通道构建的批量触达方案。不依赖实体手机、不依赖第三方短信通道，可批量下发图文与链接，支持 RCS / SMS 双通道、苹果 ID 协议注册、外显身份配置与定时自动化运行。</p>
+      <h1>iMessage <em>消息网关与多节点集群</em><br>面向海外客户开发的基础设施</h1>
+      <p class="lead">基于 macOS 虚拟机集群与自有协议通道构建的批量触达方案。不依赖实体手机、不依赖第三方短信通道，可批量下发图文与链接，支持 RCS / SMS 双通道、苹果 ID 注册环境隔离、外显身份配置与定时自动化运行。</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://t.me/iosxiaoluo" rel="nofollow">获取方案报价</a>
         <a class="btn btn-light" href="https://t.me/imqunfa999" rel="nofollow">查看实操演示频道</a>
@@ -645,8 +645,8 @@ section{padding:96px 0}
       <span class="card-more">查看详情 →</span></a>
       <a class="card" href="/apple-id.html">
         <div class="ico">◎</div>
-        <h3>苹果 ID 协议注册</h3>
-        <p>百线程并发注册，AI 随机生成资料与密码，后台自动统计成功率，按数量批量导出直接上机使用。</p>
+        <h3>账号环境隔离与注册</h3>
+        <p>每个节点独立设备指纹与出口环境，注册任务并发调度、成功率实时统计，账号按数量导出上机；环境要求与养护节奏见技术文档。</p>
       <span class="card-more">查看详情 →</span></a>
       <a class="card" href="/imessage-qunfa-jiaoben.html">
         <div class="ico">✆</div>
@@ -672,7 +672,7 @@ section{padding:96px 0}
     <figure class="player">
       <video id="demoVideo" poster="/demo-poster.jpg" preload="none" playsinline controls muted>
         <source src="/demo-imessage-vm-30s.mp4" type="video/mp4">
-        你的浏览器不支持内嵌视频，可直接下载观看：<a href="/demo-imessage-vm-30s.mp4">demo-imessage-vm-30s.mp4</a>
+        你的浏览器不支持内嵌视频播放，请换用较新的浏览器查看实录。
       </video>
       <figcaption><b>原始录屏 · 30 秒</b>　多虚拟机并行下发 → 逐条「已送达」回执 → 客户在原生会话里回复。画面内号码已做遮蔽处理。</figcaption>
     </figure>
@@ -680,7 +680,7 @@ section{padding:96px 0}
     <figure class="player">
       <video poster="/demo-poster-appleid.jpg" preload="none" playsinline controls muted>
         <source src="/demo-appleid-login-11s.mp4" type="video/mp4">
-        你的浏览器不支持内嵌视频，可直接下载观看：<a href="/demo-appleid-login-11s.mp4">demo-appleid-login-11s.mp4</a>
+        你的浏览器不支持内嵌视频播放，请换用较新的浏览器查看实录。
       </video>
       <figcaption><b>原始录屏 · 11 秒</b>　注册出来的 ID 直接进虚拟机登录：填入账号密码 → 登录完成 → Messages 自动激活，不需要人工二次配置。画面内账号信息已遮蔽。</figcaption>
     </figure>
@@ -699,8 +699,8 @@ section{padding:96px 0}
         <figcaption><b>群发控制台</b>　虚拟机池规模与任务批次完成日志，单节点按批次自动轮转，批次可追溯</figcaption>
       </figure>
       <figure class="fig">
-        <img src="/shot-appleid.jpg" alt="苹果 ID 协议注册后台：并发注册与成功统计" loading="lazy" width="1200" height="330">
-        <figcaption><b>苹果 ID 注册后台</b>　百线程并发注册，实时统计成功数量，支持按数量批量导出</figcaption>
+        <img src="/shot-appleid.jpg" alt="苹果 ID 注册后台：任务并发与成功统计" loading="lazy" width="1200" height="330">
+        <figcaption><b>账号注册后台</b>　注册任务并发调度，实时统计成功数量，支持按数量批量导出</figcaption>
       </figure>
     </div>
   </div>
@@ -753,7 +753,7 @@ section{padding:96px 0}
         <a class="btn btn-ghost" href="https://t.me/iosxiaoluo" rel="nofollow">定制咨询</a>
       </div>
     </div>
-  </div>
+  <p class="plans-more" style="text-align:center;margin:28px 0 0;font-size:14.5px;color:#5f7089">三档的计费维度、单节点成本怎么摊、试发怎么验证，写在 <a href="/imessage-api-pricing.html"><b>报价与单节点试发方案</b></a>，看完再谈价。</p></div>
 </section>
 
 <section id="flow" class="alt">
@@ -914,6 +914,7 @@ section{padding:96px 0}
         <a href="/send-imessage-from-pc.html">电脑发 iMessage</a>
         <a href="/imessage-api-for-ai-agents.html">AI 智能体接入（EN）</a>
         <a href="/imessage-webhook-delivery-receipts.html">投递回执与 Webhook（EN）</a>
+        <a href="/imessage-api-pricing.html">报价与单节点试发</a>
       </div>
       <div>
         <h4>官方联系方式</h4>
@@ -924,8 +925,8 @@ section{padding:96px 0}
       </div>
     </div>
     <div class="copyright">
-      <span>© 2026 imessage.cc · 苹果 iMessage 群发系统</span>
-      <span>本站内容仅用于产品说明，请在遵守当地法律法规与平台规则的前提下使用。</span>
+      <span>© 2027 imessage.cc · iMessage 消息网关与多节点集群</span>
+      <span>本站内容仅用于产品说明，请在遵守当地法律法规与平台规则的前提下使用 · <a href="/privacy.html">隐私政策</a> · <a href="/terms.html">服务条款</a></span>
     </div>
   </div>
 </footer>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iMessage 消息网关报价与单节点试发方案 - @iosxiaoluo</title>
+<meta name="description" content="iMessage 消息网关怎么报价：按节点数量、交付方式与通道三档计费，单节点成本怎么摊、试发验证四步两个判断、风控节奏上限，以及海外私域最值钱的三类场景。支持单节点起步验证到达率，官方唯一对接 @iosxiaoluo。">
+<meta name="keywords" content="imessage报价,imessage网关价格,单节点计费,消息网关,多节点集群,imessage试发,海外私域,苹果群发系统报价">
+<link rel="canonical" href="https://imessage.cc/imessage-api-pricing.html">
+<link rel="alternate" hreflang="zh-CN" href="https://imessage.cc/imessage-api-pricing.html">
+<link rel="alternate" hreflang="en" href="https://imessage.cc/en-imessage-api-pricing.html">
+<link rel="alternate" hreflang="x-default" href="https://imessage.cc/en-imessage-api-pricing.html">
+
+<style>
+  :root{--bg:#0b1020;--fg:#e8edf7;--sub:#9fb0cc;--acc:#4da3ff;--line:#1e2a44}
+  *{box-sizing:border-box}
+  body{margin:0;background:#0b1020;color:var(--fg);
+       font:16px/1.75 -apple-system,"Microsoft YaHei","PingFang SC",sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:56px 22px 72px}
+  h1{font-size:29px;line-height:1.35;margin:0 0 16px}
+  h1 span{color:var(--acc)}
+  h2{font-size:21px;margin:44px 0 12px;padding-left:12px;border-left:3px solid var(--acc)}
+  h3{font-size:17px;margin:22px 0 6px}
+  p{color:var(--sub);margin:10px 0}
+  .lead{font-size:17px;color:#c7d4ea}
+  .cta{display:inline-block;margin:22px 10px 0 0;padding:12px 22px;border-radius:10px;
+       background:#2f7cff;color:#fff;text-decoration:none;font-weight:600}
+  .cta.alt{background:transparent;border:1px solid var(--line);color:var(--fg)}
+  ul,ol{color:var(--sub);padding-left:22px}
+  li{margin:6px 0}
+  .box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:18px 0;background:#0d1428}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;color:var(--sub)}
+  th{background:#101a33;color:#c7d4ea}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:#6d7e9c;font-size:13px}
+  a{color:var(--acc)}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+  .lang{font-size:12.5px;font-weight:700;color:var(--sub);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-decoration:none;white-space:nowrap;transition:.2s}
+  .lang:hover{color:#fff;background:var(--acc);border-color:var(--acc)}
+  nav.crumb{font-size:13px;color:#6d7e9c;margin-bottom:22px}
+  code{background:#101a33;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13.5px;color:#bcd2f0}
+  pre{background:#0a1122;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:13px;color:#bcd2f0}
+
+/* ===== A 浅色商务 + 右侧联系方式 ===== */
+:root{--bg:#f6f7f9;--fg:#101828;--sub:#5a6478;--acc:#1d4ed8;--line:#e3e7ee;
+      --brand:#1d4ed8;--ink:#101828;--muted:#5a6478}
+body{background:#f6f7f9;color:#101828}
+h2{border-left-color:#1d4ed8}
+.lead{color:#3c4759}
+.cta{background:#1d4ed8;color:#fff}
+.cta.alt{background:#fff;border-color:#dfe3ea;color:#101828}
+.box{background:#fff;border-color:#e3e7ee}
+th{background:#eef1f6;color:#33405a}
+td{color:#5a6478}
+pre{background:#0f1729;border-color:#1b2540;color:#d6e2f5}
+code{background:#eef1f6;border-color:#e3e7ee;color:#1d4ed8}
+footer,nav.crumb{color:#8792a6}
+.lang{color:#4a5568;border-color:#dfe3ea}
+
+.rail{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:300;
+  display:flex;flex-direction:column;gap:11px}
+.rail-item{position:relative;display:flex}
+.rail-btn{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;
+  background:#fff;color:#1d4ed8;border:1px solid #dfe4ee;
+  box-shadow:0 6px 18px rgba(16,24,40,.10);cursor:pointer;transition:.2s;text-decoration:none}
+.rail-btn svg{width:24px;height:24px}
+.rail-item:hover .rail-btn{background:#1d4ed8;color:#fff;border-color:#1d4ed8;
+  transform:translateX(-3px);box-shadow:0 10px 26px rgba(29,78,216,.26)}
+.rail-btn .lbl{position:absolute;right:64px;top:50%;transform:translateY(-50%);
+  background:#101828;color:#fff;font-size:12px;padding:6px 11px;border-radius:7px;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:.2s}
+.rail-item:hover .rail-btn .lbl{opacity:1}
+.rail-card{position:absolute;right:66px;top:50%;transform:translateY(-50%) translateX(10px);
+  width:268px;background:#fff;border:1px solid #e3e7ee;border-radius:14px;padding:18px 20px;
+  box-shadow:0 20px 46px rgba(16,24,40,.16);opacity:0;pointer-events:none;transition:.2s;text-align:left}
+.rail-item:hover .rail-card{opacity:1;transform:translateY(-50%) translateX(0);pointer-events:auto}
+.rail-card .rt{font-size:14.5px;font-weight:700;color:#101828;margin-bottom:4px}
+.rail-card .rid{font-size:13px;color:#1d4ed8;font-weight:600;margin-bottom:9px;word-break:break-all}
+.rail-card .rd{font-size:12.5px;color:#5a6478;line-height:1.7;margin-bottom:14px}
+.rail-card .ra{display:block;text-align:center;background:#1d4ed8;color:#fff;font-size:13px;
+  font-weight:600;padding:10px;border-radius:8px;text-decoration:none;box-shadow:none}
+.rail-card .ra:hover{filter:brightness(1.07);text-decoration:none}
+.rail-card .rcopy{display:flex;align-items:center;gap:8px;margin-top:9px}
+.rail-card .rcopy button{flex:1;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
+  padding:9px 8px;border-radius:8px;border:1px solid #dfe4ee;background:#fff;color:#2a3a54;
+  transition:.16s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.rail-card .rcopy button:hover{border-color:#1d4ed8;color:#1d4ed8;background:#f5f8ff}
+.rail-card .rcopy button.ok{border-color:#9fe3c4;background:#eaf9f1;color:#0f8a54}
+.rail-card .rcopy svg{width:13px;height:13px}
+.rail-card:after{content:"";position:absolute;right:-6px;top:50%;margin-top:-6px;width:11px;height:11px;
+  background:#fff;border-right:1px solid #e3e7ee;border-top:1px solid #e3e7ee;transform:rotate(45deg)}
+@media(max-width:1100px){.rail{display:none}}
+@media(max-width:520px){.rail{right:8px}.rail-btn{width:48px;height:48px}}
+
+/* 浮窗：图标下方常驻小字，客户不悬停也看得懂 */
+.rail-item{flex-direction:column;align-items:center;gap:5px}
+.rail-cap{font-size:10.5px;line-height:1;color:#5a6478;letter-spacing:.02em;white-space:nowrap}
+/* ===== 子页扁平化覆盖（造型与节奏，配色不动） ===== */
+.wrap{padding:64px 22px 92px}
+h1{font-size:clamp(26px,3vw,36px);line-height:1.3;letter-spacing:-.9px;margin:0 0 16px}
+.lead{font-size:16.5px;line-height:1.9}
+h2{font-size:20px;margin:46px 0 12px;letter-spacing:-.3px}
+h3{font-size:16.5px;margin:24px 0 6px}
+p{line-height:1.9}
+.box{border-radius:8px;box-shadow:none}
+.cta{border-radius:8px;padding:13px 24px;font-size:14.5px}
+.lang{border-radius:8px}
+table{font-size:14px}
+th,td{padding:11px 13px}
+pre{border-radius:8px}
+.rel a{border-radius:8px}
+.rail-btn{border-radius:10px;box-shadow:none}
+.rail-btn:hover{box-shadow:none}
+.rail-card{border-radius:10px;box-shadow:0 12px 30px rgba(16,24,40,.10)}
+footer{margin-top:64px;padding-top:22px}
+@media(max-width:1100px){
+  .rail{display:none}
+  .wrap{padding:44px 20px 96px}
+  h1{font-size:26px;line-height:1.32;letter-spacing:-.5px}
+  h2{font-size:19px;margin:38px 0 10px}
+  .lead{font-size:15.5px}
+}
+/* ===== 手机端悬浮联系方式 ===== */
+.mfab{display:none}
+@media(max-width:1100px){
+  .mfab{display:block;position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:400}
+  .mfab-btn{width:54px;height:54px;border-radius:50%;border:1px solid #1d4ed8;background:#2563eb;color:#fff;
+    display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px rgba(37,99,235,.34);padding:0}
+  .mfab-btn svg{width:25px;height:25px}
+  .mfab-btn .ic-close{display:none}
+  .mfab.open .mfab-btn .ic-open{display:none}
+  .mfab.open .mfab-btn .ic-close{display:block}
+  .mfab-list{position:absolute;right:0;bottom:66px;display:flex;flex-direction:column;gap:8px;
+    opacity:0;pointer-events:none;transform:translateY(8px);transition:.18s}
+  .mfab.open .mfab-list{opacity:1;pointer-events:auto;transform:translateY(0)}
+  .mfab-list a{display:block;text-decoration:none;background:#fff;border:1px solid #e3e9f3;border-radius:10px;
+    padding:10px 14px;min-width:196px;box-shadow:0 10px 24px rgba(12,32,64,.14)}
+  .mfab-list b{display:block;font-size:13px;color:#1d4ed8;font-weight:700}
+  .mfab-list span{display:block;font-size:11.5px;color:#6b7d96;margin-top:2px}
+  .mfab-mask{position:fixed;inset:0;background:transparent;display:none;z-index:399}
+  .mfab.open + .mfab-mask{display:block}
+  body{padding-bottom:78px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="top"><nav class="crumb"><a href="/">首页</a> / 报价与试发方案</nav><a class="lang" href="/en-imessage-api-pricing.html" hreflang="en" lang="en">EN</a></div>
+
+  <h1><span>iMessage 消息网关</span>报价与单节点试发方案</h1>
+
+  <p class="lead">这一页只讲两件事：钱怎么算，和试发怎么判断值不值得扩。不挂公开价目表，是因为节点规格、出口 IP 与交付方式不同，同一个“套餐”在不同市场落地的成本结构差别很大。</p>
+
+  <a class="cta" href="https://t.me/iosxiaoluo" rel="nofollow">申请单节点试发</a>
+  <a class="cta alt" href="https://t.me/imqunfa999" rel="nofollow">先看运行数据</a>
+
+  <h2>报价只按三个维度</h2>
+  <ul>
+    <li><strong>节点数量</strong>：节点决定并发上限，也决定你能承担多大的日发送总量</li>
+    <li><strong>交付方式</strong>：远程部署、集群部署加陪跑、还是全托管代运营，人力成本差别在这里</li>
+    <li><strong>通道与账号池</strong>：只用 iMessage、是否叠加 RCS / 国际短信、账号由谁提供与养护</li>
+  </ul>
+  <p>不按条报价，原因和接口侧的计价逻辑一致：成本在节点、出口 IP 与账号养护，不在单条消息。按条报价只会逼着人去给单节点提速，而提速的代价是掉号。</p>
+
+  <h2>三档方案与适配场景</h2>
+  <table>
+    <tr><th>档位</th><th>规模</th><th>计费方式</th><th>适合谁</th><th>交付周期</th></tr>
+    <tr><td>试用验证</td><td>1–2 节点</td><td>按周计费</td><td>想先验证到达率再决定是否投入</td><td>1–2 个工作日</td></tr>
+    <tr><td>标准部署</td><td>5–20 节点</td><td>按节点月费</td><td>稳定投放的跨境团队、独立站运营</td><td>3–5 个工作日</td></tr>
+    <tr><td>规模化集群</td><td>50 节点以上</td><td>定制方案</td><td>海外获客服务商、多品牌集团</td><td>按方案评估</td></tr>
+  </table>
+
+  <h2>单节点成本怎么摊</h2>
+  <p>单条成本 = （节点月费 + 出口 IP 费用）÷ 该节点当月实际发送量。三个变量决定它落在哪个区间：单节点每小时的上限、每天实际跑几个小时、账号损耗摊进去多少。</p>
+  <p>同一批节点，日跑 4 小时和日跑 10 小时的单条成本能差一倍以上——所以报价单上给的是档位，真正的单条成本由你的投放节奏决定，而不是由我们单方面定。</p>
+  <p>想让单条成本下来，正确路径是加节点摊薄固定成本，不是给单节点提速。提速换来的是当天掉号，掉号的补号成本比省下的单价贵。</p>
+
+  <h2>试发验证：四步，两个判断</h2>
+  <ol>
+    <li>单节点环境搭建：一台 macOS 虚拟机 + 独立出口 + 一个已养护的 Apple ID</li>
+    <li>用你自己的真实名单小批量投放，建议 200–500 条，其中放 3–5 个你自己的测试号，先确认自己能收到</li>
+    <li>回执逐条核对：已提交、已送达、失败原因码，看数据不看感觉</li>
+    <li>回复观察：48 小时内的真实回复率，以及回复进来后能否在原生会话里继续聊</li>
+  </ol>
+  <p>两个判断标准：送达率是否达到你所在市场的可接受线，回复是否来自真人。两项都过再谈扩节点；有一项不过，扩节点只会把问题放大。</p>
+
+  <h2>风控规则：我们给的上限</h2>
+  <ul>
+    <li>单节点发送节奏默认压在每小时数十条，不提供“解除限速”开关</li>
+    <li>同一节点连续高负荷会被自动降档，避免整批掉号</li>
+    <li>账号按消耗品管理，托管方案含补号与替换机制，但不承诺零封号</li>
+    <li>不做诱导、不冒充他人身份、不接金融与灰产类文案——这类内容掉号最快，还会拖累整池节点</li>
+  </ul>
+  <div class="box">
+    <p><strong>合规提示：</strong>名单来源与投放内容合规由使用方负责。各市场对商业即时消息的同意规则不同，投放前请确认当地要求。</p>
+  </div>
+
+  <h2>海外私域：钱花在哪最值</h2>
+  <p>三类场景回报最直接：独立站弃单跟进（下单未付 24 小时内触达）、DTC 复购召回（按购买周期分层触达）、B2B 展会与询盘名单跟进（展会结束 72 小时内）。本地服务的预约提醒对时效要求高，已读与回复形态比普通短信更适合承接。</p>
+  <p>反过来，纯冷名单的大规模群发是成本最高、掉号最快的用法。这类需求我们会先劝你把名单洗一遍再投，省下来的钱比谈价多。</p>
+
+  <h2>问报价最省时间的方式</h2>
+  <p>三句话就够：目标市场（国家或地区）、预估月发送量、是否需要接进自有系统。这三项定了，规格与档位当场能给；可谈的空间本来就在节点数量与交付方式上。</p>
+
+  <h2>常见问题</h2>
+  <h3>能不能先只买一个节点试</h3>
+  <p>能。试用档就是单节点按周计费，验证完再决定是否扩到标准部署。试发用的名单建议是你自己的真实客户名单，用泛名单试出来的到达率没有参考价值。</p>
+
+  <h3>为什么不直接标价</h3>
+  <p>节点规格、出口 IP、目标国家、账号池归属都会改变成本结构。统一标价的结果是一部分人买贵、一部分人买不到，所以按档位给规格，价格在对接时按你的实际情况报。</p>
+
+  <h3>掉号算谁的</h3>
+  <p>托管与陪跑方案含补号与替换；自建环境里账号损耗由使用方承担，我们给养护节奏与替换建议，并说明哪些动作会显著提高掉号率。</p>
+
+  <h3>支持哪些地区</h3>
+  <p>以北美、西欧、日本、韩国、新加坡、中国香港为主；其他地区按 iMessage 渗透率与通道可达性单独评估，不适合的市场我们会直接说不建议投。</p>
+
+  <p>技术侧细节见 <a href="/imessage-api.html">企业 iMessage API</a>；节点怎么规划见 <a href="/xuniji-qunfa.html">虚拟机 iMessage 多节点集群</a>；账号从哪来见 <a href="/apple-id.html">苹果 ID 注册与养号</a>；Android 侧要不要走 RCS 见 <a href="/rcs.html">RCS 与 iMessage 的区别</a>；想看全站结构见 <a href="/guide-map.html">指南地图</a>。</p>
+
+  <footer>
+    © 2026 imessage.cc · 官方唯一对接：Telegram @iosxiaoluo<br>
+    本站内容仅用于产品说明，请在遵守当地法律法规与平台规则的前提下使用。
+  </footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "iMessage 消息网关部署与单节点试发",
+      "serviceType": "iMessage / RCS 消息网关部署",
+      "provider": {"@type": "Organization", "name": "imessage.cc", "url": "https://imessage.cc/"},
+      "areaServed": ["US","CA","GB","DE","JP","KR","SG","HK"],
+      "description": "按节点数量与交付方式分档的 iMessage 消息网关部署服务，支持单节点试发验证到达率后按需扩展节点。",
+      "url": "https://imessage.cc/imessage-api-pricing.html"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"iMessage 消息网关怎么报价？","acceptedAnswer":{"@type":"Answer","text":"按三个维度报价：节点数量、交付方式、通道与账号池归属。不按条计费，因为成本在节点、出口 IP 与账号养护，不在单条消息。"}},
+        {"@type":"Question","name":"能不能先只买一个节点试发？","acceptedAnswer":{"@type":"Answer","text":"可以。试用档为单节点按周计费，用自己的真实名单投放 200–500 条，核对送达率与 48 小时回复率后再决定是否扩节点。"}},
+        {"@type":"Question","name":"单条成本怎么算？","acceptedAnswer":{"@type":"Answer","text":"单条成本等于节点月费加出口 IP 费用，除以该节点当月实际发送量。发送节奏不同，单条成本差异可达一倍以上，降低单条成本的正确方式是增加节点摊薄，而不是给单节点提速。"}},
+        {"@type":"Question","name":"掉号了怎么处理？","acceptedAnswer":{"@type":"Answer","text":"托管与陪跑方案含补号与替换机制，但不承诺零封号。自建环境由使用方承担账号损耗，我们提供养护节奏与替换建议。"}}
+      ]
+    }
+  ]
+}
+</script>
+<!-- 右侧固定联系浮窗：鼠标移上去展开详情 -->
+<aside class="rail" aria-label="官方联系方式">
+  <div class="rail-item">
+    <a class="rail-btn" href="https://t.me/iosxiaoluo" rel="nofollow" aria-label="Telegram 官方对接">
+      <span class="lbl">官方对接</span>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.7 15.7l-.3 4.2c.4 0 .6-.2.9-.4l2-1.9 4.1 3c.8.4 1.3.2 1.5-.7l2.8-13.1c.2-.9-.4-1.3-1-1L2.6 12.2c-.9.3-.9.8-.2 1l4.3 1.3 9.8-6.2c.4-.3.8-.1.5.2z"/></svg>
+    </a>
+      <span class="rail-cap">对接</span>
+    <div class="rail-card">
+      <div class="rt">官方唯一对接</div>
+      <div class="rid">@iosxiaoluo</div>
+      <div class="rd">产品咨询、方案报价、远程实操演示，均由该账号统一对接。其余同名账号均为仿冒。</div>
+      <a class="ra" href="https://t.me/iosxiaoluo" rel="nofollow">立即对话 →</a>
+      <div class="rcopy">
+        <button type="button" data-copy="@iosxiaoluo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>
+          复制账号
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="rail-item">
+    <a class="rail-btn" href="https://t.me/imqunfa999" rel="nofollow" aria-label="Telegram 演示频道">
+      <span class="lbl">演示频道</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="2.4"/><path d="M6.6 6.6a7.6 7.6 0 000 10.8M17.4 6.6a7.6 7.6 0 010 10.8"/></svg>
+    </a>
+      <span class="rail-cap">频道</span>
+    <div class="rail-card">
+      <div class="rt">实操演示频道</div>
+      <div class="rid">@imqunfa999</div>
+      <div class="rd">2.15K 订阅，定期发布虚拟机群发录屏、任务运行数据与客户案例，可先看效果再做决定。</div>
+      <a class="ra" href="https://t.me/imqunfa999" rel="nofollow">进入频道 →</a>
+      <div class="rcopy">
+        <button type="button" data-copy="@imqunfa999">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>
+          复制账号
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="rail-item">
+    <a class="rail-btn" href="https://t.me/iosxiaoluo_bot" rel="nofollow" aria-label="Telegram 自助机器人">
+      <span class="lbl">自助机器人</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="8" width="16" height="11" rx="3.2"/><path d="M12 4.6v3.4M9.2 13.2h.01M14.8 13.2h.01"/></svg>
+    </a>
+      <span class="rail-cap">机器人</span>
+    <div class="rail-card">
+      <div class="rt">自助查询机器人</div>
+      <div class="rid">@iosxiaoluo_bot</div>
+      <div class="rd">7×24 自助查询套餐、节点规格与交付说明，不用等人也能先看清楚。</div>
+      <a class="ra" href="https://t.me/iosxiaoluo_bot" rel="nofollow">打开机器人 →</a>
+      <div class="rcopy">
+        <button type="button" data-copy="@iosxiaoluo_bot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>
+          复制账号
+        </button>
+      </div>
+    </div>
+  </div>
+</aside>
+<script>
+/* 浮窗「复制账号」 */
+(function(){
+  var OK = '已复制 ✓';
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var v = btn.getAttribute('data-copy');
+      var done = function(){
+        var html = btn.innerHTML;
+        btn.innerHTML = OK;
+        btn.classList.add('ok');
+        setTimeout(function(){ btn.innerHTML = html; btn.classList.remove('ok'); }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(v).then(done).catch(function(){ fallback(v, done); });
+      } else { fallback(v, done); }
+    });
+  });
+  function fallback(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(err) {}
+    document.body.removeChild(ta); cb();
+  }
+})();
+</script>
+<div class="mfab" id="mfab">
+  <div class="mfab-list">
+    <a href="https://t.me/iosxiaoluo" rel="nofollow"><b>@iosxiaoluo</b><span>官方对接 · 报价与演示</span></a>
+    <a href="https://t.me/imqunfa999" rel="nofollow"><b>@imqunfa999</b><span>演示频道 · 2.15K 订阅</span></a>
+    <a href="https://t.me/iosxiaoluo_bot" rel="nofollow"><b>@iosxiaoluo_bot</b><span>自助查询 · 方案与节点</span></a>
+  </div>
+  <button class="mfab-btn" type="button" aria-label="官方联系方式">
+    <svg class="ic-open" viewBox="0 0 24 24" fill="currentColor"><path d="M9.7 15.7l-.3 4.2c.4 0 .6-.2.9-.4l2-1.9 4.1 3c.8.4 1.3.2 1.5-.7l2.8-13.1c.2-.9-.4-1.3-1-1L2.6 12.2c-.9.3-.9.8-.2 1l4.3 1.3 9.8-6.2c.4-.3.8-.1.5.2z"/></svg>
+    <svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</div>
+<div class="mfab-mask" id="mfabMask"></div>
+<script>
+(function(){var f=document.getElementById('mfab'),m=document.getElementById('mfabMask');if(!f)return;
+f.querySelector('.mfab-btn').addEventListener('click',function(e){e.preventDefault();f.classList.toggle('open')});
+m.addEventListener('click',function(){f.classList.remove('open')});})();
+</script>
+</body>
+</html>

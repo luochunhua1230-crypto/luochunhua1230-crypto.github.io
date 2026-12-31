@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私政策 - imessage.cc</title>
+<meta name="description" content="imessage.cc 隐私政策：说明网站收集哪些访问数据、不收集哪些信息、第三方服务范围（Telegram、GitHub Pages）、Cookie 使用情况，以及你如何要求删除沟通记录。">
+<link rel="canonical" href="https://imessage.cc/privacy.html">
+<link rel="alternate" hreflang="zh-CN" href="https://imessage.cc/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://imessage.cc/privacy.html">
+
+<style>
+  :root{--bg:#0b1020;--fg:#e8edf7;--sub:#9fb0cc;--acc:#4da3ff;--line:#1e2a44}
+  *{box-sizing:border-box}
+  body{margin:0;background:#0b1020;color:var(--fg);
+       font:16px/1.75 -apple-system,"Microsoft YaHei","PingFang SC",sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:56px 22px 72px}
+  h1{font-size:29px;line-height:1.35;margin:0 0 16px}
+  h1 span{color:var(--acc)}
+  h2{font-size:21px;margin:44px 0 12px;padding-left:12px;border-left:3px solid var(--acc)}
+  h3{font-size:17px;margin:22px 0 6px}
+  p{color:var(--sub);margin:10px 0}
+  .lead{font-size:17px;color:#c7d4ea}
+  .cta{display:inline-block;margin:22px 10px 0 0;padding:12px 22px;border-radius:10px;
+       background:#2f7cff;color:#fff;text-decoration:none;font-weight:600}
+  .cta.alt{background:transparent;border:1px solid var(--line);color:var(--fg)}
+  ul,ol{color:var(--sub);padding-left:22px}
+  li{margin:6px 0}
+  .box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:18px 0;background:#0d1428}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;color:var(--sub)}
+  th{background:#101a33;color:#c7d4ea}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:#6d7e9c;font-size:13px}
+  a{color:var(--acc)}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+  .lang{font-size:12.5px;font-weight:700;color:var(--sub);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-decoration:none;white-space:nowrap;transition:.2s}
+  .lang:hover{color:#fff;background:var(--acc);border-color:var(--acc)}
+  nav.crumb{font-size:13px;color:#6d7e9c;margin-bottom:22px}
+  code{background:#101a33;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13.5px;color:#bcd2f0}
+  pre{background:#0a1122;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:13px;color:#bcd2f0}
+
+/* ===== A 浅色商务 + 右侧联系方式 ===== */
+:root{--bg:#f6f7f9;--fg:#101828;--sub:#5a6478;--acc:#1d4ed8;--line:#e3e7ee;
+      --brand:#1d4ed8;--ink:#101828;--muted:#5a6478}
+body{background:#f6f7f9;color:#101828}
+h2{border-left-color:#1d4ed8}
+.lead{color:#3c4759}
+.cta{background:#1d4ed8;color:#fff}
+.cta.alt{background:#fff;border-color:#dfe3ea;color:#101828}
+.box{background:#fff;border-color:#e3e7ee}
+th{background:#eef1f6;color:#33405a}
+td{color:#5a6478}
+pre{background:#0f1729;border-color:#1b2540;color:#d6e2f5}
+code{background:#eef1f6;border-color:#e3e7ee;color:#1d4ed8}
+footer,nav.crumb{color:#8792a6}
+.lang{color:#4a5568;border-color:#dfe3ea}
+
+.rail{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:300;
+  display:flex;flex-direction:column;gap:11px}
+.rail-item{position:relative;display:flex}
+.rail-btn{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;
+  background:#fff;color:#1d4ed8;border:1px solid #dfe4ee;
+  box-shadow:0 6px 18px rgba(16,24,40,.10);cursor:pointer;transition:.2s;text-decoration:none}
+.rail-btn svg{width:24px;height:24px}
+.rail-item:hover .rail-btn{background:#1d4ed8;color:#fff;border-color:#1d4ed8;
+  transform:translateX(-3px);box-shadow:0 10px 26px rgba(29,78,216,.26)}
+.rail-btn .lbl{position:absolute;right:64px;top:50%;transform:translateY(-50%);
+  background:#101828;color:#fff;font-size:12px;padding:6px 11px;border-radius:7px;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:.2s}
+.rail-item:hover .rail-btn .lbl{opacity:1}
+.rail-card{position:absolute;right:66px;top:50%;transform:translateY(-50%) translateX(10px);
+  width:268px;background:#fff;border:1px solid #e3e7ee;border-radius:14px;padding:18px 20px;
+  box-shadow:0 20px 46px rgba(16,24,40,.16);opacity:0;pointer-events:none;transition:.2s;text-align:left}
+.rail-item:hover .rail-card{opacity:1;transform:translateY(-50%) translateX(0);pointer-events:auto}
+.rail-card .rt{font-size:14.5px;font-weight:700;color:#101828;margin-bottom:4px}
+.rail-card .rid{font-size:13px;color:#1d4ed8;font-weight:600;margin-bottom:9px;word-break:break-all}
+.rail-card .rd{font-size:12.5px;color:#5a6478;line-height:1.7;margin-bottom:14px}
+.rail-card .ra{display:block;text-align:center;background:#1d4ed8;color:#fff;font-size:13px;
+  font-weight:600;padding:10px;border-radius:8px;text-decoration:none;box-shadow:none}
+.rail-card .ra:hover{filter:brightness(1.07);text-decoration:none}
+.rail-card .rcopy{display:flex;align-items:center;gap:8px;margin-top:9px}
+.rail-card .rcopy button{flex:1;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
+  padding:9px 8px;border-radius:8px;border:1px solid #dfe4ee;background:#fff;color:#2a3a54;
+  transition:.16s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.rail-card .rcopy button:hover{border-color:#1d4ed8;color:#1d4ed8;background:#f5f8ff}
+.rail-card .rcopy button.ok{border-color:#9fe3c4;background:#eaf9f1;color:#0f8a54}
+.rail-card .rcopy svg{width:13px;height:13px}
+.rail-card:after{content:"";position:absolute;right:-6px;top:50%;margin-top:-6px;width:11px;height:11px;
+  background:#fff;border-right:1px solid #e3e7ee;border-top:1px solid #e3e7ee;transform:rotate(45deg)}
+@media(max-width:1100px){.rail{display:none}}
+@media(max-width:520px){.rail{right:8px}.rail-btn{width:48px;height:48px}}
+
+/* 浮窗：图标下方常驻小字，客户不悬停也看得懂 */
+.rail-item{flex-direction:column;align-items:center;gap:5px}
+.rail-cap{font-size:10.5px;line-height:1;color:#5a6478;letter-spacing:.02em;white-space:nowrap}
+/* ===== 子页扁平化覆盖（造型与节奏，配色不动） ===== */
+.wrap{padding:64px 22px 92px}
+h1{font-size:clamp(26px,3vw,36px);line-height:1.3;letter-spacing:-.9px;margin:0 0 16px}
+.lead{font-size:16.5px;line-height:1.9}
+h2{font-size:20px;margin:46px 0 12px;letter-spacing:-.3px}
+h3{font-size:16.5px;margin:24px 0 6px}
+p{line-height:1.9}
+.box{border-radius:8px;box-shadow:none}
+.cta{border-radius:8px;padding:13px 24px;font-size:14.5px}
+.lang{border-radius:8px}
+table{font-size:14px}
+th,td{padding:11px 13px}
+pre{border-radius:8px}
+.rel a{border-radius:8px}
+.rail-btn{border-radius:10px;box-shadow:none}
+.rail-btn:hover{box-shadow:none}
+.rail-card{border-radius:10px;box-shadow:0 12px 30px rgba(16,24,40,.10)}
+footer{margin-top:64px;padding-top:22px}
+@media(max-width:1100px){
+  .rail{display:none}
+  .wrap{padding:44px 20px 96px}
+  h1{font-size:26px;line-height:1.32;letter-spacing:-.5px}
+  h2{font-size:19px;margin:38px 0 10px}
+  .lead{font-size:15.5px}
+}
+/* ===== 手机端悬浮联系方式 ===== */
+.mfab{display:none}
+@media(max-width:1100px){
+  .mfab{display:block;position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:400}
+  .mfab-btn{width:54px;height:54px;border-radius:50%;border:1px solid #1d4ed8;background:#2563eb;color:#fff;
+    display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px rgba(37,99,235,.34);padding:0}
+  .mfab-btn svg{width:25px;height:25px}
+  .mfab-btn .ic-close{display:none}
+  .mfab.open .mfab-btn .ic-open{display:none}
+  .mfab.open .mfab-btn .ic-close{display:block}
+  .mfab-list{position:absolute;right:0;bottom:66px;display:flex;flex-direction:column;gap:8px;
+    opacity:0;pointer-events:none;transform:translateY(8px);transition:.18s}
+  .mfab.open .mfab-list{opacity:1;pointer-events:auto;transform:translateY(0)}
+  .mfab-list a{display:block;text-decoration:none;background:#fff;border:1px solid #e3e9f3;border-radius:10px;
+    padding:10px 14px;min-width:196px;box-shadow:0 10px 24px rgba(12,32,64,.14)}
+  .mfab-list b{display:block;font-size:13px;color:#1d4ed8;font-weight:700}
+  .mfab-list span{display:block;font-size:11.5px;color:#6b7d96;margin-top:2px}
+  .mfab-mask{position:fixed;inset:0;background:transparent;display:none;z-index:399}
+  .mfab.open + .mfab-mask{display:block}
+  body{padding-bottom:78px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="top"><nav class="crumb"><a href="/">首页</a> / 隐私政策</nav></div>
+
+  <h1><span>隐私政策</span></h1>
+
+  <p class="lead">最后更新：2027 年 1 月 1 日。这一页说明 imessage.cc 在什么范围内处理数据，以及哪些数据我们明确不碰。</p>
+
+  <h2>一、本站收集什么</h2>
+  <ul>
+    <li><strong>访问日志</strong>：IP 地址、浏览器与操作系统标识、访问页面、来源链接、访问时间。由托管方 GitHub Pages 与网络层产生，用于基础运维与安全防护。</li>
+    <li><strong>搜索与收录统计</strong>：页面在搜索引擎中的展示、点击与抓取状态，均为聚合数据，不指向具体个人。</li>
+    <li><strong>你主动发来的信息</strong>：通过 Telegram 联系时你提供的称呼、行业、目标市场、预估发送量等，仅用于回复咨询与出方案。</li>
+  </ul>
+
+  <h2>二、本站明确不收集什么</h2>
+  <ul>
+    <li>不要求注册账号，站内没有登录、没有表单提交，因此没有用户账号体系与密码存储。</li>
+    <li>不采集、不存储你在自己节点上投放的客户名单与通讯录内容。发送行为发生在你部署的节点环境内，数据不经过本站。</li>
+    <li>不采集 Apple ID 的账号与密码。账号由使用方自行持有与养护。</li>
+    <li>不使用行为追踪类广告脚本，不做跨站用户画像。</li>
+  </ul>
+
+  <h2>三、第三方服务</h2>
+  <ul>
+    <li><strong>GitHub Pages</strong>：本站为静态托管，访问日志由托管方按自身政策处理。</li>
+    <li><strong>Telegram</strong>：页面上所有联系方式均跳转至 Telegram，点击后适用 Telegram 自身的隐私政策。</li>
+    <li><strong>搜索引擎</strong>：站点地图与页面内容会被搜索引擎抓取收录，这是公开网站的常态。</li>
+    <li><strong>演示视频</strong>：视频文件托管在本站域名下，播放不涉及第三方视频平台。</li>
+  </ul>
+
+  <h2>四、Cookie 与本地存储</h2>
+  <p>本站不写入业务 Cookie，不使用 Cookie 做统计或广告归因。浏览器与托管 CDN 可能因缓存产生基础技术性记录，这类记录不用于识别个人。</p>
+
+  <h2>五、数据保留与你的权利</h2>
+  <p>咨询沟通记录保留至服务结束后的合理期限。你可以随时要求删除与你的沟通记录，或要求不再接收后续联系，通过 Telegram <a href="https://t.me/iosxiaoluo" rel="nofollow">@iosxiaoluo</a> 提出即可，我们会在核实身份后处理。</p>
+
+  <h2>六、未成年人</h2>
+  <p>本站面向企业与商业运营场景，不面向未成年人，也不会有意收集未成年人的个人信息。</p>
+
+  <h2>七、政策变更</h2>
+  <p>政策更新时会在本页更新日期，实质性变更会在页面顶部说明。继续使用本站即视为接受更新后的政策。</p>
+
+  <h2>八、联系方式</h2>
+  <p>隐私相关询问：Telegram <a href="https://t.me/iosxiaoluo" rel="nofollow">@iosxiaoluo</a>（官方唯一对接账号）。</p>
+
+  <p>相关页面：<a href="/terms.html">服务条款</a> · <a href="/imessage-api-pricing.html">报价与试发方案</a> · <a href="/">返回首页</a></p>  <footer>
+    © 2027 imessage.cc · 官方唯一对接：Telegram @iosxiaoluo<br>
+    本站内容仅用于产品说明，请在遵守当地法律法规与平台规则的前提下使用。
+  </footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "隐私政策",
+  "url": "https://imessage.cc/privacy.html",
+  "inLanguage": "zh-CN",
+  "dateModified": "2027-01-01",
+  "isPartOf": {"@type": "WebSite", "name": "imessage.cc", "url": "https://imessage.cc/"},
+  "publisher": {"@type": "Organization", "name": "imessage.cc", "url": "https://imessage.cc/"}
+}
+</script>
+<!-- 右侧固定联系浮窗：鼠标移上去展开详情 -->
+<aside class="rail" aria-label="官方联系方式">
+  <div class="rail-item">
+    <a class="rail-btn" href="https://t.me/iosxiaoluo" rel="nofollow" aria-label="Telegram 官方对接">
+      <span class="lbl">官方对接</span>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.7 15.7l-.3 4.2c.4 0 .6-.2.9-.4l2-1.9 4.1 3c.8.4 1.3.2 1.5-.7l2.8-13.1c.2-.9-.4-1.3-1-1L2.6 12.2c-.9.3-.9.8-.2 1l4.3 1.3 9.8-6.2c.4-.3.8-.1.5.2z"/></svg>
+    </a>
+      <span class="rail-cap">对接</span>
+    <div class="rail-card">
+      <div class="rt">官方唯一对接</div>
+      <div class="rid">@iosxiaoluo</div>
+      <div class="rd">产品咨询、方案报价、远程实操演示，均由该账号统一对接。其余同名账号均为仿冒。</div>
+      <a class="ra" href="https://t.me/iosxiaoluo" rel="nofollow">立即对话 →</a>
+      <div class="rcopy">
+        <button type="button" data-copy="@iosxiaoluo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>
+          复制账号
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="rail-item">
+    <a class="rail-btn" href="https://t.me/imqunfa999" rel="nofollow" aria-label="Telegram 演示频道">
+      <span class="lbl">演示频道</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="2.4"/><path d="M6.6 6.6a7.6 7.6 0 000 10.8M17.4 6.6a7.6 7.6 0 010 10.8"/></svg>
+    </a>
+      <span class="rail-cap">频道</span>
+    <div class="rail-card">
+      <div class="rt">实操演示频道</div>
+      <div class="rid">@imqunfa999</div>
+      <div class="rd">2.15K 订阅，定期发布虚拟机群发录屏、任务运行数据与客户案例，可先看效果再做决定。</div>
+      <a class="ra" href="https://t.me/imqunfa999" rel="nofollow">进入频道 →</a>
+      <div class="rcopy">
+        <button type="button" data-copy="@imqunfa999">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>
+          复制账号
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="rail-item">
+    <a class="rail-btn" href="https://t.me/iosxiaoluo_bot" rel="nofollow" aria-label="Telegram 自助机器人">
+      <span class="lbl">自助机器人</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="8" width="16" height="11" rx="3.2"/><path d="M12 4.6v3.4M9.2 13.2h.01M14.8 13.2h.01"/></svg>
+    </a>
+      <span class="rail-cap">机器人</span>
+    <div class="rail-card">
+      <div class="rt">自助查询机器人</div>
+      <div class="rid">@iosxiaoluo_bot</div>
+      <div class="rd">7×24 自助查询套餐、节点规格与交付说明，不用等人也能先看清楚。</div>
+      <a class="ra" href="https://t.me/iosxiaoluo_bot" rel="nofollow">打开机器人 →</a>
+      <div class="rcopy">
+        <button type="button" data-copy="@iosxiaoluo_bot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>
+          复制账号
+        </button>
+      </div>
+    </div>
+  </div>
+</aside>
+<script>
+/* 浮窗「复制账号」 */
+(function(){
+  var OK = '已复制 ✓';
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var v = btn.getAttribute('data-copy');
+      var done = function(){
+        var html = btn.innerHTML;
+        btn.innerHTML = OK;
+        btn.classList.add('ok');
+        setTimeout(function(){ btn.innerHTML = html; btn.classList.remove('ok'); }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(v).then(done).catch(function(){ fallback(v, done); });
+      } else { fallback(v, done); }
+    });
+  });
+  function fallback(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(err) {}
+    document.body.removeChild(ta); cb();
+  }
+})();
+</script>
+<div class="mfab" id="mfab">
+  <div class="mfab-list">
+    <a href="https://t.me/iosxiaoluo" rel="nofollow"><b>@iosxiaoluo</b><span>官方对接 · 报价与演示</span></a>
+    <a href="https://t.me/imqunfa999" rel="nofollow"><b>@imqunfa999</b><span>演示频道 · 2.15K 订阅</span></a>
+    <a href="https://t.me/iosxiaoluo_bot" rel="nofollow"><b>@iosxiaoluo_bot</b><span>自助查询 · 方案与节点</span></a>
+  </div>
+  <button class="mfab-btn" type="button" aria-label="官方联系方式">
+    <svg class="ic-open" viewBox="0 0 24 24" fill="currentColor"><path d="M9.7 15.7l-.3 4.2c.4 0 .6-.2.9-.4l2-1.9 4.1 3c.8.4 1.3.2 1.5-.7l2.8-13.1c.2-.9-.4-1.3-1-1L2.6 12.2c-.9.3-.9.8-.2 1l4.3 1.3 9.8-6.2c.4-.3.8-.1.5.2z"/></svg>
+    <svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</div>
+<div class="mfab-mask" id="mfabMask"></div>
+<script>
+(function(){var f=document.getElementById('mfab'),m=document.getElementById('mfabMask');if(!f)return;
+f.querySelector('.mfab-btn').addEventListener('click',function(e){e.preventDefault();f.classList.toggle('open')});
+m.addEventListener('click',function(){f.classList.remove('open')});})();
+</script>
+</body>
+</html>
