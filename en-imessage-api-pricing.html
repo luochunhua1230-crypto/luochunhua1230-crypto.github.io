@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>iMessage Gateway Cluster Pricing | 5–20 Node Deployment</title>
-<meta name="description" content="Per-node pricing for self-hosted iMessage gateway clusters: a 5–20 node standard deployment or a 50+ node scale cluster, quoted on node count and delivery model.">
-<meta name="keywords" content="imessage gateway pricing,imessage cluster deployment,per node pricing,self hosted imessage,on premise imessage gateway,imessage api quote">
+<title>iMessage Gateway One-Time Licence &amp; Private Deployment</title>
+<meta name="description" content="One-time licence for a self-hosted iMessage gateway: the full system is deployed onto your own server and owned permanently, with unlimited nodes, no per-message cut and no annual fee. What the licence includes, what hardware you provide, and how the live demo works.">
+<meta name="keywords" content="imessage gateway licence,one-time licence imessage,self hosted imessage,on premise imessage gateway,imessage api ownership,private deployment imessage">
 <link rel="canonical" href="https://imessage.cc/en-imessage-api-pricing.html">
 <link rel="alternate" hreflang="en" href="https://imessage.cc/en-imessage-api-pricing.html">
 <link rel="alternate" hreflang="zh-CN" href="https://imessage.cc/imessage-api-pricing.html">
@@ -143,72 +143,74 @@ footer{margin-top:64px;padding-top:22px}
 </head>
 <body>
 <div class="wrap">
-<div class="top"><nav class="crumb"><a href="/en.html">Home</a> / Cluster pricing</nav><a class="lang" href="/imessage-api-pricing.html" hreflang="zh-CN" lang="zh-CN">中文</a></div>
+<div class="top"><nav class="crumb"><a href="/en.html">Home</a> / One-time licence</nav><a class="lang" href="/imessage-api-pricing.html" hreflang="zh-CN" lang="zh-CN">中文</a></div>
 
-  <h1><span>iMessage Gateway</span>Cluster Deployment &amp; Pricing</h1>
+  <h1><span>iMessage Gateway</span><br>One-Time Licence &amp; Private Deployment</h1>
 
-  <p class="lead">This page covers two things only: how the price is built, and how a cluster gets delivered and handed over. There is no public price list, because node spec, egress IP and delivery model move the cost structure enough that the same “tier” lands very differently in different markets.</p>
+  <p class="lead">This system is sold as a one-time licence: not a monthly rental, not per node, and not a cut of every message. This page covers three things — what the licence includes, what hardware you provide, and how to see a live demo before you commit.</p>
 
   <a class="cta" href="https://t.me/iosxiaoluo" rel="nofollow">Book a remote live demo</a>
   <a class="cta alt" href="https://t.me/imqunfa999" rel="nofollow">See run data first</a>
 
-  <h2>Pricing moves on three dimensions</h2>
+  <h2>What the licence includes</h2>
   <ul>
-    <li><strong>Node count</strong>: nodes set your concurrency ceiling and the daily volume a cluster can actually hold</li>
-    <li><strong>Delivery model</strong>: remote build, build plus ramp-up, or fully managed — labour is the difference here</li>
-    <li><strong>Channels and account pool</strong>: iMessage only, or iMessage plus RCS / international SMS, and who supplies and maintains the accounts</li>
+    <li><strong>Full system licence</strong>: scheduling core, console and API layer delivered once and owned permanently — no monthly fee, no annual fee</li>
+    <li><strong>Private deployment</strong>: installed on your own server, with accounts and data staying entirely in your hands</li>
+    <li><strong>Remote install guidance</strong>: macOS VM environment, Apple ID onboarding and channel wiring, guided through to the first receipt</li>
+    <li><strong>Unlimited nodes</strong>: add machines whenever you want; node expansion never triggers another licence fee</li>
+    <li><strong>No per-message cut</strong>: volume never changes the price, and there is no usage tier</li>
   </ul>
-  <p>We do not price per message, for the same reason the API does not: cost sits in nodes, egress IPs and account maintenance, not in the message itself. Per-message pricing only pushes teams to crank the per-node rate, and the bill for that is burnt accounts.</p>
+  <p>In one line: pay once and own the system. However much you send and however many machines you add, no further licence fee is raised.</p>
 
-  <h2>Two tiers and who they fit</h2>
+  <h2>Two licence editions</h2>
   <table>
-    <tr><th>Tier</th><th>Scale</th><th>Billing</th><th>Built for</th><th>Delivery</th></tr>
-    <tr><td>Standard deployment</td><td>5–20 nodes</td><td>Per node, monthly</td><td>Cross-border teams and DTC operators running steady outbound</td><td>3–5 business days</td></tr>
-    <tr><td>Scale cluster</td><td>50+ nodes</td><td>Custom build</td><td>Acquisition agencies and multi-brand groups</td><td>Scoped per project</td></tr>
+    <tr><th>Edition</th><th>Included</th><th>Built for</th><th>Delivery</th></tr>
+    <tr><td>Standard licence</td><td>Full deployment plus remote install guidance</td><td>DTC brands, cross-border sellers, trading teams</td><td>3–5 business days</td></tr>
+    <tr><td>Enterprise custom</td><td>Adds white-label branding, API customisation and a dedicated engineer</td><td>Acquisition agencies and multi-brand groups</td><td>Scoped per project</td></tr>
   </table>
-  <p>The minimum engagement is a 5-node standard deployment. Single-node weekly trials are not offered: at that size the setup cost exceeds the value of the test, and the sample is too small to say anything useful about a market.</p>
+  <p>Both are one-time licences; the difference is only how deep the customisation goes. Neither edition caps the number of nodes.</p>
 
-  <h2>How node cost amortises</h2>
-  <p>Cost per message = (monthly node fee + egress IP cost) ÷ messages actually sent by that node that month. Three variables decide where it lands: the per-node hourly ceiling, how many hours a day you really run, and how much account loss is spread across the month.</p>
-  <p>The same pool can differ by more than 2× between a 4-hour day and a 10-hour day. That is why quotes are given per tier, and why the final unit cost is set by your sending rhythm rather than by us.</p>
-  <p>The right way to bring unit cost down is to add nodes and spread the fixed cost, not to raise the per-node rate. Raising the rate buys same-day account loss, and replacing those accounts costs more than the cents saved.</p>
-
-  <h2>Cluster deployment: four steps</h2>
-  <ol>
-    <li>Scope and spec: target markets, expected monthly volume, and whether it plugs into your own stack — three answers fix nodes, regions and delivery model</li>
-    <li>Cluster build: macOS VM nodes, dedicated egress per node, Apple IDs in place and warmed to an agreed rhythm before the first send</li>
-    <li>Integration: HTTP API keys, callbacks and template copy reviewed against local rules before volume goes up</li>
-    <li>Handover and ramp-up: dashboards, rate limits and the replacement procedure, then a watched first week as volume climbs in steps</li>
-  </ol>
-  <p>Acceptance is judged on delivery and reply data, not on screenshots: per-message receipts with failure codes, and replies landing back in the native thread where a human can keep the conversation going.</p>
-
-  <h2>Rate control: the limits we ship</h2>
+  <h2>Hardware and resources you provide</h2>
   <ul>
-    <li>Per-node sending rate is capped by default, and there is no “unlock the throttle” switch</li>
-    <li>Sustained overload on one node triggers an automatic downshift before the whole batch burns</li>
-    <li>Accounts are treated as consumables — managed plans include replacement, but no zero-ban guarantee is offered</li>
-    <li>No bait copy, no impersonation, no finance or grey-market offers — those burn accounts fastest and drag the whole pool down</li>
+    <li><strong>Host machine</strong>: something that runs macOS VMs — Mac mini, Mac Studio, or a virtualisation-capable x86 server — sized to your node count</li>
+    <li><strong>Egress network</strong>: dedicated public IPs or a proxy pool for your target markets; we advise on the configuration</li>
+    <li><strong>Apple IDs and numbers</strong>: supplied and owned by you; the registration and warm-up procedure is handed over</li>
+    <li><strong>Domain and certificate</strong> (needed if the API is exposed publicly): yours to provide, we help wire it in</li>
   </ul>
+  <p>The licence is not tied to hardware: change machines, expand, or move the rack without buying another licence.</p>
+
+  <h2>Delivery in four steps</h2>
+  <ol>
+    <li>Remote live demo — real console, real receipts, real rate limits, so you see how the system actually runs</li>
+    <li>Edition confirmed — standard or enterprise, chosen on market and scale, version locked on signature</li>
+    <li>Private deployment — installed on your server, channels wired, first receipt through</li>
+    <li>Handover and ramp-up — dashboards, rate limits and the replacement procedure, then a watched first week as volume climbs</li>
+  </ol>
+  <p>Acceptance is judged on delivery and reply data, not on screenshots: per-message receipts with failure codes, and replies landing back in the native thread where a human keeps the conversation going.</p>
+
+  <h2>Why no rental, no per-message cut, no per-node fee</h2>
+  <p>A rental or a per-message cut spreads the licence cost across every batch: the more you send, the more you pay, and the meter keeps running when volume stops. A one-time licence settles it once — the system sits on your own metal, so the cost is fixed and the volume is yours.</p>
+  <p>We do not sell single-node weekly trials either: a week of setup costs more than the test is worth, and the sample says nothing useful about a market. A single remote live demo is enough to judge it.</p>
+
   <div class="box">
-    <p><strong>Compliance:</strong> list sourcing and message content remain the customer's responsibility. Consent rules for commercial messaging differ by market; confirm local requirements before sending.</p>
+    <p><strong>Compliance:</strong> list sourcing and message content remain the customer responsibility. Consent rules for commercial messaging differ by market; confirm local requirements before sending.</p>
   </div>
 
-  <h2>Overseas first-party audience: where the money works hardest</h2>
-  <p>Three use cases return fastest: abandoned-checkout follow-up inside 24 hours, DTC repeat purchase by purchase cycle, and B2B expo or inbound lead follow-up within 72 hours of the event. Local appointment reminders fit well too — read and reply behaviour is what plain SMS lacks.</p>
-  <p>Cold-list blasting at volume is both the most expensive way to use this system and the fastest way to lose accounts. We will usually ask you to scrub the list first; that saves more than the discount being negotiated.</p>
-
-  <h2>Fastest way to get a quote</h2>
-  <p>Three lines are enough: target markets, expected monthly volume, and whether it has to plug into your own system. With those fixed, spec and tier can be quoted on the spot. The room to negotiate sits in node count and delivery model.</p>
-
   <h2>FAQ</h2>
-  <h3>What is the minimum deployment?</h3>
-  <p>Five nodes on a standard deployment. We do not sell single-node weekly trials. To see the system before committing, book a remote live demo on <a href="https://t.me/iosxiaoluo" rel="nofollow">@iosxiaoluo</a>: you watch the real console, real receipts and real rate limits, then get a quote for 5 nodes and up.</p>
+  <h3>Do I pay anything after the licence</h3>
+  <p>No licence fee, no monthly fee and no annual fee. Servers, bandwidth, Apple IDs and numbers are your own cost. Further custom development or on-site work is quoted separately and up front.</p>
 
-  <h3>Why not publish a price list</h3>
-  <p>Node spec, egress IP, target country and account-pool ownership all move the cost structure. A single public price means some buyers overpay and others cannot be served, so the tiers carry the spec and the number is quoted against your actual case.</p>
+  <h3>Does adding nodes cost another licence</h3>
+  <p>No. The licence is uncapped on nodes — add machines as your hardware and egress allow.</p>
+
+  <h3>Must I provide the server</h3>
+  <p>Yes. Private deployment means the system runs on your machine so that accounts and data stay yours. If you have no hardware yet, we size the spec and you buy it.</p>
+
+  <h3>Can I trial it first</h3>
+  <p>Single-node weekly trials are not offered. To see the system, book a remote live demo on <a href="https://t.me/iosxiaoluo" rel="nofollow">@iosxiaoluo</a>: real console, real receipts and real rate limits, then decide.</p>
 
   <h3>Who carries account loss</h3>
-  <p>Managed and ramp-up plans include replacement. In a self-hosted environment the accounts are yours, so the loss is yours; we hand over the warm-up rhythm, the replacement procedure and the list of actions that raise loss sharply.</p>
+  <p>Accounts and numbers are yours, so the loss is yours; we provide the warm-up rhythm, the replacement procedure and the list of actions that raise loss sharply.</p>
 
   <h3>Which regions are served</h3>
   <p>Primarily North America, Western Europe, Japan, Korea, Singapore and Hong Kong. Elsewhere we assess iMessage penetration and route reachability case by case, and will say plainly when a market is not worth entering.</p>
@@ -226,19 +228,20 @@ footer{margin-top:64px;padding-top:22px}
   "@graph": [
     {
       "@type": "Service",
-      "name": "iMessage Gateway Cluster Deployment and Pricing",
-      "serviceType": "iMessage / RCS message gateway deployment",
+      "name": "iMessage Gateway One-Time Licence and Private Deployment",
+      "serviceType": "iMessage / RCS gateway private deployment",
       "provider": {"@type": "Organization", "name": "imessage.cc", "url": "https://imessage.cc/"},
       "areaServed": ["US","CA","GB","DE","JP","KR","SG","HK"],
-      "description": "Per-node iMessage gateway cluster deployment, from a 5-node standard deployment to 50+ node scale clusters, quoted on node count, delivery model and channel mix.",
+      "description": "One-time licence for a self-hosted iMessage gateway: the full system is deployed on the customer own server and owned permanently, with unlimited nodes, no per-message cut and no annual fee, including remote install guidance.",
       "url": "https://imessage.cc/en-imessage-api-pricing.html"
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type":"Question","name":"What is the minimum iMessage gateway deployment?","acceptedAnswer":{"@type":"Answer","text":"Five nodes on a standard deployment. Single-node weekly trials are not offered; a remote live demo is arranged on Telegram @iosxiaoluo instead, followed by a quote for 5 nodes and up."}},
-        {"@type":"Question","name":"How is the cost per message calculated?","acceptedAnswer":{"@type":"Answer","text":"Cost per message equals the monthly node fee plus egress IP cost, divided by the messages that node actually sends in the month. Unit cost falls by adding nodes and spreading fixed cost, not by raising the per-node rate."}},
-        {"@type":"Question","name":"Who carries account loss?","acceptedAnswer":{"@type":"Answer","text":"Managed and ramp-up plans include account replacement; in self-hosted environments account loss sits with the customer, with warm-up rhythm and replacement guidance provided."}}
+        {"@type":"Question","name":"How is the iMessage gateway priced?","acceptedAnswer":{"@type":"Answer","text":"A one-time licence: the full system is delivered onto the customer own server and owned permanently, with no per-node monthly fee, no per-message cut and no annual fee."}},
+        {"@type":"Question","name":"What does the licence include?","acceptedAnswer":{"@type":"Answer","text":"Full system licence, private deployment and remote install guidance, with unlimited nodes and no further licence fee for expansion."}},
+        {"@type":"Question","name":"Must I provide the server?","acceptedAnswer":{"@type":"Answer","text":"Yes. Private deployment runs on the customer own hardware: a host that can run macOS VMs, dedicated egress, Apple IDs and numbers. We size and advise on the configuration."}},
+        {"@type":"Question","name":"Is there a trial?","acceptedAnswer":{"@type":"Answer","text":"Single-node weekly trials are not offered. A remote live demo on Telegram @iosxiaoluo shows the real console, receipts and rate limits before you buy."}}
       ]
     }
   ]

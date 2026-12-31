@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>iMessage 消息网关与多节点集群 | 苹果群发系统、RCS、苹果ID注册 - @iosxiaoluo</title>
 <meta name="description" content="iMessage 消息网关与多节点集群：基于 macOS 虚拟机集群与自有协议通道实现批量触达，支持 RCS 与 SMS 双通道、苹果 ID 注册环境隔离、外显身份配置与定时自动化运行。官方唯一对接 @iosxiaoluo。">
-<meta name="keywords" content="iMessage群发,苹果iMessage群发系统,imessage消息网关,多节点集群,集群部署,虚拟机群发,RCS群发,苹果ID注册">
+<meta name="keywords" content="iMessage群发,苹果iMessage群发系统,imessage消息网关,一次性买断,私有化部署,集群部署,虚拟机群发,RCS群发,苹果ID注册">
 <link rel="canonical" href="https://imessage.cc/">
 <link rel="alternate" hreflang="zh-CN" href="https://imessage.cc/">
 <link rel="alternate" hreflang="en" href="https://imessage.cc/en.html">
@@ -711,37 +711,37 @@ section{padding:96px 0}
     <div class="sec-head">
       <div class="kicker">Plans</div>
       <h2>服务方案</h2>
-      <p>按虚拟机节点数量与交付方式分两档。节点越多单条成本越低，具体报价、可用地区与交付周期以官方对接沟通为准。</p>
+      <p>整套系统一次性买断，部署在你自己的服务器上。买断后永久使用：不按节点收月费、不按发送条数抽成、没有年费。</p>
     </div>
     <div class="plans">
       <div class="plan featured">
         <span class="badge">主力方案</span>
-        <h3>标准部署</h3>
-        <div class="who">适合稳定投放的团队</div>
-        <div class="price">按节点数报价<small>5–20 节点</small></div>
+        <h3>标准买断版</h3>
+        <div class="who">一次买断，私有化落地</div>
+        <div class="price">一次性买断<small>不限节点数量</small></div>
         <ul>
-          <li>虚拟机集群部署与任务调度</li>
-          <li>独立 Apple ID 与出口环境</li>
-          <li>三通道切换（iMessage / RCS / SMS）</li>
-          <li>定时任务与发送频率控制</li>
-          <li>送达与回复统计报表</li>
+          <li>完整系统授权，买断后永久使用</li>
+          <li>私有化部署在客户自有服务器</li>
+          <li>远程安装指导与联调跑通</li>
+          <li>节点扩展不设上限，加机器即可</li>
+          <li>无月租、无年费、不按条抽成</li>
         </ul>
-        <a class="btn btn-primary" href="https://t.me/iosxiaoluo" rel="nofollow">获取报价</a>
+        <a class="btn btn-primary" href="https://t.me/iosxiaoluo" rel="nofollow">咨询买断方案</a>
       </div>
       <div class="plan">
-        <h3>规模化集群</h3>
+        <h3>企业定制版</h3>
         <div class="who">大团队 / 海外获客服务商</div>
-        <div class="price">定制方案<small>50 节点以上</small></div>
+        <div class="price">定制交付<small>品牌与接口可改</small></div>
         <ul>
-          <li>大规模节点池与账号池</li>
-          <li>独立出口 IP 与代理池配置</li>
-          <li>多地区分流与合规适配</li>
-          <li>专属运维与故障响应</li>
+          <li>品牌白标与控制台定制</li>
+          <li>自有系统接口对接定制</li>
+          <li>专属技术陪跑与优先响应</li>
+          <li>多地区部署与合规适配</li>
         </ul>
         <a class="btn btn-ghost" href="https://t.me/iosxiaoluo" rel="nofollow">定制咨询</a>
       </div>
     </div>
-  <p class="plans-more" style="text-align:center;margin:28px 0 0;font-size:14.5px;color:#5f7089">两档的计费维度、节点成本怎么摊、集群怎么交付，写在 <a href="/imessage-api-pricing.html"><b>报价与集群部署方案</b></a>，看完再谈价。</p></div>
+  <p class="plans-more" style="text-align:center;margin:28px 0 0;font-size:14.5px;color:#5f7089">买断包含哪些交付物、服务器怎么准备、演示怎么约，写在 <a href="/imessage-api-pricing.html"><b>一次性买断与私有化交付说明</b></a>，看完再谈。</p></div>
 </section>
 
 <section id="flow" class="alt">
@@ -844,8 +844,8 @@ section{padding:96px 0}
         <div class="ans">取决于虚拟机节点数量与单节点频率设置。单节点保守配置下每小时数十条，按节点数线性叠加；激进频率会显著提高封号概率，不建议以牺牲账号寿命换短期量。</div>
       </details>
       <details>
-        <summary>怎么收费？最小部署规模是多少？</summary>
-        <div class="ans">标准部署 5 节点起，按节点数量与交付方式报价，不做单节点按周试用。5–20 节点走标准部署，量更大的走规模化集群。Telegram 官方唯一对接 @iosxiaoluo，可先约远程实时演示，看清调度与回执后再给正式报价。</div>
+        <summary>怎么收费？是一次性买断吗？</summary>
+        <div class="ans">一次性买断授权：整套系统交付到你自己的服务器上，买断后永久使用，不按节点收月费、不按发送条数抽成，也没有年费。买断含完整系统部署交付与远程安装指导；需要品牌或接口定制的走企业定制版。不提供单节点按周试用，想先验证效果，Telegram 官方唯一对接 @iosxiaoluo 可约远程实时演示。</div>
       </details>
       <details>
         <summary>和真机群控有什么区别？</summary>
@@ -866,8 +866,8 @@ section{padding:96px 0}
 <div class="cta-band">
   <div class="container cta-in">
     <div>
-      <h2>先看远程演示，再定部署规模</h2>
-      <p>不做单节点试用。先远程实时演示看清调度、回执与风控节奏，再按 5 节点起的标准部署推进。官方唯一对接 @iosxiaoluo。</p>
+      <h2>先看远程演示，再谈买断交付</h2>
+      <p>不做单节点试用。先远程实时演示看清调度、回执与风控节奏，确认合适再一次性买断，部署到你自己的服务器。官方唯一对接 @iosxiaoluo。</p>
     </div>
     <div class="hero-actions" style="margin:0">
       <a class="btn btn-primary" href="https://t.me/iosxiaoluo" rel="nofollow">联系官方对接</a>
@@ -881,7 +881,7 @@ section{padding:96px 0}
     <div class="footer-grid">
       <div class="footer-about">
         <div class="footer-logo"><span class="mark">iM</span><span>苹果 iMessage 群发系统</span></div>
-        <p>专注苹果生态批量触达与国际客户开发，服务跨境卖家、外贸团队与海外获客服务商。十年一线实操经验，覆盖虚拟机群发、协议注册与多平台内容分发。<br><br>服务区域：美国、加拿大、英国、德国、日本、韩国、新加坡、中国香港。交付方式：集群部署 + 远程陪跑，对接通道 Telegram。</p>
+        <p>专注苹果生态批量触达与国际客户开发，服务跨境卖家、外贸团队与海外获客服务商。十年一线实操经验，覆盖虚拟机群发、协议注册与多平台内容分发。<br><br>服务区域：美国、加拿大、英国、德国、日本、韩国、新加坡、中国香港。交付方式：一次性买断授权 + 私有化部署（远程安装指导），对接通道 Telegram。</p>
       </div>
       <div>
         <h4>站内导航</h4>
@@ -902,7 +902,7 @@ section{padding:96px 0}
         <a href="/send-imessage-from-pc.html">电脑发 iMessage</a>
         <a href="/imessage-api-for-ai-agents.html">AI 智能体接入（EN）</a>
         <a href="/imessage-webhook-delivery-receipts.html">投递回执与 Webhook（EN）</a>
-        <a href="/imessage-api-pricing.html">报价与集群部署</a>
+        <a href="/imessage-api-pricing.html">一次性买断与交付说明</a>
       </div>
       <div>
         <h4>官方联系方式</h4>
@@ -962,7 +962,7 @@ section{padding:96px 0}
   "mainEntity": [
     {"@type":"Question","name":"iMessage 群发会不会封号？","acceptedAnswer":{"@type":"Answer","text":"会，苹果对高频批量发送存在监控机制。系统通过单节点频率限制、账号轮换与独立出口环境降低风险，但无法承诺零封号。"}},
     {"@type":"Question","name":"iMessage 群发一天能发多少条？","acceptedAnswer":{"@type":"Answer","text":"取决于虚拟机节点数量与单节点频率设置。单节点保守配置下每小时数十条，按节点数线性叠加。"}},
-    {"@type":"Question","name":"怎么收费？最小部署规模是多少？","acceptedAnswer":{"@type":"Answer","text":"标准部署 5 节点起，按节点数量与交付方式报价，不做单节点按周试用；量更大的走规模化集群。"}},
+    {"@type":"Question","name":"怎么收费？是一次性买断吗？","acceptedAnswer":{"@type":"Answer","text":"一次性买断授权：整套系统交付到客户自有服务器，买断后永久使用，不按节点收月费、不按发送条数抽成、无年费。不提供单节点按周试用，可约远程实时演示验证效果。"}},
     {"@type":"Question","name":"虚拟机和真机群控有什么区别？","acceptedAnswer":{"@type":"Answer","text":"真机群控需要采购维护大量 iPhone，成本高扩展慢；虚拟机协议方案靠软件节点扩展，边际成本低，但对协议稳定性与风控对抗要求更高。"}},
     {"@type":"Question","name":"支持哪些地区？","acceptedAnswer":{"@type":"Answer","text":"主要面向北美与欧洲市场，iMessage 渗透率高的地区效果最好；亚洲及新兴市场可切换 RCS 或国际短信通道。"}}
   ]
