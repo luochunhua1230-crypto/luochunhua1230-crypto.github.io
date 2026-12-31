@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>iMessage 消息网关与多节点集群 | 苹果群发系统、RCS、苹果ID注册 - @iosxiaoluo</title>
 <meta name="description" content="iMessage 消息网关与多节点集群：基于 macOS 虚拟机集群与自有协议通道实现批量触达，支持 RCS 与 SMS 双通道、苹果 ID 注册环境隔离、外显身份配置与定时自动化运行。官方唯一对接 @iosxiaoluo。">
-<meta name="keywords" content="iMessage群发,苹果iMessage群发系统,imessage消息网关,多节点集群,单节点试发,虚拟机群发,RCS群发,苹果ID注册">
+<meta name="keywords" content="iMessage群发,苹果iMessage群发系统,imessage消息网关,多节点集群,集群部署,虚拟机群发,RCS群发,苹果ID注册">
 <link rel="canonical" href="https://imessage.cc/">
 <link rel="alternate" hreflang="zh-CN" href="https://imessage.cc/">
 <link rel="alternate" hreflang="en" href="https://imessage.cc/en.html">
@@ -157,7 +157,7 @@ p{color:var(--ink2)}
 .fig figcaption b{color:var(--ink);font-weight:700}
 
 /* ================= Plans ================= */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;align-items:stretch}
 @media(max-width:920px){.plans{grid-template-columns:1fr}}
 .plan{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;
   padding:30px 26px;display:flex;flex-direction:column}
@@ -711,21 +711,9 @@ section{padding:96px 0}
     <div class="sec-head">
       <div class="kicker">Plans</div>
       <h2>服务方案</h2>
-      <p>按虚拟机节点数量与交付方式分三档。节点越多单条成本越低，具体报价、可用地区与交付周期以官方对接沟通为准。</p>
+      <p>按虚拟机节点数量与交付方式分两档。节点越多单条成本越低，具体报价、可用地区与交付周期以官方对接沟通为准。</p>
     </div>
     <div class="plans">
-      <div class="plan">
-        <h3>试用验证</h3>
-        <div class="who">先验证通道与到达率</div>
-        <div class="price">按周计费<small>单节点起步</small></div>
-        <ul>
-          <li>单节点环境搭建</li>
-          <li>通道可用性验证</li>
-          <li>小批量真实投放测试</li>
-          <li>到达率与回复数据反馈</li>
-        </ul>
-        <a class="btn btn-ghost" href="https://t.me/iosxiaoluo" rel="nofollow">询价</a>
-      </div>
       <div class="plan featured">
         <span class="badge">主力方案</span>
         <h3>标准部署</h3>
@@ -753,7 +741,7 @@ section{padding:96px 0}
         <a class="btn btn-ghost" href="https://t.me/iosxiaoluo" rel="nofollow">定制咨询</a>
       </div>
     </div>
-  <p class="plans-more" style="text-align:center;margin:28px 0 0;font-size:14.5px;color:#5f7089">三档的计费维度、单节点成本怎么摊、试发怎么验证，写在 <a href="/imessage-api-pricing.html"><b>报价与单节点试发方案</b></a>，看完再谈价。</p></div>
+  <p class="plans-more" style="text-align:center;margin:28px 0 0;font-size:14.5px;color:#5f7089">两档的计费维度、节点成本怎么摊、集群怎么交付，写在 <a href="/imessage-api-pricing.html"><b>报价与集群部署方案</b></a>，看完再谈价。</p></div>
 </section>
 
 <section id="flow" class="alt">
@@ -856,8 +844,8 @@ section{padding:96px 0}
         <div class="ans">取决于虚拟机节点数量与单节点频率设置。单节点保守配置下每小时数十条，按节点数线性叠加；激进频率会显著提高封号概率，不建议以牺牲账号寿命换短期量。</div>
       </details>
       <details>
-        <summary>怎么收费？可以先试用吗？</summary>
-        <div class="ans">按虚拟机节点数量与交付方式报价，支持从小规模单节点起步验证到达率，确认效果后再扩节点。具体价格请通过 Telegram 官方账号沟通。</div>
+        <summary>怎么收费？最小部署规模是多少？</summary>
+        <div class="ans">标准部署 5 节点起，按节点数量与交付方式报价，不做单节点按周试用。5–20 节点走标准部署，量更大的走规模化集群。Telegram 官方唯一对接 @iosxiaoluo，可先约远程实时演示，看清调度与回执后再给正式报价。</div>
       </details>
       <details>
         <summary>和真机群控有什么区别？</summary>
@@ -878,8 +866,8 @@ section{padding:96px 0}
 <div class="cta-band">
   <div class="container cta-in">
     <div>
-      <h2>先验证到达率，再决定部署规模</h2>
-      <p>支持单节点起步试用，确认通道可用性与实际回复数据后，再按需扩展节点数量。官方唯一对接 @iosxiaoluo。</p>
+      <h2>先看远程演示，再定部署规模</h2>
+      <p>不做单节点试用。先远程实时演示看清调度、回执与风控节奏，再按 5 节点起的标准部署推进。官方唯一对接 @iosxiaoluo。</p>
     </div>
     <div class="hero-actions" style="margin:0">
       <a class="btn btn-primary" href="https://t.me/iosxiaoluo" rel="nofollow">联系官方对接</a>
@@ -914,7 +902,7 @@ section{padding:96px 0}
         <a href="/send-imessage-from-pc.html">电脑发 iMessage</a>
         <a href="/imessage-api-for-ai-agents.html">AI 智能体接入（EN）</a>
         <a href="/imessage-webhook-delivery-receipts.html">投递回执与 Webhook（EN）</a>
-        <a href="/imessage-api-pricing.html">报价与单节点试发</a>
+        <a href="/imessage-api-pricing.html">报价与集群部署</a>
       </div>
       <div>
         <h4>官方联系方式</h4>
@@ -974,7 +962,7 @@ section{padding:96px 0}
   "mainEntity": [
     {"@type":"Question","name":"iMessage 群发会不会封号？","acceptedAnswer":{"@type":"Answer","text":"会，苹果对高频批量发送存在监控机制。系统通过单节点频率限制、账号轮换与独立出口环境降低风险，但无法承诺零封号。"}},
     {"@type":"Question","name":"iMessage 群发一天能发多少条？","acceptedAnswer":{"@type":"Answer","text":"取决于虚拟机节点数量与单节点频率设置。单节点保守配置下每小时数十条，按节点数线性叠加。"}},
-    {"@type":"Question","name":"怎么收费？可以先试用吗？","acceptedAnswer":{"@type":"Answer","text":"按虚拟机节点数量与交付方式报价，支持从小规模单节点起步验证到达率，确认效果后再扩节点。"}},
+    {"@type":"Question","name":"怎么收费？最小部署规模是多少？","acceptedAnswer":{"@type":"Answer","text":"标准部署 5 节点起，按节点数量与交付方式报价，不做单节点按周试用；量更大的走规模化集群。"}},
     {"@type":"Question","name":"虚拟机和真机群控有什么区别？","acceptedAnswer":{"@type":"Answer","text":"真机群控需要采购维护大量 iPhone，成本高扩展慢；虚拟机协议方案靠软件节点扩展，边际成本低，但对协议稳定性与风控对抗要求更高。"}},
     {"@type":"Question","name":"支持哪些地区？","acceptedAnswer":{"@type":"Answer","text":"主要面向北美与欧洲市场，iMessage 渗透率高的地区效果最好；亚洲及新兴市场可切换 RCS 或国际短信通道。"}}
   ]

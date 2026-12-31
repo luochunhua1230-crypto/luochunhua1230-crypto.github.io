@@ -3,55 +3,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>iMessage API Pricing: What Bulk Apple Messaging Really Costs</title>
-<meta name="description" content="How iMessage API pricing actually works: node-based capacity, Apple ID burn rate, egress IP cost and the questions that turn a vague quote into a comparable number.">
-<meta name="keywords" content="imessage api pricing,imessage api cost,bulk imessage pricing,imessage api for business,apple messaging api price">
+<title>iMessage Gateway Cluster Pricing | 5–20 Node Deployment</title>
+<meta name="description" content="Per-node pricing for self-hosted iMessage gateway clusters: a 5–20 node standard deployment or a 50+ node scale cluster, quoted on node count and delivery model.">
+<meta name="keywords" content="imessage gateway pricing,imessage cluster deployment,per node pricing,self hosted imessage,on premise imessage gateway,imessage api quote">
 <link rel="canonical" href="https://imessage.cc/en-imessage-api-pricing.html">
 <link rel="alternate" hreflang="en" href="https://imessage.cc/en-imessage-api-pricing.html">
-<link rel="alternate" hreflang="x-default" href="https://imessage.cc/en-imessage-api-pricing.html">
-<style>
-:root{--bg:#f6f7f9;--fg:#101828;--sub:#5a6478;--acc:#1d4ed8;--line:#e3e7ee;--brand:#1d4ed8;--ink:#101828;--muted:#5a6478}
-*{box-sizing:border-box}
-body{margin:0;background:#f6f7f9;color:#101828;font:16px/1.75 -apple-system,"Segoe UI","PingFang SC",sans-serif}
-.wrap{max-width:860px;margin:0 auto;padding:56px 22px 72px}
-h1{font-size:29px;line-height:1.35;margin:0 0 16px;color:#0c1524}
-h1 span{color:#1d4ed8}
-h2{font-size:21px;margin:44px 0 12px;padding-left:12px;border-left:3px solid #1d4ed8;color:#0c1524}
-h3{font-size:17px;margin:22px 0 6px;color:#0c1524}
-p{color:#5a6478;margin:10px 0}
-.lead{font-size:17px;color:#3c4759}
-.cta{display:inline-block;margin:22px 10px 0 0;padding:12px 22px;border-radius:10px;background:#1d4ed8;color:#fff;text-decoration:none;font-weight:600}
-.cta.alt{background:#fff;border:1px solid #dfe3ea;color:#101828}
-ul,ol{color:#5a6478;padding-left:22px;margin:10px 0}
-li{margin:6px 0}
-.box{border:1px solid #e3e7ee;border-radius:12px;padding:18px 20px;margin:18px 0;background:#fff}
-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
-th,td{border:1px solid #e3e7ee;padding:10px 12px;text-align:left;color:#5a6478}
+<link rel="alternate" hreflang="zh-CN" href="https://imessage.cc/imessage-api-pricing.html">
+<link rel="alternate" hreflang="x-default" href="https://imessage.cc/en-imessage-api-pricing.html"><style>
+  :root{--bg:#0b1020;--fg:#e8edf7;--sub:#9fb0cc;--acc:#4da3ff;--line:#1e2a44}
+  *{box-sizing:border-box}
+  body{margin:0;background:#0b1020;color:var(--fg);
+       font:16px/1.75 -apple-system,"Microsoft YaHei","PingFang SC",sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:56px 22px 72px}
+  h1{font-size:29px;line-height:1.35;margin:0 0 16px}
+  h1 span{color:var(--acc)}
+  h2{font-size:21px;margin:44px 0 12px;padding-left:12px;border-left:3px solid var(--acc)}
+  h3{font-size:17px;margin:22px 0 6px}
+  p{color:var(--sub);margin:10px 0}
+  .lead{font-size:17px;color:#c7d4ea}
+  .cta{display:inline-block;margin:22px 10px 0 0;padding:12px 22px;border-radius:10px;
+       background:#2f7cff;color:#fff;text-decoration:none;font-weight:600}
+  .cta.alt{background:transparent;border:1px solid var(--line);color:var(--fg)}
+  ul,ol{color:var(--sub);padding-left:22px}
+  li{margin:6px 0}
+  .box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:18px 0;background:#0d1428}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;color:var(--sub)}
+  th{background:#101a33;color:#c7d4ea}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:#6d7e9c;font-size:13px}
+  a{color:var(--acc)}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+  .lang{font-size:12.5px;font-weight:700;color:var(--sub);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-decoration:none;white-space:nowrap;transition:.2s}
+  .lang:hover{color:#fff;background:var(--acc);border-color:var(--acc)}
+  nav.crumb{font-size:13px;color:#6d7e9c;margin-bottom:22px}
+  code{background:#101a33;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13.5px;color:#bcd2f0}
+  pre{background:#0a1122;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:13px;color:#bcd2f0}
+
+/* ===== A 浅色商务 + 右侧联系方式 ===== */
+:root{--bg:#f6f7f9;--fg:#101828;--sub:#5a6478;--acc:#1d4ed8;--line:#e3e7ee;
+      --brand:#1d4ed8;--ink:#101828;--muted:#5a6478}
+body{background:#f6f7f9;color:#101828}
+h2{border-left-color:#1d4ed8}
+.lead{color:#3c4759}
+.cta{background:#1d4ed8;color:#fff}
+.cta.alt{background:#fff;border-color:#dfe3ea;color:#101828}
+.box{background:#fff;border-color:#e3e7ee}
 th{background:#eef1f6;color:#33405a}
-footer{margin-top:56px;padding-top:20px;border-top:1px solid #e3e7ee;color:#8792a6;font-size:13px}
-a{color:#1d4ed8}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
-.lang{font-size:12.5px;font-weight:700;color:#4a5568;border:1px solid #dfe3ea;border-radius:8px;padding:6px 12px;text-decoration:none;white-space:nowrap}
-nav.crumb{font-size:13px;color:#8792a6;margin-bottom:22px}
-code{background:#eef1f6;border:1px solid #e3e7ee;border-radius:6px;padding:1px 6px;font-size:13.5px;color:#1d4ed8}
-.rel{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
-.rel a{font-size:13.5px;border:1px solid #dfe3ea;background:#fff;border-radius:999px;padding:8px 16px;text-decoration:none;color:#2a3a54}
-.rel a:hover{border-color:#1d4ed8;color:#1d4ed8}
-.rail{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:300;display:flex;flex-direction:column;gap:11px}
-.rail-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px}
-.rail-btn{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;background:#fff;color:#1d4ed8;border:1px solid #dfe4ee;box-shadow:0 6px 18px rgba(16,24,40,.10);transition:.2s;text-decoration:none}
+td{color:#5a6478}
+pre{background:#0f1729;border-color:#1b2540;color:#d6e2f5}
+code{background:#eef1f6;border-color:#e3e7ee;color:#1d4ed8}
+footer,nav.crumb{color:#8792a6}
+.lang{color:#4a5568;border-color:#dfe3ea}
+
+.rail{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:300;
+  display:flex;flex-direction:column;gap:11px}
+.rail-item{position:relative;display:flex}
+.rail-btn{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;
+  background:#fff;color:#1d4ed8;border:1px solid #dfe4ee;
+  box-shadow:0 6px 18px rgba(16,24,40,.10);cursor:pointer;transition:.2s;text-decoration:none}
 .rail-btn svg{width:24px;height:24px}
-.rail-item:hover .rail-btn{background:#1d4ed8;color:#fff;border-color:#1d4ed8;transform:translateX(-3px)}
-.rail-cap{font-size:10.5px;line-height:1;color:#5a6478;white-space:nowrap}
-.rail-card{position:absolute;right:66px;top:50%;transform:translateY(-50%) translateX(10px);width:268px;background:#fff;border:1px solid #e3e7ee;border-radius:14px;padding:18px 20px;box-shadow:0 20px 46px rgba(16,24,40,.16);opacity:0;pointer-events:none;transition:.2s}
+.rail-item:hover .rail-btn{background:#1d4ed8;color:#fff;border-color:#1d4ed8;
+  transform:translateX(-3px);box-shadow:0 10px 26px rgba(29,78,216,.26)}
+.rail-btn .lbl{position:absolute;right:64px;top:50%;transform:translateY(-50%);
+  background:#101828;color:#fff;font-size:12px;padding:6px 11px;border-radius:7px;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:.2s}
+.rail-item:hover .rail-btn .lbl{opacity:1}
+.rail-card{position:absolute;right:66px;top:50%;transform:translateY(-50%) translateX(10px);
+  width:268px;background:#fff;border:1px solid #e3e7ee;border-radius:14px;padding:18px 20px;
+  box-shadow:0 20px 46px rgba(16,24,40,.16);opacity:0;pointer-events:none;transition:.2s;text-align:left}
 .rail-item:hover .rail-card{opacity:1;transform:translateY(-50%) translateX(0);pointer-events:auto}
 .rail-card .rt{font-size:14.5px;font-weight:700;color:#101828;margin-bottom:4px}
-.rail-card .rid{font-size:13px;color:#1d4ed8;font-weight:600;margin-bottom:9px}
+.rail-card .rid{font-size:13px;color:#1d4ed8;font-weight:600;margin-bottom:9px;word-break:break-all}
 .rail-card .rd{font-size:12.5px;color:#5a6478;line-height:1.7;margin-bottom:14px}
-.rail-card .ra{display:block;text-align:center;background:#1d4ed8;color:#fff;font-size:13px;font-weight:600;padding:10px;border-radius:8px;text-decoration:none}
-.rail-card .rcopy button{width:100%;margin-top:9px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:9px;border-radius:8px;border:1px solid #dfe4ee;background:#fff;color:#2a3a54}
+.rail-card .ra{display:block;text-align:center;background:#1d4ed8;color:#fff;font-size:13px;
+  font-weight:600;padding:10px;border-radius:8px;text-decoration:none;box-shadow:none}
+.rail-card .ra:hover{filter:brightness(1.07);text-decoration:none}
+.rail-card .rcopy{display:flex;align-items:center;gap:8px;margin-top:9px}
+.rail-card .rcopy button{flex:1;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
+  padding:9px 8px;border-radius:8px;border:1px solid #dfe4ee;background:#fff;color:#2a3a54;
+  transition:.16s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.rail-card .rcopy button:hover{border-color:#1d4ed8;color:#1d4ed8;background:#f5f8ff}
 .rail-card .rcopy button.ok{border-color:#9fe3c4;background:#eaf9f1;color:#0f8a54}
+.rail-card .rcopy svg{width:13px;height:13px}
+.rail-card:after{content:"";position:absolute;right:-6px;top:50%;margin-top:-6px;width:11px;height:11px;
+  background:#fff;border-right:1px solid #e3e7ee;border-top:1px solid #e3e7ee;transform:rotate(45deg)}
 @media(max-width:1100px){.rail{display:none}}
+@media(max-width:520px){.rail{right:8px}.rail-btn{width:48px;height:48px}}
+
+/* 浮窗：图标下方常驻小字，客户不悬停也看得懂 */
+.rail-item{flex-direction:column;align-items:center;gap:5px}
+.rail-cap{font-size:10.5px;line-height:1;color:#5a6478;letter-spacing:.02em;white-space:nowrap}
 /* ===== 子页扁平化覆盖（造型与节奏，配色不动） ===== */
 .wrap{padding:64px 22px 92px}
 h1{font-size:clamp(26px,3vw,36px);line-height:1.3;letter-spacing:-.9px;margin:0 0 16px}
@@ -101,112 +142,205 @@ footer{margin-top:64px;padding-top:22px}
 </style>
 </head>
 <body>
-<aside class="rail" aria-label="Official contact">
+<div class="wrap">
+<div class="top"><nav class="crumb"><a href="/en.html">Home</a> / Cluster pricing</nav><a class="lang" href="/imessage-api-pricing.html" hreflang="zh-CN" lang="zh-CN">中文</a></div>
+
+  <h1><span>iMessage Gateway</span>Cluster Deployment &amp; Pricing</h1>
+
+  <p class="lead">This page covers two things only: how the price is built, and how a cluster gets delivered and handed over. There is no public price list, because node spec, egress IP and delivery model move the cost structure enough that the same “tier” lands very differently in different markets.</p>
+
+  <a class="cta" href="https://t.me/iosxiaoluo" rel="nofollow">Book a remote live demo</a>
+  <a class="cta alt" href="https://t.me/imqunfa999" rel="nofollow">See run data first</a>
+
+  <h2>Pricing moves on three dimensions</h2>
+  <ul>
+    <li><strong>Node count</strong>: nodes set your concurrency ceiling and the daily volume a cluster can actually hold</li>
+    <li><strong>Delivery model</strong>: remote build, build plus ramp-up, or fully managed — labour is the difference here</li>
+    <li><strong>Channels and account pool</strong>: iMessage only, or iMessage plus RCS / international SMS, and who supplies and maintains the accounts</li>
+  </ul>
+  <p>We do not price per message, for the same reason the API does not: cost sits in nodes, egress IPs and account maintenance, not in the message itself. Per-message pricing only pushes teams to crank the per-node rate, and the bill for that is burnt accounts.</p>
+
+  <h2>Two tiers and who they fit</h2>
+  <table>
+    <tr><th>Tier</th><th>Scale</th><th>Billing</th><th>Built for</th><th>Delivery</th></tr>
+    <tr><td>Standard deployment</td><td>5–20 nodes</td><td>Per node, monthly</td><td>Cross-border teams and DTC operators running steady outbound</td><td>3–5 business days</td></tr>
+    <tr><td>Scale cluster</td><td>50+ nodes</td><td>Custom build</td><td>Acquisition agencies and multi-brand groups</td><td>Scoped per project</td></tr>
+  </table>
+  <p>The minimum engagement is a 5-node standard deployment. Single-node weekly trials are not offered: at that size the setup cost exceeds the value of the test, and the sample is too small to say anything useful about a market.</p>
+
+  <h2>How node cost amortises</h2>
+  <p>Cost per message = (monthly node fee + egress IP cost) ÷ messages actually sent by that node that month. Three variables decide where it lands: the per-node hourly ceiling, how many hours a day you really run, and how much account loss is spread across the month.</p>
+  <p>The same pool can differ by more than 2× between a 4-hour day and a 10-hour day. That is why quotes are given per tier, and why the final unit cost is set by your sending rhythm rather than by us.</p>
+  <p>The right way to bring unit cost down is to add nodes and spread the fixed cost, not to raise the per-node rate. Raising the rate buys same-day account loss, and replacing those accounts costs more than the cents saved.</p>
+
+  <h2>Cluster deployment: four steps</h2>
+  <ol>
+    <li>Scope and spec: target markets, expected monthly volume, and whether it plugs into your own stack — three answers fix nodes, regions and delivery model</li>
+    <li>Cluster build: macOS VM nodes, dedicated egress per node, Apple IDs in place and warmed to an agreed rhythm before the first send</li>
+    <li>Integration: HTTP API keys, callbacks and template copy reviewed against local rules before volume goes up</li>
+    <li>Handover and ramp-up: dashboards, rate limits and the replacement procedure, then a watched first week as volume climbs in steps</li>
+  </ol>
+  <p>Acceptance is judged on delivery and reply data, not on screenshots: per-message receipts with failure codes, and replies landing back in the native thread where a human can keep the conversation going.</p>
+
+  <h2>Rate control: the limits we ship</h2>
+  <ul>
+    <li>Per-node sending rate is capped by default, and there is no “unlock the throttle” switch</li>
+    <li>Sustained overload on one node triggers an automatic downshift before the whole batch burns</li>
+    <li>Accounts are treated as consumables — managed plans include replacement, but no zero-ban guarantee is offered</li>
+    <li>No bait copy, no impersonation, no finance or grey-market offers — those burn accounts fastest and drag the whole pool down</li>
+  </ul>
+  <div class="box">
+    <p><strong>Compliance:</strong> list sourcing and message content remain the customer's responsibility. Consent rules for commercial messaging differ by market; confirm local requirements before sending.</p>
+  </div>
+
+  <h2>Overseas first-party audience: where the money works hardest</h2>
+  <p>Three use cases return fastest: abandoned-checkout follow-up inside 24 hours, DTC repeat purchase by purchase cycle, and B2B expo or inbound lead follow-up within 72 hours of the event. Local appointment reminders fit well too — read and reply behaviour is what plain SMS lacks.</p>
+  <p>Cold-list blasting at volume is both the most expensive way to use this system and the fastest way to lose accounts. We will usually ask you to scrub the list first; that saves more than the discount being negotiated.</p>
+
+  <h2>Fastest way to get a quote</h2>
+  <p>Three lines are enough: target markets, expected monthly volume, and whether it has to plug into your own system. With those fixed, spec and tier can be quoted on the spot. The room to negotiate sits in node count and delivery model.</p>
+
+  <h2>FAQ</h2>
+  <h3>What is the minimum deployment?</h3>
+  <p>Five nodes on a standard deployment. We do not sell single-node weekly trials. To see the system before committing, book a remote live demo on <a href="https://t.me/iosxiaoluo" rel="nofollow">@iosxiaoluo</a>: you watch the real console, real receipts and real rate limits, then get a quote for 5 nodes and up.</p>
+
+  <h3>Why not publish a price list</h3>
+  <p>Node spec, egress IP, target country and account-pool ownership all move the cost structure. A single public price means some buyers overpay and others cannot be served, so the tiers carry the spec and the number is quoted against your actual case.</p>
+
+  <h3>Who carries account loss</h3>
+  <p>Managed and ramp-up plans include replacement. In a self-hosted environment the accounts are yours, so the loss is yours; we hand over the warm-up rhythm, the replacement procedure and the list of actions that raise loss sharply.</p>
+
+  <h3>Which regions are served</h3>
+  <p>Primarily North America, Western Europe, Japan, Korea, Singapore and Hong Kong. Elsewhere we assess iMessage penetration and route reachability case by case, and will say plainly when a market is not worth entering.</p>
+
+  <p>Technical detail: <a href="/en-imessage-api.html">business iMessage API</a>. Node planning: <a href="/en-vm-imessage-bulk-sending.html">iMessage bulk sending on macOS VMs</a>. Accounts: <a href="/en-apple-id-registration.html">bulk Apple ID registration</a>. Android route: <a href="/en-rcs-vs-imessage.html">RCS vs iMessage</a>.</p>
+
+  <footer>
+    © 2026 imessage.cc · Sole official contact: Telegram @iosxiaoluo<br>
+    Content is provided for product description only. Use it in compliance with local laws and platform rules.
+  </footer>
+</div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "iMessage Gateway Cluster Deployment and Pricing",
+      "serviceType": "iMessage / RCS message gateway deployment",
+      "provider": {"@type": "Organization", "name": "imessage.cc", "url": "https://imessage.cc/"},
+      "areaServed": ["US","CA","GB","DE","JP","KR","SG","HK"],
+      "description": "Per-node iMessage gateway cluster deployment, from a 5-node standard deployment to 50+ node scale clusters, quoted on node count, delivery model and channel mix.",
+      "url": "https://imessage.cc/en-imessage-api-pricing.html"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"What is the minimum iMessage gateway deployment?","acceptedAnswer":{"@type":"Answer","text":"Five nodes on a standard deployment. Single-node weekly trials are not offered; a remote live demo is arranged on Telegram @iosxiaoluo instead, followed by a quote for 5 nodes and up."}},
+        {"@type":"Question","name":"How is the cost per message calculated?","acceptedAnswer":{"@type":"Answer","text":"Cost per message equals the monthly node fee plus egress IP cost, divided by the messages that node actually sends in the month. Unit cost falls by adding nodes and spreading fixed cost, not by raising the per-node rate."}},
+        {"@type":"Question","name":"Who carries account loss?","acceptedAnswer":{"@type":"Answer","text":"Managed and ramp-up plans include account replacement; in self-hosted environments account loss sits with the customer, with warm-up rhythm and replacement guidance provided."}}
+      ]
+    }
+  ]
+}
+</script><!-- right rail: hover to expand -->
+<aside class="rail" aria-label="Official contacts">
   <div class="rail-item">
     <a class="rail-btn" href="https://t.me/iosxiaoluo" rel="nofollow" aria-label="Telegram official contact">
+      <span class="lbl">Contact</span>
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.7 15.7l-.3 4.2c.4 0 .6-.2.9-.4l2-1.9 4.1 3c.8.4 1.3.2 1.5-.7l2.8-13.1c.2-.9-.4-1.3-1-1L2.6 12.2c-.9.3-.9.8-.2 1l4.3 1.3 9.8-6.2c.4-.3.8-.1.5.2z"/></svg>
     </a>
-    <span class="rail-cap">Contact</span>
+      <span class="rail-cap">Contact</span>
     <div class="rail-card">
-      <div class="rt">Official contact</div><div class="rid">@iosxiaoluo</div>
-      <div class="rd">Product questions, quotes and live demos are handled by this account only.</div>
-      <a class="ra" href="https://t.me/iosxiaoluo" rel="nofollow">Chat now →</a>
-      <div class="rcopy"><button type="button" data-copy="@iosxiaoluo">Copy ID</button></div>
+      <div class="rt">Sole official contact</div>
+      <div class="rid">@iosxiaoluo</div>
+      <div class="rd">Product questions, cluster quotes and remote live demos are all handled here. Any other account with a similar name is an impersonator.</div>
+      <a class="ra" href="https://t.me/iosxiaoluo" rel="nofollow">Open chat →</a>
+      <div class="rcopy">
+        <button type="button" data-copy="@iosxiaoluo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>
+          Copy handle
+        </button>
+      </div>
     </div>
   </div>
+
   <div class="rail-item">
     <a class="rail-btn" href="https://t.me/imqunfa999" rel="nofollow" aria-label="Telegram demo channel">
+      <span class="lbl">Channel</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="2.4"/><path d="M6.6 6.6a7.6 7.6 0 000 10.8M17.4 6.6a7.6 7.6 0 010 10.8"/></svg>
     </a>
-    <span class="rail-cap">Channel</span>
+      <span class="rail-cap">Channel</span>
     <div class="rail-card">
-      <div class="rt">Live demo channel</div><div class="rid">@imqunfa999</div>
-      <div class="rd">2.15K subscribers. VM sending recordings, run data and customer cases.</div>
+      <div class="rt">Live demo channel</div>
+      <div class="rid">@imqunfa999</div>
+      <div class="rd">2.15K subscribers. VM cluster recordings, job data and customer cases posted regularly — check the output before you commit.</div>
       <a class="ra" href="https://t.me/imqunfa999" rel="nofollow">Open channel →</a>
-      <div class="rcopy"><button type="button" data-copy="@imqunfa999">Copy ID</button></div>
+      <div class="rcopy">
+        <button type="button" data-copy="@imqunfa999">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>
+          Copy handle
+        </button>
+      </div>
     </div>
   </div>
+
   <div class="rail-item">
     <a class="rail-btn" href="https://t.me/iosxiaoluo_bot" rel="nofollow" aria-label="Telegram self-service bot">
+      <span class="lbl">Bot</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="8" width="16" height="11" rx="3.2"/><path d="M12 4.6v3.4M9.2 13.2h.01M14.8 13.2h.01"/></svg>
     </a>
-    <span class="rail-cap">Bot</span>
+      <span class="rail-cap">Bot</span>
     <div class="rail-card">
-      <div class="rt">Self-service bot</div><div class="rid">@iosxiaoluo_bot</div>
-      <div class="rd">24/7 look-up of plans, node specs and delivery details.</div>
+      <div class="rt">Self-service bot</div>
+      <div class="rid">@iosxiaoluo_bot</div>
+      <div class="rd">24/7 self-service lookup for tiers, node specs and delivery notes.</div>
       <a class="ra" href="https://t.me/iosxiaoluo_bot" rel="nofollow">Open bot →</a>
-      <div class="rcopy"><button type="button" data-copy="@iosxiaoluo_bot">Copy ID</button></div>
+      <div class="rcopy">
+        <button type="button" data-copy="@iosxiaoluo_bot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>
+          Copy handle
+        </button>
+      </div>
     </div>
   </div>
 </aside>
 <script>
-(function(){document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var v=b.getAttribute('data-copy');var ok=function(){var h=b.innerHTML;b.innerHTML='Copied ✓';b.classList.add('ok');setTimeout(function(){b.innerHTML=h;b.classList.remove('ok')},1600)};if(navigator.clipboard){navigator.clipboard.writeText(v).then(ok).catch(ok)}else{ok()}})})})();
+/* rail copy button */
+(function(){
+  var OK = 'Copied ✓';
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var v = btn.getAttribute('data-copy');
+      var done = function(){
+        var html = btn.innerHTML;
+        btn.innerHTML = OK;
+        btn.classList.add('ok');
+        setTimeout(function(){ btn.innerHTML = html; btn.classList.remove('ok'); }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(v).then(done).catch(function(){ fallback(v, done); });
+      } else { fallback(v, done); }
+    });
+  });
+  function fallback(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(err) {}
+    document.body.removeChild(ta); cb();
+  }
+})();
 </script>
-<div class="wrap">
-  <div class="top"><nav class="crumb"><a href="/en.html">Home</a> / iMessage API pricing</nav><a class="lang" href="/en.html" hreflang="en" lang="en">EN</a></div>
-  <h1><span>iMessage API pricing</span>: why it is quoted per node, not per message</h1>
-  <p class="lead">Most iMessage API quotes cannot be compared, because they hide the unit. This page breaks down what you are actually buying — nodes, Apple IDs, egress IPs and operations — and how to price a quote line by line.</p>
-  <a class="cta" href="https://t.me/iosxiaoluo" rel="nofollow">Request a quote</a>
-  <a class="cta alt" href="https://t.me/imqunfa999" rel="nofollow">See it running</a>
-  <h2>Why there is no public price list</h2>
-  <p>Per-message APIs such as Twilio publish a rate card because the unit is a message and the carrier sets the cost. Apple messaging works differently: there is no carrier meter. The capacity comes from macOS nodes that each hold a signed-in Apple ID and a stable egress IP, so the unit you are really paying for is <b>concurrent sending capacity</b>, not a message.</p>
-  <p>That is why quotes are usually expressed per node per month, with a volume band (for example 5–20 nodes, 20–50, 50+). Two vendors quoting "per message" are usually reselling the same node capacity and hiding the throughput ceiling in the fine print.</p>
-
-  <h2>The four cost drivers</h2>
-  <table>
-    <tr><th>Driver</th><th>What it is</th><th>Why it moves the price</th></tr>
-    <tr><td>macOS nodes</td><td>VM instances running Messages, each with its own Apple ID</td><td>More nodes = more parallel sending, more RAM/CPU, more maintenance</td></tr>
-    <tr><td>Apple ID pool</td><td>Registered and warmed accounts, replaced when throttled</td><td>Burn rate determines how many IDs you consume per 10k messages</td></tr>
-    <tr><td>Egress IPs</td><td>Residential or dedicated proxy per node</td><td>Shared datacenter IPs are cheap and get flagged; clean IPs cost per endpoint</td></tr>
-    <tr><td>Operations</td><td>Scheduling, retries, delivery callbacks, monitoring</td><td>This is where most "cheap" offers stop and you are left running it</td></tr>
-  </table>
-
-  <h2>Per message or per node: run the math</h2>
-  <p>A conservative single-node configuration sends roughly 30–60 messages per hour with human-like pacing. Twenty nodes give you a pool of 600–1,200 messages per hour, which is 6k–12k in a ten-hour sending window.</p>
-  <div class="box">
-    <p><b>Example:</b> 20 nodes × 40 messages/hour × 10 hours = 8,000 messages per day. If a vendor quotes you a flat per-message fee with no throughput guarantee, ask what node count stands behind it — that number decides whether your 8,000 messages finish today or next week.</p>
-  </div>
-
-  <h2>What cheap offers usually hide</h2>
-  <ul>
-    <li><b>Shared egress IPs.</b> Dozens of accounts on one IP is the fastest route to delivery failures.</li>
-    <li><b>Recycled Apple IDs.</b> Accounts already flagged get reused; you pay for volume you cannot deliver.</li>
-    <li><b>No delivery callback.</b> If the vendor cannot return per-message <code>delivered</code> / <code>failed</code> events, you are buying hope, not a channel.</li>
-    <li><b>Script resale.</b> An AppleScript wrapped in a dashboard is not infrastructure; it breaks at a few hundred messages.</li>
-  </ul>
-
-  <h2>Six questions that price a quote properly</h2>
-  <ol>
-    <li>How many nodes are dedicated to my account, and what is the measured per-node throughput?</li>
-    <li>How many Apple IDs are consumed per 10,000 messages, and who replaces them?</li>
-    <li>Is the egress IP dedicated to my nodes, and what type (residential / mobile / datacenter)?</li>
-    <li>Do you return per-message delivery and failure events to my endpoint?</li>
-    <li>What happens to my remaining volume when one node fails — is the task re-queued automatically?</li>
-    <li>What is the overage policy above the quoted band?</li>
-  </ol>
-
-  <h2>How the quote is structured here</h2>
-  <p>Three bands: a trial band that validates channel availability and delivery rate on a small node count, a standard band for teams running steady monthly volume (5–20 nodes), and a cluster band for agencies and cross-border service providers above 50 nodes. Price is quoted against node count and volume band, and includes scheduling, rate control, delivery reporting and node health monitoring.</p>
-  <p>If you already have a quote from another vendor, send it over with the node count and throughput numbers — we will tell you which line items are node capacity and which are markup.</p>
-  <div class="rel">
-    <a href="/en.html">Overview</a>
-    <a href="/en-imessage-api.html">iMessage API</a>
-    <a href="/en-imessage-api-pricing.html">API pricing</a>
-    <a href="/en-bulk-imessage-sender-software.html">Sender software</a>
-    <a href="/en-imessage-marketing-automation.html">Marketing automation</a>
-    <a href="/en-vm-imessage-bulk-sending.html">macOS VM sending</a>
-    <a href="/en-apple-id-registration.html">Apple ID registration</a>
-  </div>
-  <footer>imessage.cc · Apple iMessage bulk sending infrastructure · Official contact <a href="https://t.me/iosxiaoluo" rel="nofollow">@iosxiaoluo</a></footer>
-</div>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"iMessage API Pricing: What Bulk Apple Messaging Really Costs","inLanguage":"en","mainEntityOfPage":"https://imessage.cc/en-imessage-api-pricing.html","publisher":{"@type":"Organization","name":"imessage.cc","url":"https://imessage.cc/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is iMessage API pricing per message or per node?","acceptedAnswer":{"@type":"Answer","text":"Per node, usually with a volume band. Apple messaging has no carrier meter; capacity comes from macOS nodes holding signed-in Apple IDs, so vendors price concurrent sending capacity rather than individual messages."}},{"@type":"Question","name":"How many messages can one node send per hour?","acceptedAnswer":{"@type":"Answer","text":"A conservative configuration sends roughly 30 to 60 messages per hour per node with human-like pacing. Throughput scales with node count, so 20 nodes yield about 600 to 1200 messages per hour."}},{"@type":"Question","name":"Why do some vendors refuse to disclose node count?","acceptedAnswer":{"@type":"Answer","text":"Because they resell shared capacity. Without a node count and measured throughput you cannot verify delivery, and the quote cannot be compared with a dedicated deployment."}}]}]}</script>
 <div class="mfab" id="mfab">
   <div class="mfab-list">
-    <a href="https://t.me/iosxiaoluo" rel="nofollow"><b>@iosxiaoluo</b><span>Official contact · quotes &amp; demo</span></a>
+    <a href="https://t.me/iosxiaoluo" rel="nofollow"><b>@iosxiaoluo</b><span>Official contact · quotes & demos</span></a>
     <a href="https://t.me/imqunfa999" rel="nofollow"><b>@imqunfa999</b><span>Demo channel · 2.15K subs</span></a>
-    <a href="https://t.me/iosxiaoluo_bot" rel="nofollow"><b>@iosxiaoluo_bot</b><span>Self-service · plans &amp; nodes</span></a>
+    <a href="https://t.me/iosxiaoluo_bot" rel="nofollow"><b>@iosxiaoluo_bot</b><span>Self-service · tiers & nodes</span></a>
   </div>
-  <button class="mfab-btn" type="button" aria-label="Official contact">
+  <button class="mfab-btn" type="button" aria-label="Official contacts">
     <svg class="ic-open" viewBox="0 0 24 24" fill="currentColor"><path d="M9.7 15.7l-.3 4.2c.4 0 .6-.2.9-.4l2-1.9 4.1 3c.8.4 1.3.2 1.5-.7l2.8-13.1c.2-.9-.4-1.3-1-1L2.6 12.2c-.9.3-.9.8-.2 1l4.3 1.3 9.8-6.2c.4-.3.8-.1.5.2z"/></svg>
     <svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
