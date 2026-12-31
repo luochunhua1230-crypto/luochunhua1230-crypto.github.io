@@ -234,7 +234,33 @@ end tell</pre>
   <h3>怎么对接、有演示吗</h3>
   <p>Telegram 联系 <a href="https://t.me/iosxiaoluo" rel="nofollow">@iosxiaoluo</a>，可安排远程实操演示。案例与更新在频道 <a href="https://t.me/imqunfa999" rel="nofollow">@imqunfa999</a>。认准唯一对接账号，其余同名均为仿冒。</p>
 
-  <footer>
+    <h2>四种方式的适用边界对照</h2>
+  <p>选择实现方式时，先确定三件事：单日发送量、可接受的掉号成本、是否需要多账号并行。三者不同，结论就不同。</p>
+  <table>
+    <tr><th>维度</th><th>AppleScript 本机</th><th>多机调度</th><th>协议脚本</th><th>虚拟机集群</th></tr>
+    <tr><td>单日上限量级</td><td>数十条</td><td>数百条</td><td>取决于账号池</td><td>按节点线性叠加</td></tr>
+    <tr><td>账号风险</td><td>低</td><td>中</td><td>高</td><td>可控，按节点隔离</td></tr>
+    <tr><td>环境依赖</td><td>单台 Mac 常开</td><td>多台 Mac + 调度端</td><td>协议实现与签名维护</td><td>虚拟化平台 + 调度端</td></tr>
+    <tr><td>维护成本</td><td>最低</td><td>中</td><td>高，随系统版本变动</td><td>中，节点可复制</td></tr>
+    <tr><td>适用阶段</td><td>验证与演示</td><td>小规模稳定投放</td><td>不建议长期使用</td><td>规模化投放</td></tr>
+  </table>
+
+  <h2>日志里必须记录的五个字段</h2>
+  <p>脚本能不能排错，取决于日志。缺字段的日志只能给出“失败了”，无法定位是账号、目标、还是环境。</p>
+  <ol>
+    <li><strong>任务号与批次</strong>：同一批次内可聚合统计，跨批次可对比</li>
+    <li><strong>发件账号标识</strong>：不记录明文账号，记录内部编号，便于按账号聚合成功率</li>
+    <li><strong>目标号码的哈希</strong>：用于去重与排查，不落明文</li>
+    <li><strong>返回状态与错误码</strong>：区分网络层失败、账号层失败、目标层失败</li>
+    <li><strong>时间戳与节点号</strong>：定位是单节点问题还是全局问题</li>
+  </ol>
+  <div class="box">
+    <p><strong>排错顺序：</strong>先看错误码分布，再看是否集中在单节点，最后看是否集中在单账号。三步能把绝大多数“突然全部失败”收敛到一个具体层。</p>
+  </div>
+
+  <h2>相关阅读</h2>
+  <p>账号侧的准备与养护见 <a href="/apple-id.html">苹果 ID 批量注册与养号</a>；通道选择见 <a href="/rcs.html">RCS 与 iMessage、国际短信的区别</a>；全站页面目录见 <a href="/guide-map.html">指南地图</a>。</p>
+<footer>
     © 2026 iMessage 群发系统 · 官方唯一对接：Telegram @iosxiaoluo<br>
     本站内容仅用于产品说明，请在遵守当地法律法规与平台规则的前提下使用。
   </footer>

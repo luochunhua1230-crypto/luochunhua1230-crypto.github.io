@@ -201,7 +201,27 @@ footer{margin-top:64px;padding-top:22px}
   <h3>怎么对接、有演示吗</h3>
   <p>Telegram 联系 <a href="https://t.me/iosxiaoluo" rel="nofollow">@iosxiaoluo</a>，同一后台可切换 iMessage 与 RCS/短信通道，可安排远程演示。案例在频道 <a href="https://t.me/imqunfa999" rel="nofollow">@imqunfa999</a>。认准唯一对接账号。</p>
 
-  <footer>
+    <h2>投放前必须核验的五项材料</h2>
+  <p>RCS 的实际到达率无法只凭供应商口径判断，需要按国家、按运营商逐项核验。以下五项缺任何一项，报价都不可比。</p>
+  <ol>
+    <li><strong>分运营商的落地清单</strong>：要求列出目标国家各运营商是否已开通 RCS 商用、开通年份与支持的富媒体能力（图片、按钮、卡片轮播）</li>
+    <li><strong>回落规则书面化</strong>：明确 RCS 未送达时是否回落短信、回落是否额外计费、回落由谁触发</li>
+    <li><strong>发送方身份报备材料</strong>：品牌名、主体资质、行业类别、可接收回复的电话或邮箱</li>
+    <li><strong>模板版本清单</strong>：一次性报备本次投放的全部文案版本，避免活动期间改文案触发重新审核</li>
+    <li><strong>到达与已读的口径</strong>：区分“提交成功”“运营商已接收”“终端已展示”“已读回执”，四者不是同一件事</li>
+  </ol>
+
+  <h2>回落短信时的长度与计费口径</h2>
+  <p>RCS 回落短信后按短信规则计费，而短信按编码分两种：纯英文数字符号走 GSM-7，单条 160 字符、拼接后每段 153 字符；含中文或特殊符号则走 UCS-2，单条 70 字符、拼接后每段 67 字符。同一段中文文案在两种编码下的段数可以差一倍以上，报价前用站内计算器核一遍再估算成本。</p>
+  <table>
+    <tr><th>编码</th><th>单条长度</th><th>拼接后每段长度</th><th>典型触发条件</th></tr>
+    <tr><td>GSM-7</td><td>160 字符</td><td>153 字符</td><td>英文、数字、常规符号</td></tr>
+    <tr><td>UCS-2</td><td>70 字符</td><td>67 字符</td><td>中文、日文、表情、少见符号</td></tr>
+  </table>
+
+  <h2>相关阅读</h2>
+  <p>同一后台的账号侧做法见 <a href="/apple-id.html">苹果 ID 批量注册与养号</a>；脚本实现路径见 <a href="/imessage-qunfa-jiaoben.html">iMessage 群发脚本的四种方式</a>；全站页面目录见 <a href="/guide-map.html">指南地图</a>。短信分段核算可用 <a href="/duanxin-zishu-jisuanqi.html">短信字数计算器</a>。</p>
+<footer>
     © 2026 iMessage 群发系统 · 官方唯一对接：Telegram @iosxiaoluo<br>
     本站内容仅用于产品说明，请在遵守当地法律法规与平台规则的前提下使用。
   </footer>

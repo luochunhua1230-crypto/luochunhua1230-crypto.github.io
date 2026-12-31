@@ -233,7 +233,29 @@ footer{margin-top:64px;padding-top:22px}
   <h3>怎么对接、有演示吗</h3>
   <p>Telegram 联系 <a href="https://t.me/iosxiaoluo" rel="nofollow">@iosxiaoluo</a>，可安排远程实操演示。更新与案例在频道 <a href="https://t.me/imqunfa999" rel="nofollow">@imqunfa999</a>。认准唯一对接账号，其余同名均为仿冒。</p>
 
-  <footer>
+    <h2>账号池每周巡检六项</h2>
+  <p>批量注册只是起点，账号能不能用取决于池子的日常维护。以下六项按固定顺序巡检，每周一次，异常项当周处理完毕再上任务。</p>
+  <ol>
+    <li><strong>可登录率</strong>：抽样登录，统计成功、需二次验证、直接失效三类占比</li>
+    <li><strong>二次验证触发率</strong>：短时间集中登录会显著拉高该比例，超过阈值说明登录节奏需要放缓</li>
+    <li><strong>设备会话数</strong>：单个账号挂载的设备越少越稳，新号不要同时挂多端</li>
+    <li><strong>发件成功率</strong>：按账号分组统计，出现集中掉线的分组先停用再排查</li>
+    <li><strong>IP 与出口一致性</strong>：同一账号的登录出口应当稳定，跨区漂移是最常见的异常信号</li>
+    <li><strong>邮箱与手机号可用性</strong>：承接验证码的邮箱与号码是可恢复通道，失效前需要补绑</li>
+  </ol>
+
+  <h2>注册环境三项不达标的判定标准</h2>
+  <p>环境问题在注册阶段暴露得最晚，通常表现为“注册成功、首次使用即失效”。按下表逐项判定，避免把环境问题误判成账号质量。</p>
+  <table>
+    <tr><th>检查项</th><th>不达标的表现</th><th>处理方向</th></tr>
+    <tr><td>出口 IP</td><td>同段 IP 短期内批量注册，成批触发验证</td><td>拆分网段与注册节奏，避免同段集中</td></tr>
+    <tr><td>设备指纹</td><td>多账号共享同一设备参数，登录即被要求验证</td><td>一机一档，机型与系统版本分散</td></tr>
+    <tr><td>邮箱与手机号</td><td>域名信誉差或号码已被大量使用</td><td>更换承接渠道，保留可恢复路径</td></tr>
+  </table>
+
+  <h2>相关阅读</h2>
+  <p>账号备好之后的发送侧结构见 <a href="/imessage-qunfa-jiaoben.html">iMessage 群发脚本的四种方式</a>；通道选择见 <a href="/rcs.html">RCS 与 iMessage、国际短信的区别</a>；全站页面目录见 <a href="/guide-map.html">指南地图</a>。账号池与发送节点的搭配方式在 <a href="/xuniji-qunfa.html">虚拟机 iMessage 群发</a> 里有完整说明。</p>
+<footer>
     © 2026 iMessage 群发系统 · 官方唯一对接：Telegram @iosxiaoluo<br>
     本站内容仅用于产品说明，请在遵守当地法律法规与平台规则的前提下使用。
   </footer>
