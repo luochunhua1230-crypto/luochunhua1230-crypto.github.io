@@ -453,6 +453,24 @@ section{padding:96px 0}
 .cards a.card:hover h3{text-decoration:underline;text-underline-offset:3px}
 .card-more{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:600;color:#1d4ed8;letter-spacing:.2px}
 .cards a.card:hover .card-more{text-decoration:underline;text-underline-offset:3px}
+
+/* ===== 悬浮联系方式（常驻右下角，点击展开三个入口） ===== */
+.fcl{position:fixed;right:18px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:400}
+.fcl-btn{width:56px;height:56px;border-radius:50%;border:1px solid #1d4ed8;
+  background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;display:grid;place-items:center;
+  cursor:pointer;padding:0;box-shadow:0 12px 28px rgba(37,99,235,.36)}
+.fcl-btn svg{width:26px;height:26px}
+.fcl-btn .ic2{display:none}
+.fcl.open .fcl-btn .ic1{display:none}
+.fcl.open .fcl-btn .ic2{display:block}
+.fcl-list{position:absolute;right:0;bottom:68px;display:flex;flex-direction:column;gap:9px;
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:.18s}
+.fcl.open .fcl-list{opacity:1;pointer-events:auto;transform:translateY(0)}
+.fcl-list a{display:block;text-decoration:none;background:#fff;border:1px solid #e3e9f3;border-radius:12px;
+  padding:11px 15px;min-width:212px;box-shadow:0 12px 28px rgba(12,32,64,.16)}
+.fcl-list b{display:block;font-size:13px;color:#1d4ed8;font-weight:700;letter-spacing:.01em}
+.fcl-list span{display:block;font-size:11.5px;color:#6b7d96;margin-top:2px}
+@media(max-width:600px){.fcl{right:14px}.fcl-list a{min-width:180px}}
 </style>
 </head>
 <body>
@@ -513,5 +531,18 @@ section{padding:96px 0}
 <a class="btn btn-light" href="https://t.me/imqunfa999" rel="nofollow">频道 @imqunfa999</a>
 </div>
 </div>
-</section></body>
+</section>
+<!-- 悬浮联系方式：右下角常驻，点击展开 -->
+<div class="fcl" id="fcl">
+  <div class="fcl-list">
+    <a href="https://t.me/iosxiaoluo" rel="nofollow"><b>@iosxiaoluo</b><span>官方对接 · 报价与演示</span></a>
+    <a href="https://t.me/imqunfa999" rel="nofollow"><b>@imqunfa999</b><span>演示频道 · 实操录屏与运行数据</span></a>
+    <a href="https://t.me/iosxiaoluo_bot" rel="nofollow"><b>@iosxiaoluo_bot</b><span>自助查询 · 套餐与节点规格</span></a>  </div>
+  <button class="fcl-btn" type="button" aria-label="Official contact"><svg class="ic1" viewBox="0 0 24 24" fill="currentColor"><path d="M9.7 15.7l-.3 4.2c.4 0 .6-.2.9-.4l2-1.9 4.1 3c.8.4 1.3.2 1.5-.7l2.8-13.1c.2-.9-.4-1.3-1-1L2.6 12.2c-.9.3-.9.8-.2 1l4.3 1.3 9.8-6.2c.4-.3.8-.1.5.2z"/></svg><svg class="ic2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<script>
+(function(){var b=document.getElementById('fcl');if(!b)return;
+b.querySelector('.fcl-btn').addEventListener('click',function(){b.classList.toggle('open');});
+document.addEventListener('click',function(e){if(!b.contains(e.target))b.classList.remove('open');});})();
+</script></body>
 </html>
